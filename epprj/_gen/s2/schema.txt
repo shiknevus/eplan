@@ -1,0 +1,68 @@
+28/70/1898/0 TYPE Eplan.EplApi.DataModel.SymbolReference+PropertyPlacementsSchemasList
+28/70/1898/0 P DefaultScheme(w)=null
+28/70/1898/0 P Selected(w)=Eplan.EplApi.DataModel.SymbolReference+PropertyPlacementsSchema
+28/70/1898/0 P All=Eplan.EplApi.DataModel.SymbolReference+PropertyPlacementsSchema[]
+28/70/1898/0 M get_All()
+28/70/1898/0 M get_Selected()
+28/70/1898/0 M set_Selected(PropertyPlacementsSchema,)
+28/70/1898/0 M get_DefaultScheme()
+28/70/1898/0 M set_DefaultScheme(PropertyPlacementsSchema,)
+28/70/1898/0 M Add(String,)
+28/70/1898/0 M Remove(PropertyPlacementsSchema,)
+28/70/1898/0 M Import(String,Boolean,)
+28/70/1898/0 M Export(String,)
+28/70/1898/0 M Export(String[],String,)
+28/70/1898/0 All[0] PropertyPlacementsSchema name=默认 (下方,0°)
+28/70/1898/0 All[1] PropertyPlacementsSchema name=右,0°
+28/70/1898/0 All[2] PropertyPlacementsSchema name=右,90°
+28/70/1898/0 All[3] PropertyPlacementsSchema name=右,180°
+28/70/1898/0 All[4] PropertyPlacementsSchema name=右,270°
+28/70/1898/0 All[5] PropertyPlacementsSchema name=上方,0°
+28/70/1898/0 All[6] PropertyPlacementsSchema name=上方,90°
+28/70/1898/0 All[7] PropertyPlacementsSchema name=上方,180°
+28/70/1898/0 All[8] PropertyPlacementsSchema name=上方,270°
+28/70/1898/0 All[9] PropertyPlacementsSchema name=左,0°
+28/70/1898/0 All[10] PropertyPlacementsSchema name=左,90°
+28/70/1898/0 All[11] PropertyPlacementsSchema name=左,180°
+28/70/1898/0 All[12] PropertyPlacementsSchema name=左,270°
+28/70/1898/0 All[13] PropertyPlacementsSchema name=下方,0°
+28/70/1898/0 All[14] PropertyPlacementsSchema name=下方,90°
+28/70/1898/0 All[15] PropertyPlacementsSchema name=下方,180°
+28/70/1898/0 All[16] PropertyPlacementsSchema name=下方,270°
+28/70/1898/0 All[17] PropertyPlacementsSchema name=右,0°,上下排列
+28/70/1898/0 All[18] PropertyPlacementsSchema name=左,0°,上下排列
+28/70/1898/0 All[19] PropertyPlacementsSchema name=用户定义
+28/70/1444/0 TYPE Eplan.EplApi.DataModel.SymbolReference+PropertyPlacementsSchemasList
+28/70/1444/0 P DefaultScheme(w)=null
+28/70/1444/0 P Selected(w)=Eplan.EplApi.DataModel.SymbolReference+PropertyPlacementsSchema
+28/70/1444/0 P All=Eplan.EplApi.DataModel.SymbolReference+PropertyPlacementsSchema[]
+28/70/1444/0 M set_DefaultScheme(PropertyPlacementsSchema,)
+28/70/1444/0 M get_DefaultScheme()
+28/70/1444/0 M set_Selected(PropertyPlacementsSchema,)
+28/70/1444/0 M get_Selected()
+28/70/1444/0 M get_All()
+28/70/1444/0 M Add(String,)
+28/70/1444/0 M Remove(PropertyPlacementsSchema,)
+28/70/1444/0 M Import(String,Boolean,)
+28/70/1444/0 M Export(String,)
+28/70/1444/0 M Export(String[],String,)
+28/70/1444/0 All[0] PropertyPlacementsSchema name=默认 (上方,0°)
+28/70/1444/0 All[1] PropertyPlacementsSchema name=右,0°
+28/70/1444/0 All[2] PropertyPlacementsSchema name=右,90°
+28/70/1444/0 All[3] PropertyPlacementsSchema name=右,180°
+28/70/1444/0 All[4] PropertyPlacementsSchema name=右,270°
+28/70/1444/0 All[5] PropertyPlacementsSchema name=上方,0°
+28/70/1444/0 All[6] PropertyPlacementsSchema name=上方,90°
+28/70/1444/0 All[7] PropertyPlacementsSchema name=上方,180°
+28/70/1444/0 All[8] PropertyPlacementsSchema name=上方,270°
+28/70/1444/0 All[9] PropertyPlacementsSchema name=左,0°
+28/70/1444/0 All[10] PropertyPlacementsSchema name=左,90°
+28/70/1444/0 All[11] PropertyPlacementsSchema name=左,180°
+28/70/1444/0 All[12] PropertyPlacementsSchema name=左,270°
+28/70/1444/0 All[13] PropertyPlacementsSchema name=下方,0°
+28/70/1444/0 All[14] PropertyPlacementsSchema name=下方,90°
+28/70/1444/0 All[15] PropertyPlacementsSchema name=下方,180°
+28/70/1444/0 All[16] PropertyPlacementsSchema name=下方,270°
+28/70/1444/0 All[17] PropertyPlacementsSchema name=右,0°,上下排列
+28/70/1444/0 All[18] PropertyPlacementsSchema name=左,0°,上下排列
+28/70/1444/0 All[19] PropertyPlacementsSchema name=用户定义

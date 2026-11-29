@@ -1,0 +1,4 @@
+# Store every file byte for byte: no line-ending conversion.
+# Git for Windows sets core.autocrlf=true system-wide. That would rewrite CRLF/LF in text-like files on commit and
+# checkout, so EPLAN project files (ProjectInfo.xml, UTF-16 *.elk, form/frame XML) would no longer be identical.
+* -text

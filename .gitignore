@@ -1,0 +1,37 @@
+# ---------------------------------------------------------------------------------------------
+# EPLAN projects: an EPLAN project = <name>.elk + the whole <name>.edb\ folder.
+# Everything in the .edb is tracked (*.eod/*.eox databases, ProjectInfo.xml, Images\, DOC\,
+# *.sdb/*.fdb/*.xdb symbol and settings folders, and the *.slk/*.flk/*.xlk link files).
+# Only the lock files EPLAN writes while a project is open are excluded.
+# Comments must be on their own lines: "#" after a pattern would become part of the pattern.
+# ---------------------------------------------------------------------------------------------
+*.lck
+
+# eplan-mcp scratch marker files (not part of any project)
+*.eplanmcp-scratch
+
+# ---- large, downloadable or third-party -------------------------------------------------------
+# EPLAN Data Portal part packages (about 8.5 GB), can be downloaded again
+/edz/
+# third-party tool with its own python .venv; clone it again from GitHub when needed
+/eplan-mcp/
+
+# ---- temporary or regenerable ------------------------------------------------------------------
+/temp/
+/_scratch/
+# copies of projects taken before scripted edits; git history now does this job
+/epprj/_backup/
+# PDF/PNG exports, regenerate them from the projects
+/epprj/_renders/
+# wiring-sheet PNGs; the Y011 project keeps its own copies in Y011\ZB_Y011_20261127.edb\Images\
+/epprj/_gen/s8/jx_png/
+# offline EPLAN host runtime files
+/epprj/_gen/off/queue/*
+!/epprj/_gen/off/queue/.gitkeep
+/epprj/_gen/off/host.log
+/epprj/_gen/off/host.out
+__pycache__/
+*.pyc
+
+# ---- local settings ----------------------------------------------------------------------------
+/.claude/settings.local.json

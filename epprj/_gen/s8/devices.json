@@ -1,0 +1,9970 @@
+{
+ "=A01+B01-A39": {
+  "part": "E06-02-0569",
+  "page": "=A01+B01/1",
+  "kind": "Socket",
+  "text": "",
+  "board": false,
+  "pins": {
+   "2": [
+    {
+     "num": "110",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM1:A1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "PE": [
+    {
+     "num": "PE",
+     "col": "GNYE",
+     "cross": "2.5",
+     "to": "-PE:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "1": [
+    {
+     "num": "109",
+     "col": "GN",
+     "cross": "1.5",
+     "to": "-QF3:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ]
+  }
+ },
+ "=A01+B01-G1": {
+  "part": "MWP.XDR-240E-24",
+  "page": "=A01+B01/2",
+  "kind": "Blackbox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "+Vo": [
+    {
+     "num": "24V1",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X2:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "-Vo'": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X2:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "FG": [
+    {
+     "num": "PE",
+     "col": "GNYE",
+     "cross": "2.5",
+     "to": "-PE:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "-Vo": [
+    {
+     "num": "0V1",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X2:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "+Vo'": [
+    {
+     "num": "201",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X2:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "L": [
+    {
+     "num": "4L3",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-QF4:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "N": [
+    {
+     "num": "4N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-QF4:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ]
+  }
+ },
+ "=A01+B01-G4": {
+  "part": "MWP.RT-125C",
+  "page": "=A01+B01/2",
+  "kind": "Blackbox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "3": [
+    {
+     "num": "PE",
+     "col": "GNYE",
+     "cross": "2.5",
+     "to": "-PE:5",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "5": [
+    {
+     "num": "-15V1",
+     "col": "BK",
+     "cross": "0.5",
+     "to": "-X5:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "6": [
+    {
+     "num": "+15V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "-X5:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "8": [
+    {
+     "num": "+5V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "-X5:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "7": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X5:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "1": [
+    {
+     "num": "6L3",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-QF6:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "2": [
+    {
+     "num": "6N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-QF6:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ]
+  }
+ },
+ "=A01+B01-K1": {
+  "part": "OMR.MY2N-GS_DC24",
+  "page": "=A01+B05/13",
+  "kind": "Coil",
+  "text": "",
+  "board": false,
+  "pins": {
+   "9": [
+    {
+     "num": "105",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-KM1:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "5": [
+    {
+     "num": "101",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-KM1:A2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "8": [
+    {
+     "num": "104",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-KM3:A2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "12": [
+    {
+     "num": "108",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-KM3:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "14": [
+    {
+     "num": "1301",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A5:16",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "13": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A5:10",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A5:20",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ]
+  }
+ },
+ "=A01+B01-KM1": {
+  "part": "LC1D12M7C",
+  "page": "=A01+B01/1",
+  "kind": "Coil",
+  "text": "",
+  "board": false,
+  "pins": {
+   "A1": [
+    {
+     "num": "110",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-Z1:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "110",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-A39:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "110",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-QF2:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "110",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-QF3:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "110",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-QF4:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "110",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-QF6:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "110",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-QF5:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "1": [
+    {
+     "num": "105",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-QF1:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "105",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-K1:9",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "3": [
+    {
+     "num": "106",
+     "col": "GN",
+     "cross": "1.5",
+     "to": "-QF1:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "5": [
+    {
+     "num": "107",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-QF1:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "A2": [
+    {
+     "num": "101",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-K1:5",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "14": [
+    {
+     "num": "1101",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "-KM3:13",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "2": [
+    {
+     "num": "1L1",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "+B04-A12:L1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "6": [
+    {
+     "num": "1L3",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "+B04-A12:L3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "13": [
+    {
+     "num": "+24V2",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X4:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "4": [
+    {
+     "num": "1L2",
+     "col": "GN",
+     "cross": "1.5",
+     "to": "+B04-A12:L2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ]
+  }
+ },
+ "=A01+B01-KM3": {
+  "part": "LC1D09M7C",
+  "page": "=A01+B01/1",
+  "kind": "Coil",
+  "text": "",
+  "board": false,
+  "pins": {
+   "A2": [
+    {
+     "num": "104",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-K1:8",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "1": [
+    {
+     "num": "108",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-QF2:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "108",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-K1:12",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "3": [
+    {
+     "num": "103",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-QF2:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "103",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM3:A1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "A1": [
+    {
+     "num": "103",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM3:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "4": [
+    {
+     "num": "102",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM3:5",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "5": [
+    {
+     "num": "102",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM3:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "14": [
+    {
+     "num": "1102",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "-A2:37",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "13": [
+    {
+     "num": "1101",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "-KM1:14",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "2": [
+    {
+     "num": "B",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "+B04-A9:L1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "B",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "+B04-A10:L1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "B",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "+B04-A11:L1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "B",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "+B04-A13:L1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "6": [
+    {
+     "num": "N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "+B04-A9:L3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "+B04-A10:L3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "+B04-A11:L3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "+B04-A13:L3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ]
+  }
+ },
+ "=A01+B01-QF1": {
+  "part": "A9F19310",
+  "page": "=A01+B01/1",
+  "kind": "Overload",
+  "text": "",
+  "board": false,
+  "pins": {
+   "1": [
+    {
+     "num": "113",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-QF2:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "113",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-Z1:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "3": [
+    {
+     "num": "109",
+     "col": "GN",
+     "cross": "1.5",
+     "to": "-Z1:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "109",
+     "col": "GN",
+     "cross": "1.5",
+     "to": "-QF3:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "5": [
+    {
+     "num": "111",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-Z1:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "111",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-QF4:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "2": [
+    {
+     "num": "105",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-KM1:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "4": [
+    {
+     "num": "106",
+     "col": "GN",
+     "cross": "1.5",
+     "to": "-KM1:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "6": [
+    {
+     "num": "107",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-KM1:5",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ]
+  }
+ },
+ "=A01+B01-QF2": {
+  "part": "A9F19206",
+  "page": "=A01+B01/1",
+  "kind": "Overload",
+  "text": "",
+  "board": false,
+  "pins": {
+   "1": [
+    {
+     "num": "113",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-QF1:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "3": [
+    {
+     "num": "110",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM1:A1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "2": [
+    {
+     "num": "108",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-KM3:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "4": [
+    {
+     "num": "103",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM3:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ]
+  }
+ },
+ "=A01+B01-QF3": {
+  "part": "A9F18206",
+  "page": "=A01+B01/1",
+  "kind": "Overload",
+  "text": "",
+  "board": false,
+  "pins": {
+   "3": [
+    {
+     "num": "110",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM1:A1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "1": [
+    {
+     "num": "109",
+     "col": "GN",
+     "cross": "1.5",
+     "to": "-A39:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "109",
+     "col": "GN",
+     "cross": "1.5",
+     "to": "-QF1:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "4": [
+    {
+     "num": "3N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "+B06-E1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "2": [
+    {
+     "num": "3L2",
+     "col": "GN",
+     "cross": "1.5",
+     "to": "+B06-E1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ]
+  }
+ },
+ "=A01+B01-QF4": {
+  "part": "A9F18203",
+  "page": "=A01+B01/1",
+  "kind": "Overload",
+  "text": "",
+  "board": false,
+  "pins": {
+   "3": [
+    {
+     "num": "110",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM1:A1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "1": [
+    {
+     "num": "111",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-QF1:5",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "111",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-QF5:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "2": [
+    {
+     "num": "4L3",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-G1:L",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "4": [
+    {
+     "num": "4N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-G1:N",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ]
+  }
+ },
+ "=A01+B01-QF5": {
+  "part": "A9F18203",
+  "page": "=A01+B01/1",
+  "kind": "Overload",
+  "text": "",
+  "board": false,
+  "pins": {
+   "2": [
+    {
+     "num": "5L3",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-G2:L",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "4": [
+    {
+     "num": "5N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-G2:N",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "1": [
+    {
+     "num": "111",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-QF4:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    },
+    {
+     "num": "111",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-QF6:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "3": [
+    {
+     "num": "110",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM1:A1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ]
+  }
+ },
+ "=A01+B01-QF6": {
+  "part": "A9F18202",
+  "page": "=A01+B01/1",
+  "kind": "Overload",
+  "text": "",
+  "board": false,
+  "pins": {
+   "3": [
+    {
+     "num": "110",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM1:A1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "1": [
+    {
+     "num": "111",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-QF5:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "2": [
+    {
+     "num": "6L3",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-G4:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "4": [
+    {
+     "num": "6N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-G4:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ]
+  }
+ },
+ "=A01+B01-Z1": {
+  "part": "E07-03-0022",
+  "page": "=A01+B01/1",
+  "kind": "Blackbox",
+  "text": "三相滤波器",
+  "board": false,
+  "pins": {
+   "1": [
+    {
+     "num": "113",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-QF1:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "2": [
+    {
+     "num": "109",
+     "col": "GN",
+     "cross": "1.5",
+     "to": "-QF1:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "3": [
+    {
+     "num": "111",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-QF1:5",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "6": [
+    {
+     "num": "L1",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-X1:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "7": [
+    {
+     "num": "L2",
+     "col": "GN",
+     "cross": "1.5",
+     "to": "-X1:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "8": [
+    {
+     "num": "L3",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-X1:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "9": [
+    {
+     "num": "N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-X1:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "4": [
+    {
+     "num": "110",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM1:A1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "10": [
+    {
+     "num": "112",
+     "col": "BK",
+     "cross": "1.5",
+     "to": "-XT08:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A1": {
+  "part": "SIE.6ES7515-2AN03-0AB0",
+  "page": "=A01+B02/3",
+  "kind": "PLCBox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "1": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "2": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:22",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "X1P2R": [
+    {
+     "num": "LAN05",
+     "col": "CAT6",
+     "cross": "",
+     "to": "-A19:3",
+     "sig": "PLC_LAN",
+     "cable": false,
+     "page": "=A01+B02/5.a"
+    }
+   ],
+   "X1P1R": [
+    {
+     "num": "LAN10",
+     "col": "CAT6",
+     "cross": "",
+     "to": "+B04-A9:X150P1",
+     "sig": "PN至A9",
+     "cable": false,
+     "page": "=A01+B02/5.a"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A2": {
+  "part": "SIE.6ES7521-1BL10-0AA0",
+  "page": "=A01+B02/3",
+  "kind": "PLCBox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "20": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:23",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A2:40",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/11"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:20",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "40": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:24",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A2:20",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/11"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X4:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/11"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A3:20",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "37": [
+    {
+     "num": "1102",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "-KM3:14",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "21": [
+    {
+     "num": "1103",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:1",
+     "sig": "P固态供电反馈",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "22": [
+    {
+     "num": "1109",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:2",
+     "sig": "P灯丝供电反馈",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "23": [
+    {
+     "num": "1110",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:3",
+     "sig": "P栅极供电反馈",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "24": [
+    {
+     "num": "1111",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:4",
+     "sig": "P帘栅供电反馈",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "25": [
+    {
+     "num": "1112",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:5",
+     "sig": "P灯丝风冷反馈",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "26": [
+    {
+     "num": "1113",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:6",
+     "sig": "P腔体风冷反馈",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "27": [
+    {
+     "num": "1114",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:7",
+     "sig": "P气泵控制反馈",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "28": [
+    {
+     "num": "1115",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:8",
+     "sig": "P相序检测",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "31": [
+    {
+     "num": "1116",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:9",
+     "sig": "P帘栅水冷",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "32": [
+    {
+     "num": "1104",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:10",
+     "sig": "P灯丝水冷",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "33": [
+    {
+     "num": "1105",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:11",
+     "sig": "P阳极水冷",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "34": [
+    {
+     "num": "1106",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:12",
+     "sig": "P固态水冷",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "35": [
+    {
+     "num": "1107",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:13",
+     "sig": "P水负载水冷",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "36": [
+    {
+     "num": "1108",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:14",
+     "sig": "P预留水冷",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "11": [
+    {
+     "num": "1123",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:9",
+     "sig": "P灯丝风冷",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "12": [
+    {
+     "num": "1117",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:10",
+     "sig": "P腔体风冷",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "14": [
+    {
+     "num": "1118",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:12",
+     "sig": "P灯丝故障",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "15": [
+    {
+     "num": "1119",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:13",
+     "sig": "P机保断开状态反馈",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "16": [
+    {
+     "num": "1120",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:14",
+     "sig": "P机保闭合状态反馈",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "17": [
+    {
+     "num": "1121",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:15",
+     "sig": "P接地棒反馈",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "18": [
+    {
+     "num": "1122",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:16",
+     "sig": "P允许调谐反馈",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A3": {
+  "part": "SIE.6ES7521-1BL10-0AA0",
+  "page": "=A01+B02/3",
+  "kind": "PLCBox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "20": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:25",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A3:40",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/12"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A2:40",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/11"
+    }
+   ],
+   "40": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:26",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A3:20",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/12"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A5:10",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "32": [
+    {
+     "num": "1220",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B05-S1:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "1": [
+    {
+     "num": "1219",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:11",
+     "sig": "P灯丝到位",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "5": [
+    {
+     "num": "1218",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP7-XP01:6",
+     "sig": "固态正常toPLC",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "11": [
+    {
+     "num": "1217",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP7-XP01:5",
+     "sig": "外送使能toPLC",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "21": [
+    {
+     "num": "1213",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP7-XP01:1",
+     "sig": "打火故障1toPLC",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "22": [
+    {
+     "num": "1214",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP7-XP01:2",
+     "sig": "打火故障2toPLC",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "23": [
+    {
+     "num": "1215",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP7-XP01:3",
+     "sig": "固态驻波保护toPLC",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "24": [
+    {
+     "num": "1216",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP7-XP01:4",
+     "sig": "驱动级驻波保护toPLC",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "2": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP01:2",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP01:11",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "4": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP01:5",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "6": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP01:4",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "7": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP01:12",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "13": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP01:6",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "14": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP01:14",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "25": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP01:13",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "26": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP01:1",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "27": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP01:9",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "28": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP01:3",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "31": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP01:10",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A4": {
+  "part": "SIE.6ES7521-1BL10-0AA0",
+  "page": "=A01+B02/3",
+  "kind": "PLCBox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "20": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:27",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "40": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:28",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A5": {
+  "part": "SIE.6ES7522-1BL10-0AA0",
+  "page": "=A01+B02/3",
+  "kind": "PLCBox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "9": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A5:19",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    },
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B05-S1:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "19": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:5",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A5:9",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    },
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A5:29",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "29": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A5:19",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    },
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A5:39",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "39": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:7",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A5:29",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    },
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A7:41",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "10": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:29",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-K1:13",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A3:40",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "20": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:30",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A5:30",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-K1:13",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "30": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:31",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A5:20",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B05-H1:0V",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "40": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:32",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B06-K3:13",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A7:44",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "31": [
+    {
+     "num": "1328",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B05-H1:黄",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "32": [
+    {
+     "num": "1329",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B05-H1:绿",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "33": [
+    {
+     "num": "1330",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B05-H1:红",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "36": [
+    {
+     "num": "1327",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B06-K3:14",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "1": [
+    {
+     "num": "1317",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:1",
+     "sig": "p固态供电控制",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "2": [
+    {
+     "num": "1319",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:2",
+     "sig": "p灯丝供电控制",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "3": [
+    {
+     "num": "1320",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:3",
+     "sig": "p栅极供电控制",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "4": [
+    {
+     "num": "1321",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:4",
+     "sig": "p帘栅供电控制",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "5": [
+    {
+     "num": "1322",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:5",
+     "sig": "p灯丝风冷控制",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "6": [
+    {
+     "num": "1323",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:6",
+     "sig": "p腔体风冷控制",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "7": [
+    {
+     "num": "1324",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:7",
+     "sig": "p气泵控制",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "8": [
+    {
+     "num": "1325",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:8",
+     "sig": "p充放气控制",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "14": [
+    {
+     "num": "1326",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:9",
+     "sig": "p风水正常",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "15": [
+    {
+     "num": "1318",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:10",
+     "sig": "p灯丝开机",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "16": [
+    {
+     "num": "1301",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-K1:14",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "17": [
+    {
+     "num": "1314",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP7-XP01:7",
+     "sig": "PLC封锁激励",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "18": [
+    {
+     "num": "1315",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP7-XP01:8",
+     "sig": "发射机就绪",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "34": [
+    {
+     "num": "1316",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP7-XP01:9",
+     "sig": "灯丝联锁fromPLC",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "35": [
+    {
+     "num": "1313",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP7-XP01:10",
+     "sig": "总复位fromPLC",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "11": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP04:13",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "12": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP04:14",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "13": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP04:7",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "21": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP04:1",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "22": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP04:9",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "23": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP04:2",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "24": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP04:3",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "25": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP04:11",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "26": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP04:4",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "27": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP04:12",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "28": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP04:5",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A6": {
+  "part": "SIE.6ES7522-1BL10-0AA0",
+  "page": "=A01+B02/3",
+  "kind": "PLCBox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "9": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:8",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "19": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:9",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "29": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:10",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "39": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:11",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "10": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:33",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "20": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:34",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "30": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:35",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "40": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:36",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A7": {
+  "part": "SIE.6ES7531-7QF00-0AB0",
+  "page": "=A01+B02/3",
+  "kind": "PLCBox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "41": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:12",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A5:39",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    },
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A8:41",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "42": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:13",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "43": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:37",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "44": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:38",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A5:40",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A8:44",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "2": [
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "4": [
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    },
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "6": [
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    },
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:8",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "8": [
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    },
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:10",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "10": [
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:8",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    },
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:12",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "12": [
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:10",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    },
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:14",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "14": [
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:12",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    },
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:16",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "16": [
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:14",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    },
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:18",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "18": [
+    {
+     "num": "1401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A7:16",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "1": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP03:1",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP03:2",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "5": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP03:3",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "7": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP03:4",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "9": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP03:5",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "11": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP03:6",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "13": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP03:7",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "15": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP03:8",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A8": {
+  "part": "SIE.6ES7531-7QF00-0AB0",
+  "page": "=A01+B02/3",
+  "kind": "PLCBox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "41": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:14",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A7:41",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    },
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A10:41",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/15"
+    }
+   ],
+   "42": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:15",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "43": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:39",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "44": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:40",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A7:44",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/14"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A10:44",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/15"
+    }
+   ],
+   "2": [
+    {
+     "num": "1501",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A8:18",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/15"
+    }
+   ],
+   "18": [
+    {
+     "num": "1501",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A8:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/15"
+    }
+   ],
+   "1": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP03:9",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/15"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A9": {
+  "part": "SIE.6ES7531-7QF00-0AB0",
+  "page": "=A01+B02/3",
+  "kind": "PLCBox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "41": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:16",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "42": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:17",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "43": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:41",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "44": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:42",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A10": {
+  "part": "SIE.6ES7532-5HD00-0AB0",
+  "page": "=A01+B02/3",
+  "kind": "PLCBox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "41": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:18",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A8:41",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/15"
+    }
+   ],
+   "42": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:19",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "43": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:43",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    }
+   ],
+   "44": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:44",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/3"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP6-XP01:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/16"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A8:44",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/15"
+    }
+   ],
+   "1": [
+    {
+     "num": "1601",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XS09:1",
+     "sig": "驱阳压设置SMA",
+     "cable": false,
+     "page": "=A01+B05/16"
+    }
+   ],
+   "2": [
+    {
+     "num": "1601",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XS09:1",
+     "sig": "驱阳压设置SMA",
+     "cable": false,
+     "page": "=A01+B05/16"
+    }
+   ],
+   "5": [
+    {
+     "num": "1602",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XS10:1",
+     "sig": "备份设置SMA",
+     "cable": false,
+     "page": "=A01+B05/16"
+    }
+   ],
+   "6": [
+    {
+     "num": "1602",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XS10:1",
+     "sig": "备份设置SMA",
+     "cable": false,
+     "page": "=A01+B05/16"
+    }
+   ],
+   "3": [
+    {
+     "num": "1603",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A10:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/16"
+    }
+   ],
+   "4": [
+    {
+     "num": "1603",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A10:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/16"
+    }
+   ],
+   "7": [
+    {
+     "num": "1604",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A10:8",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/16"
+    }
+   ],
+   "8": [
+    {
+     "num": "1604",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A10:7",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/16"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A18": {
+  "part": "E13-01-0131",
+  "page": "=A01+B02/5",
+  "kind": "Blackbox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "DP:1": [
+    {
+     "num": "502",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A24-HDMI:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ],
+   "HTML:2": [
+    {
+     "num": "503",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A26-HDMI:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ],
+   "KEY:6": [
+    {
+     "num": "505",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A40:键盘",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ],
+   "MOUSE:5": [
+    {
+     "num": "506",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A40:鼠标",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ],
+   "USB:7": [
+    {
+     "num": "511",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-XS01:穿墙USB",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ],
+   "LAN1:3": [
+    {
+     "num": "LAN04",
+     "col": "CAT6",
+     "cross": "",
+     "to": "-A19:2",
+     "sig": "PC_LAN",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ],
+   "POWER:8": [
+    {
+     "num": "510",
+     "col": "BK",
+     "cross": "1.5",
+     "to": "+B06-A29:插座3",
+     "sig": "PWR4",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A19": {
+  "part": "E13-01-0072",
+  "page": "=A01+B02/4",
+  "kind": "Blackbox",
+  "text": "交换机",
+  "board": false,
+  "pins": {
+   "1": [
+    {
+     "num": "LAN03",
+     "col": "CAT6",
+     "cross": "",
+     "to": "-XS02:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    }
+   ],
+   "2": [
+    {
+     "num": "LAN04",
+     "col": "CAT6",
+     "cross": "",
+     "to": "-A18-LAN1:3",
+     "sig": "PC_LAN",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ],
+   "POWER:8": [
+    {
+     "num": "404",
+     "col": "BK",
+     "cross": "1.5",
+     "to": "+B06-A29:插座4",
+     "sig": "PWR3",
+     "cable": false,
+     "page": "=A01+B02/4"
+    }
+   ],
+   "8": [
+    {
+     "num": "LAN02",
+     "col": "CAT6",
+     "cross": "",
+     "to": "-A21:5",
+     "sig": "集总LAN",
+     "cable": false,
+     "page": "=A01+B02/4"
+    }
+   ],
+   "5": [
+    {
+     "num": "LAN01",
+     "col": "CAT6",
+     "cross": "",
+     "to": "-A20:5",
+     "sig": "阳极_LAN",
+     "cable": false,
+     "page": "=A01+B02/4"
+    }
+   ],
+   "3": [
+    {
+     "num": "LAN05",
+     "col": "CAT6",
+     "cross": "",
+     "to": "-A1:X1P2R",
+     "sig": "PLC_LAN",
+     "cable": false,
+     "page": "=A01+B02/5.a"
+    }
+   ],
+   "4": [
+    {
+     "num": "",
+     "col": "CAT6",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "FPGA_LAN",
+     "cable": false,
+     "page": "=A01+B02/4",
+     "ext": true
+    }
+   ],
+   "6": [
+    {
+     "num": "",
+     "col": "CAT6",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "灯丝_LAN",
+     "cable": false,
+     "page": "=A01+B02/4",
+     "ext": true
+    }
+   ],
+   "7": [
+    {
+     "num": "",
+     "col": "CAT6",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "栅极帘栅LAN",
+     "cable": false,
+     "page": "=A01+B02/4",
+     "ext": true
+    }
+   ]
+  }
+ },
+ "=A01+B02-A20": {
+  "part": "E13-01-0041",
+  "page": "=A01+B02/4",
+  "kind": "Blackbox",
+  "text": "Profinet交换机",
+  "board": false,
+  "pins": {
+   "1": [
+    {
+     "num": "24V1",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A21:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    },
+    {
+     "num": "24V1",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X2:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    }
+   ],
+   "2": [
+    {
+     "num": "0V1",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A21:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    },
+    {
+     "num": "0V1",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X2:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    }
+   ],
+   "5": [
+    {
+     "num": "LAN01",
+     "col": "CAT6",
+     "cross": "",
+     "to": "-A19:5",
+     "sig": "阳极_LAN",
+     "cable": false,
+     "page": "=A01+B02/4"
+    }
+   ],
+   "3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "阳极电源TX",
+     "cable": false,
+     "page": "=A01+B02/4",
+     "ext": true
+    }
+   ],
+   "4": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "阳极电源RX",
+     "cable": false,
+     "page": "=A01+B02/4",
+     "ext": true
+    }
+   ]
+  }
+ },
+ "=A01+B02-A21": {
+  "part": "E13-01-0041",
+  "page": "=A01+B02/4",
+  "kind": "Blackbox",
+  "text": "Profinet交换机",
+  "board": false,
+  "pins": {
+   "1": [
+    {
+     "num": "24V1",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A20:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    },
+    {
+     "num": "24V1",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A22:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    }
+   ],
+   "2": [
+    {
+     "num": "0V1",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A20:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    },
+    {
+     "num": "0V1",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A22:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    }
+   ],
+   "5": [
+    {
+     "num": "LAN02",
+     "col": "CAT6",
+     "cross": "",
+     "to": "-A19:8",
+     "sig": "集总LAN",
+     "cable": false,
+     "page": "=A01+B02/4"
+    }
+   ],
+   "3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "集成总控TX",
+     "cable": false,
+     "page": "=A01+B02/4",
+     "ext": true
+    }
+   ],
+   "4": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "集成总控RX",
+     "cable": false,
+     "page": "=A01+B02/4",
+     "ext": true
+    }
+   ]
+  }
+ },
+ "=A01+B02-A22": {
+  "part": "E13-01-0041",
+  "page": "=A01+B02/4",
+  "kind": "Blackbox",
+  "text": "Profinet交换机",
+  "board": false,
+  "pins": {
+   "1": [
+    {
+     "num": "24V1",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A21:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    },
+    {
+     "num": "24V1",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A23:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    }
+   ],
+   "2": [
+    {
+     "num": "0V1",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A21:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    },
+    {
+     "num": "0V1",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A23:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A23": {
+  "part": "E13-01-0041",
+  "page": "=A01+B02/4",
+  "kind": "Blackbox",
+  "text": "Profinet交换机",
+  "board": false,
+  "pins": {
+   "1": [
+    {
+     "num": "24V1",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A22:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    },
+    {
+     "num": "24V1",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-XT05:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    }
+   ],
+   "2": [
+    {
+     "num": "0V1",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A22:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/4"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A24": {
+  "part": "E13-01-0172",
+  "page": "=A01+B02/5",
+  "kind": "Blackbox",
+  "text": "显示屏1",
+  "board": false,
+  "pins": {
+   "HDMI:1": [
+    {
+     "num": "502",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A18-DP:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ],
+   "POWER:1": [
+    {
+     "num": "507",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A41-OUT:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A25": {
+  "part": "",
+  "page": "=A01+B02/5",
+  "kind": "Blackbox",
+  "text": "显示器 电源适配器",
+  "board": false,
+  "pins": {
+   "OUT:1": [
+    {
+     "num": "504",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A26-POWER:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ],
+   "IN:1": [
+    {
+     "num": "509",
+     "col": "BK",
+     "cross": "1.5",
+     "to": "+B06-A29:插座2",
+     "sig": "PWR2",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A26": {
+  "part": "E13-01-0172",
+  "page": "=A01+B02/5",
+  "kind": "Blackbox",
+  "text": "显示屏1",
+  "board": false,
+  "pins": {
+   "HDMI:1": [
+    {
+     "num": "503",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A18-HTML:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ],
+   "POWER:1": [
+    {
+     "num": "504",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A25-OUT:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A40": {
+  "part": "T01-01-0529",
+  "page": "=A01+B02/5",
+  "kind": "Blackbox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "键盘": [
+    {
+     "num": "505",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A18-KEY:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ],
+   "鼠标": [
+    {
+     "num": "506",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A18-MOUSE:5",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ]
+  }
+ },
+ "=A01+B02-A41": {
+  "part": "",
+  "page": "=A01+B02/5",
+  "kind": "Blackbox",
+  "text": "显示器 电源适配器",
+  "board": false,
+  "pins": {
+   "OUT:1": [
+    {
+     "num": "507",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A24-POWER:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ],
+   "IN:1": [
+    {
+     "num": "508",
+     "col": "BK",
+     "cross": "1.5",
+     "to": "+B06-A29:插座1",
+     "sig": "PWR1",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ]
+  }
+ },
+ "=A01+B02-G2": {
+  "part": "MWP.XDR-240E-24",
+  "page": "=A01+B01/2",
+  "kind": "Blackbox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "N": [
+    {
+     "num": "5N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-G3:N",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    },
+    {
+     "num": "5N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-QF5:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "L": [
+    {
+     "num": "5L3",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-G3:L",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    },
+    {
+     "num": "5L3",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-QF5:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "FG": [
+    {
+     "num": "PE",
+     "col": "GNYE",
+     "cross": "2.5",
+     "to": "-PE:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "+Vo": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "+Vo'": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "-Vo": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:20",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "-Vo'": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X3:21",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ]
+  }
+ },
+ "=A01+B02-G3": {
+  "part": "MWP.XDR-120E-24",
+  "page": "=A01+B01/2",
+  "kind": "Blackbox",
+  "text": "",
+  "board": false,
+  "pins": {
+   "N": [
+    {
+     "num": "5N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-G2:N",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "L": [
+    {
+     "num": "5L3",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-G2:L",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "FG": [
+    {
+     "num": "PE",
+     "col": "GNYE",
+     "cross": "2.5",
+     "to": "-PE:7",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "+Vo": [
+    {
+     "num": "+24V2",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X4:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "-Vo": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X4:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ],
+   "-Vo'": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X4:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/2"
+    }
+   ]
+  }
+ },
+ "=A01+B04-A9": {
+  "part": "6SL3210-5FB10-1UF2",
+  "page": "=A01+B04/6",
+  "kind": "PLCBox",
+  "text": "电机驱动器",
+  "board": false,
+  "pins": {
+   "STO2": [
+    {
+     "num": "604",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A9:STO+",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "STO+": [
+    {
+     "num": "604",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A9:STO2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    },
+    {
+     "num": "604",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A9:STO1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "STO1": [
+    {
+     "num": "604",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A9:STO+",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "X8:7": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X2:5",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    },
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B04-A9:X8:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "X8:6": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B04-A9:X8:7",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "PE1": [
+    {
+     "num": "PE",
+     "col": "GNYE",
+     "cross": "2.5",
+     "to": "-PE:8",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "X8:3": [
+    {
+     "num": "601",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT04:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "X8:4": [
+    {
+     "num": "602",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT04:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "+24V": [
+    {
+     "num": "24V1",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X2:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "M": [
+    {
+     "num": "0V1",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X2:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "U": [
+    {
+     "num": "606",
+     "col": "BK",
+     "cross": "0.75",
+     "to": "+B04-M1:U1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "V": [
+    {
+     "num": "607",
+     "col": "BK",
+     "cross": "0.75",
+     "to": "+B04-M1:V1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "W": [
+    {
+     "num": "608",
+     "col": "BK",
+     "cross": "0.75",
+     "to": "+B04-M1:W1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "X9:ENC": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B04-M1:ENC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "DCP": [
+    {
+     "num": "603",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A9:R2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "R2": [
+    {
+     "num": "603",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A9:DCP",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/6"
+    }
+   ],
+   "L1": [
+    {
+     "num": "B",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-KM3:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "L3": [
+    {
+     "num": "N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM3:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "X150P1": [
+    {
+     "num": "LAN10",
+     "col": "CAT6",
+     "cross": "",
+     "to": "-A1:X1P1R",
+     "sig": "PN至A9",
+     "cable": false,
+     "page": "=A01+B02/5.a"
+    }
+   ],
+   "X150P2": [
+    {
+     "num": "LAN06",
+     "col": "CAT6",
+     "cross": "",
+     "to": "+B04-A10:X150P1",
+     "sig": "PN至A10",
+     "cable": false,
+     "page": "=A01+B02/5.a"
+    }
+   ]
+  }
+ },
+ "=A01+B04-A10": {
+  "part": "6SL3210-5FB10-1UF2",
+  "page": "=A01+B04/7",
+  "kind": "PLCBox",
+  "text": "电机驱动器",
+  "board": false,
+  "pins": {
+   "STO2": [
+    {
+     "num": "704",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A10:STO+",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "STO+": [
+    {
+     "num": "704",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A10:STO2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    },
+    {
+     "num": "704",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A10:STO1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "STO1": [
+    {
+     "num": "704",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A10:STO+",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "DCP": [
+    {
+     "num": "703",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A10:R2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "R2": [
+    {
+     "num": "703",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A10:DCP",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "X8:6": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B04-A10:X8:7",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "X8:7": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B04-A10:X8:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    },
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X2:5",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "U": [
+    {
+     "num": "706",
+     "col": "BK",
+     "cross": "0.75",
+     "to": "+B04-M2:U1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "V": [
+    {
+     "num": "707",
+     "col": "BK",
+     "cross": "0.75",
+     "to": "+B04-M2:V1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "W": [
+    {
+     "num": "708",
+     "col": "BK",
+     "cross": "0.75",
+     "to": "+B04-M2:W1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "X9:ENC": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B04-M2:ENC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "+24V": [
+    {
+     "num": "24V1",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X2:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "M": [
+    {
+     "num": "0V1",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X2:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "PE1": [
+    {
+     "num": "PE",
+     "col": "GNYE",
+     "cross": "2.5",
+     "to": "-PE:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "X8:3": [
+    {
+     "num": "701",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT04:5",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "X8:4": [
+    {
+     "num": "702",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT04:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/7"
+    }
+   ],
+   "X150P1": [
+    {
+     "num": "LAN06",
+     "col": "CAT6",
+     "cross": "",
+     "to": "+B04-A9:X150P2",
+     "sig": "PN至A10",
+     "cable": false,
+     "page": "=A01+B02/5.a"
+    }
+   ],
+   "X150P2": [
+    {
+     "num": "LAN07",
+     "col": "CAT6",
+     "cross": "",
+     "to": "+B04-A11:X150P1",
+     "sig": "PN至A11",
+     "cable": false,
+     "page": "=A01+B02/5.a"
+    }
+   ],
+   "L1": [
+    {
+     "num": "B",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-KM3:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "L3": [
+    {
+     "num": "N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM3:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ]
+  }
+ },
+ "=A01+B04-A11": {
+  "part": "6SL3210-5FB10-1UF2",
+  "page": "=A01+B04/8",
+  "kind": "PLCBox",
+  "text": "电机驱动器",
+  "board": false,
+  "pins": {
+   "STO2": [
+    {
+     "num": "804",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A11:STO+",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "STO+": [
+    {
+     "num": "804",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A11:STO2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    },
+    {
+     "num": "804",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A11:STO1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "STO1": [
+    {
+     "num": "804",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A11:STO+",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "DCP": [
+    {
+     "num": "803",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A11:R2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "R2": [
+    {
+     "num": "803",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A11:DCP",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "X8:6": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B04-A11:X8:7",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "X8:7": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B04-A11:X8:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    },
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X2:5",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "U": [
+    {
+     "num": "806",
+     "col": "BK",
+     "cross": "0.75",
+     "to": "+B04-M3:U1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "V": [
+    {
+     "num": "807",
+     "col": "BK",
+     "cross": "0.75",
+     "to": "+B04-M3:V1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "W": [
+    {
+     "num": "808",
+     "col": "BK",
+     "cross": "0.75",
+     "to": "+B04-M3:W1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "X9:ENC": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B04-M3:ENC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "+24V": [
+    {
+     "num": "24V1",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X2:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "M": [
+    {
+     "num": "0V1",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X2:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "PE1": [
+    {
+     "num": "PE",
+     "col": "GNYE",
+     "cross": "2.5",
+     "to": "-PE:8",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "X8:3": [
+    {
+     "num": "801",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT04:8",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "X8:4": [
+    {
+     "num": "802",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT04:9",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/8"
+    }
+   ],
+   "X150P1": [
+    {
+     "num": "LAN07",
+     "col": "CAT6",
+     "cross": "",
+     "to": "+B04-A10:X150P2",
+     "sig": "PN至A11",
+     "cable": false,
+     "page": "=A01+B02/5.a"
+    }
+   ],
+   "X150P2": [
+    {
+     "num": "LAN08",
+     "col": "CAT6",
+     "cross": "",
+     "to": "+B04-A12:X150P1",
+     "sig": "PN至A12",
+     "cable": false,
+     "page": "=A01+B02/5.a"
+    }
+   ],
+   "L1": [
+    {
+     "num": "B",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-KM3:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "L3": [
+    {
+     "num": "N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM3:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ]
+  }
+ },
+ "=A01+B04-A12": {
+  "part": "6SL3210-5FE10-8UF0",
+  "page": "=A01+B04/9",
+  "kind": "PLCBox",
+  "text": "电机驱动器",
+  "board": false,
+  "pins": {
+   "STO2": [
+    {
+     "num": "904",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A12:STO+",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "STO+": [
+    {
+     "num": "904",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A12:STO2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    },
+    {
+     "num": "904",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A12:STO1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "STO1": [
+    {
+     "num": "904",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A12:STO+",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "DCP": [
+    {
+     "num": "903",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A12:R2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "R2": [
+    {
+     "num": "903",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A12:DCP",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "X8:3": [
+    {
+     "num": "901",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT04:15",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "X8:4": [
+    {
+     "num": "902",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT04:16",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "X8:7": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X2:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    },
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B04-A12:X8:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "X8:6": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B04-A12:X8:7",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "PE1": [
+    {
+     "num": "PE",
+     "col": "GNYE",
+     "cross": "2.5",
+     "to": "-PE:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "+24V": [
+    {
+     "num": "24V1",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X2:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "M": [
+    {
+     "num": "0V1",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X2:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "X9:ENC": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B04-M4:ENC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "U": [
+    {
+     "num": "906",
+     "col": "BK",
+     "cross": "0.75",
+     "to": "+B04-M4:U1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "V": [
+    {
+     "num": "907",
+     "col": "BK",
+     "cross": "0.75",
+     "to": "+B04-M4:V1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "W": [
+    {
+     "num": "908",
+     "col": "BK",
+     "cross": "0.75",
+     "to": "+B04-M4:W1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/9"
+    }
+   ],
+   "L1": [
+    {
+     "num": "1L1",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-KM1:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "L3": [
+    {
+     "num": "1L3",
+     "col": "RD",
+     "cross": "1.5",
+     "to": "-KM1:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "X150P1": [
+    {
+     "num": "LAN08",
+     "col": "CAT6",
+     "cross": "",
+     "to": "+B04-A11:X150P2",
+     "sig": "PN至A12",
+     "cable": false,
+     "page": "=A01+B02/5.a"
+    }
+   ],
+   "X150P2": [
+    {
+     "num": "LAN09",
+     "col": "CAT6",
+     "cross": "",
+     "to": "+B04-A13:X150P1",
+     "sig": "PN至A13",
+     "cable": false,
+     "page": "=A01+B02/5.a"
+    }
+   ],
+   "L2": [
+    {
+     "num": "1L2",
+     "col": "GN",
+     "cross": "1.5",
+     "to": "-KM1:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ]
+  }
+ },
+ "=A01+B04-A13": {
+  "part": "6SL3210-5FB10-1UF2",
+  "page": "=A01+B04/10",
+  "kind": "PLCBox",
+  "text": "电机驱动器",
+  "board": false,
+  "pins": {
+   "STO2": [
+    {
+     "num": "1004",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A13:STO+",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "STO+": [
+    {
+     "num": "1004",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A13:STO2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    },
+    {
+     "num": "1004",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A13:STO1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "STO1": [
+    {
+     "num": "1004",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A13:STO+",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "DCP": [
+    {
+     "num": "1003",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A13:R2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "R2": [
+    {
+     "num": "1003",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B04-A13:DCP",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "X8:6": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B04-A13:X8:7",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "X8:7": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B04-A13:X8:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    },
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X2:5",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "U": [
+    {
+     "num": "1006",
+     "col": "BK",
+     "cross": "0.75",
+     "to": "+B04-M5:U1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "V": [
+    {
+     "num": "1007",
+     "col": "BK",
+     "cross": "0.75",
+     "to": "+B04-M5:V1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "W": [
+    {
+     "num": "1008",
+     "col": "BK",
+     "cross": "0.75",
+     "to": "+B04-M5:W1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "X9:ENC": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B04-M5:ENC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "+24V": [
+    {
+     "num": "24V1",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X2:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "M": [
+    {
+     "num": "0V1",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-X2:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "PE1": [
+    {
+     "num": "PE",
+     "col": "GNYE",
+     "cross": "2.5",
+     "to": "-PE:8",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "X8:3": [
+    {
+     "num": "1001",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT05:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "X8:4": [
+    {
+     "num": "1002",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT05:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B04/10"
+    }
+   ],
+   "X150P1": [
+    {
+     "num": "LAN09",
+     "col": "CAT6",
+     "cross": "",
+     "to": "+B04-A12:X150P2",
+     "sig": "PN至A13",
+     "cable": false,
+     "page": "=A01+B02/5.a"
+    }
+   ],
+   "L1": [
+    {
+     "num": "B",
+     "col": "YE",
+     "cross": "1.5",
+     "to": "-KM3:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ],
+   "L3": [
+    {
+     "num": "N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "-KM3:6",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B01/1"
+    }
+   ]
+  }
+ },
+ "=A01+B05-H1": {
+  "part": "E05-02-0074",
+  "page": "=A01+B05/13",
+  "kind": "SignalLamp",
+  "text": "方形LED三色报警指示灯",
+  "board": false,
+  "pins": {
+   "黄": [
+    {
+     "num": "1328",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A5:31",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "绿": [
+    {
+     "num": "1329",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A5:32",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "红": [
+    {
+     "num": "1330",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A5:33",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "0V": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B06-K3:13",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A5:30",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ]
+  }
+ },
+ "=A01+B05-S1": {
+  "part": "E05-03-0039",
+  "page": "=A01+B05/12",
+  "kind": "Switch",
+  "text": "急停按钮",
+  "board": false,
+  "pins": {
+   "2": [
+    {
+     "num": "1220",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A3:32",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "1": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/12"
+    },
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-A5:9",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ]
+  }
+ },
+ "=A01+B06-A29": {
+  "part": "",
+  "page": "=A01+B06/17",
+  "kind": "Blackbox",
+  "text": "机柜插座",
+  "board": false,
+  "pins": {
+   "插座1": [
+    {
+     "num": "508",
+     "col": "BK",
+     "cross": "1.5",
+     "to": "-A41-IN:1",
+     "sig": "PWR1",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ],
+   "插座2": [
+    {
+     "num": "509",
+     "col": "BK",
+     "cross": "1.5",
+     "to": "-A25-IN:1",
+     "sig": "PWR2",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ],
+   "插座3": [
+    {
+     "num": "510",
+     "col": "BK",
+     "cross": "1.5",
+     "to": "-A18-POWER:8",
+     "sig": "PWR4",
+     "cable": false,
+     "page": "=A01+B02/5"
+    }
+   ],
+   "插座4": [
+    {
+     "num": "404",
+     "col": "BK",
+     "cross": "1.5",
+     "to": "-A19-POWER:8",
+     "sig": "PWR3",
+     "cable": false,
+     "page": "=A01+B02/4"
+    }
+   ],
+   "N": [
+    {
+     "num": "3N",
+     "col": "BU",
+     "cross": "1.5",
+     "to": "+B06-E2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B06/17"
+    }
+   ],
+   "L": [
+    {
+     "num": "3L2",
+     "col": "GN",
+     "cross": "1.5",
+     "to": "+B06-E2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B06/17"
+    }
+   ],
+   "GND": [
+    {
+     "num": "1701",
+     "col": "BK",
+     "cross": "1.5",
+     "to": "+B06-XT08:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B06/17"
+    }
+   ]
+  }
+ },
+ "=A01+B06-E1": {
+  "part": "E07-01-0137",
+  "page": "=A01+B06/17",
+  "kind": "Motor",
+  "text": "",
+  "board": false,
+  "pins": {}
+ },
+ "=A01+B06-E2": {
+  "part": "E07-01-0137",
+  "page": "=A01+B06/17",
+  "kind": "Motor",
+  "text": "",
+  "board": false,
+  "pins": {}
+ },
+ "=A01+B06-K3": {
+  "part": "OMR.MY2N-GS_DC24",
+  "page": "=A01+B05/13",
+  "kind": "Coil",
+  "text": "驱高压计时",
+  "board": false,
+  "pins": {
+   "14": [
+    {
+     "num": "1327",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A5:36",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "13": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B05-H1:0V",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    },
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A5:40",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ]
+  }
+ },
+ "=A01+B03-A28": {
+  "part": "HL-VHDCI68-RA",
+  "page": "=A01+B03/25",
+  "kind": "Blackbox",
+  "text": "",
+  "board": true,
+  "pins": {
+   "A38:VHDCI": [
+    {
+     "num": "2501",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-A42-A36:VHDCI",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "A38:2": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:1",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "A38:36": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:2",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "A38:38": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:3",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "A38:6": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:4",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "A38:4": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:5",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "A38:40": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:6",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "A38:8": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:7",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "A38:42": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:8",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "A38:48": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:9",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "A38:44": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP04:1",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "A38:46": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP04:2",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "A38:12": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP04:3",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "A38:14": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP04:4",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "A38:10": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "驱动级帘栅流to采集卡",
+     "cable": false,
+     "page": "=A01+B03/25",
+     "ext": true
+    }
+   ],
+   "A38:9": [],
+   "A38:43": [],
+   "A38:11": [],
+   "A38:45": [],
+   "A38:13": [],
+   "A38:47": [],
+   "A38:16": [],
+   "A38:15": [],
+   "A38:50": [],
+   "A38:49": [],
+   "A38:34": [],
+   "A38:33": [],
+   "A38:1": [],
+   "A38:35": [],
+   "A38:3": [],
+   "A38:37": [],
+   "A38:5": [],
+   "A38:39": [],
+   "A38:7": [],
+   "A38:41": []
+  }
+ },
+ "=A01+B03-A35": {
+  "part": "E06-02-0594",
+  "page": "=A01+B03/19",
+  "kind": "Blackbox",
+  "text": "",
+  "board": true,
+  "pins": {
+   "BNC1": [
+    {
+     "num": "1901",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP05",
+     "sig": "栅流测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "BNC2": [
+    {
+     "num": "1902",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP06",
+     "sig": "负栅流测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "BNC3": [
+    {
+     "num": "1903",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP08",
+     "sig": "阳流测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "BNC4": [
+    {
+     "num": "1904",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP07",
+     "sig": "帘栅流测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "BNC5": [
+    {
+     "num": "1905",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP13",
+     "sig": "固态入射测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "BNC6": [
+    {
+     "num": "1906",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP15",
+     "sig": "固态反射测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "BNC7": [
+    {
+     "num": "1907",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP17",
+     "sig": "入射测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "BNC8": [
+    {
+     "num": "1908",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP19",
+     "sig": "反射测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ]
+  }
+ },
+ "=A01+B03-A42": {
+  "part": "E13-01-0177",
+  "page": "=A01+B03/25",
+  "kind": "Blackbox",
+  "text": "",
+  "board": true,
+  "pins": {
+   "A36:VHDCI": [
+    {
+     "num": "2501",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-A28-A38:VHDCI",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "A36:SCSI": [
+    {
+     "num": "2502",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-A43:SCSI",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/25"
+    }
+   ]
+  }
+ },
+ "=A01+B03-A43": {
+  "part": "E13-01-0178",
+  "page": "=A01+B03/25",
+  "kind": "Blackbox",
+  "text": "",
+  "board": true,
+  "pins": {
+   "SCSI": [
+    {
+     "num": "2502",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-A42-A36:SCSI",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "2": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP04:5",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP04:6",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "14": []
+  }
+ },
+ "=A01+B03-AP1": {
+  "part": "ZB2.909.646MX",
+  "page": "=A01+B03/20",
+  "kind": "Blackbox",
+  "text": "",
+  "board": true,
+  "pins": {
+   "AP05:2出": [
+    {
+     "num": "1103",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:1",
+     "sig": "P固态供电反馈",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP05:4出": [
+    {
+     "num": "1109",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:2",
+     "sig": "P灯丝供电反馈",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP05:6出": [
+    {
+     "num": "1110",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:3",
+     "sig": "P栅极供电反馈",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP05:8出": [
+    {
+     "num": "1111",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:4",
+     "sig": "P帘栅供电反馈",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP06:2出": [
+    {
+     "num": "1112",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:5",
+     "sig": "P灯丝风冷反馈",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP06:4出": [
+    {
+     "num": "1113",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:6",
+     "sig": "P腔体风冷反馈",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP06:6出": [
+    {
+     "num": "1114",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:7",
+     "sig": "P气泵控制反馈",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP06:8出": [
+    {
+     "num": "1115",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:8",
+     "sig": "P相序检测",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP07:2出": [
+    {
+     "num": "1116",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:9",
+     "sig": "P帘栅水冷",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP07:4出": [
+    {
+     "num": "1104",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:10",
+     "sig": "P灯丝水冷",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP07:6出": [
+    {
+     "num": "1105",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:11",
+     "sig": "P阳极水冷",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP07:8出": [
+    {
+     "num": "1106",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:12",
+     "sig": "P固态水冷",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP08:2出": [
+    {
+     "num": "1107",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:13",
+     "sig": "P水负载水冷",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP08:4出": [
+    {
+     "num": "1108",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:14",
+     "sig": "P预留水冷",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP08:6出": [
+    {
+     "num": "2009",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:15",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP08:8出": [
+    {
+     "num": "2010",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT09:16",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP02:6-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP02:8-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP02:8-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP02:6-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP03:6-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP03:8-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP03:8-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP03:6-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP04:6-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP04:8-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP04:8-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP04:6-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP01:2-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP01:4-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP01:6-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP01:8-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP01:8-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP01:6-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP02:2-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP02:4-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP03:2-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP03:4-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP04:2-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP04:4-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP05:1入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP05:3入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP05:3入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP05:1入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP05:5入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP05:7入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP06:1入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP06:3入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP06:3入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP06:1入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP06:5入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP06:7入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP07:1入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP07:3入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP07:3入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP07:1入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP07:5入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP07:7入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP08:1入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP08:3入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP08:3入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP1-AP08:1入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP08:5入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP08:7入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP01:1+": [
+    {
+     "num": "2001",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT01:1",
+     "sig": "固态供电反馈",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP01:3+": [
+    {
+     "num": "2002",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT01:2",
+     "sig": "灯丝供电反馈",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP01:5+": [
+    {
+     "num": "2003",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT01:3",
+     "sig": "栅极供电反馈",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP01:7+": [
+    {
+     "num": "2004",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT01:4",
+     "sig": "帘栅供电反馈",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP02:1+": [
+    {
+     "num": "2005",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT01:5",
+     "sig": "灯丝风冷反馈",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP02:3+": [
+    {
+     "num": "2006",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT01:6",
+     "sig": "腔体风冷反馈",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP02:5+": [
+    {
+     "num": "2007",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT01:7",
+     "sig": "气泵控制反馈",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP02:7+": [
+    {
+     "num": "2008",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT01:8",
+     "sig": "相序检测NO",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP03:1+": [
+    {
+     "num": "2011",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT14:1",
+     "sig": "帘栅水节点",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP03:3+": [
+    {
+     "num": "2012",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT14:2",
+     "sig": "灯丝水节点",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP03:5+": [
+    {
+     "num": "2013",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT14:3",
+     "sig": "阳极水节点",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP03:7+": [
+    {
+     "num": "2014",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT14:4",
+     "sig": "固态水节点",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP04:1+": [
+    {
+     "num": "2015",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT14:5",
+     "sig": "水负载节点",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP04:3+": [
+    {
+     "num": "2016",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT14:6",
+     "sig": "水节点预留",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "AP04:5+": [],
+   "AP04:7+": []
+  }
+ },
+ "=A01+B03-AP2": {
+  "part": "ZB2.909.646MX",
+  "page": "=A01+B03/21",
+  "kind": "Blackbox",
+  "text": "",
+  "board": true,
+  "pins": {
+   "AP01:2-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP05:2出": [
+    {
+     "num": "2117",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:1",
+     "sig": "P备份1",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP05:1入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP05:3入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP05:3入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP05:1入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP01:4-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP05:4出": [
+    {
+     "num": "2118",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:2",
+     "sig": "P备份2",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP05:5入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP05:6出": [
+    {
+     "num": "2119",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:3",
+     "sig": "P备份3",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP05:7入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP01:6-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP01:8-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP01:8-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP01:6-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP05:8出": [
+    {
+     "num": "2120",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:4",
+     "sig": "P备份4",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP02:2-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP06:2出": [
+    {
+     "num": "2121",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:5",
+     "sig": "P备份5",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP06:1入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP06:3入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP06:3入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP06:1入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP02:4-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP06:4出": [
+    {
+     "num": "2122",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:6",
+     "sig": "P备份6",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP06:5入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP06:6出": [
+    {
+     "num": "2123",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:7",
+     "sig": "P备份7",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP06:7入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP02:6-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP02:8-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP02:8-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP02:6-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP06:8出": [
+    {
+     "num": "2124",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:8",
+     "sig": "P备份8",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP03:2-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP07:2出": [
+    {
+     "num": "1123",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:9",
+     "sig": "P灯丝风冷",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP07:1入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP07:3入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP07:3入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP07:1入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP03:4-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP07:4出": [
+    {
+     "num": "1117",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:10",
+     "sig": "P腔体风冷",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP07:5入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP07:6出": [
+    {
+     "num": "1219",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:11",
+     "sig": "P灯丝到位",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP07:7入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP03:6-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP03:8-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP03:8-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP03:6-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP07:8出": [
+    {
+     "num": "1118",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:12",
+     "sig": "P灯丝故障",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP04:2-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP08:2出": [
+    {
+     "num": "1119",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:13",
+     "sig": "P机保断开状态反馈",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP08:1入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP08:3入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP08:3入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP08:1入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP04:4-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP08:4出": [
+    {
+     "num": "1120",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:14",
+     "sig": "P机保闭合状态反馈",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP08:5入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP08:6出": [
+    {
+     "num": "1121",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:15",
+     "sig": "P接地棒反馈",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP08:7入": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP04:6-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP04:8-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP04:8-": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP2-AP04:6-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP08:8出": [
+    {
+     "num": "1122",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT10:16",
+     "sig": "P允许调谐反馈",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP01:1+": [
+    {
+     "num": "2101",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT03:1",
+     "sig": "备份1",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP01:3+": [
+    {
+     "num": "2102",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT03:2",
+     "sig": "备份2",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP01:5+": [
+    {
+     "num": "2103",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT03:3",
+     "sig": "备份3",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP01:7+": [
+    {
+     "num": "2104",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT03:4",
+     "sig": "备份4",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP02:1+": [
+    {
+     "num": "2105",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT03:5",
+     "sig": "备份5",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP02:3+": [
+    {
+     "num": "2106",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT03:6",
+     "sig": "备份6",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP02:5+": [
+    {
+     "num": "2107",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT03:7",
+     "sig": "备份7",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP02:7+": [
+    {
+     "num": "2108",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT03:8",
+     "sig": "备份8",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP04:5+": [
+    {
+     "num": "2111",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT05:5",
+     "sig": "接地棒节点",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP03:1+": [
+    {
+     "num": "2109",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT04:11",
+     "sig": "灯丝风冷",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP03:3+": [
+    {
+     "num": "2110",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT04:13",
+     "sig": "腔体风冷",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP03:5+": [
+    {
+     "num": "2113",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT07:4",
+     "sig": "灯丝到位",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP03:7+": [
+    {
+     "num": "2114",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT07:5",
+     "sig": "灯丝故障",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP04:1+": [
+    {
+     "num": "2115",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT07:8",
+     "sig": "机保断开状态反馈",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP04:3+": [
+    {
+     "num": "2116",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT07:9",
+     "sig": "机保闭合状态反馈",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "AP04:7+": [
+    {
+     "num": "2112",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT06:4",
+     "sig": "允许调谐反馈",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ]
+  }
+ },
+ "=A01+B03-AP3": {
+  "part": "ZB2.909.647MX",
+  "page": "=A01+B03/22",
+  "kind": "Blackbox",
+  "text": "",
+  "board": true,
+  "pins": {
+   "AP01:1+": [
+    {
+     "num": "1317",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:1",
+     "sig": "p固态供电控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP01:3+": [
+    {
+     "num": "1319",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:2",
+     "sig": "p灯丝供电控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP01:5+": [
+    {
+     "num": "1320",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:3",
+     "sig": "p栅极供电控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP01:7+": [
+    {
+     "num": "1321",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:4",
+     "sig": "p帘栅供电控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP02:1+": [
+    {
+     "num": "1322",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:5",
+     "sig": "p灯丝风冷控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP02:3+": [
+    {
+     "num": "1323",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:6",
+     "sig": "p腔体风冷控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP02:5+": [
+    {
+     "num": "1324",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:7",
+     "sig": "p气泵控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP02:7+": [
+    {
+     "num": "1325",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:8",
+     "sig": "p充放气控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP03:1+": [
+    {
+     "num": "1326",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:9",
+     "sig": "p风水正常",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP03:3+": [
+    {
+     "num": "1318",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT11:10",
+     "sig": "p灯丝开机",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP06:1入": [
+    {
+     "num": "+24V2",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP3-AP06:3入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP06:3入": [
+    {
+     "num": "+24V2",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP3-AP06:1入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP07:1入": [
+    {
+     "num": "+24V2",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP3-AP07:3入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP07:3入": [
+    {
+     "num": "+24V2",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP3-AP07:1入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP01:2-": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP01:4-": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP01:6-": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP3-AP01:8-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP01:8-": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP3-AP01:6-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP02:2-": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP02:4-": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP02:6-": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP3-AP02:8-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP02:8-": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP3-AP02:6-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP03:2-": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP03:4-": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP03:6-": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP3-AP03:8-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP03:8-": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP3-AP03:6-",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP05:1入": [
+    {
+     "num": "+24V2",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP3-AP05:3入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP05:3入": [
+    {
+     "num": "+24V2",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-AP3-AP05:1入",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP05:5入": [
+    {
+     "num": "+24V2",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+24V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP05:7入": [
+    {
+     "num": "+24V2",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+24V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP06:5入": [
+    {
+     "num": "+24V2",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+24V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP06:7入": [
+    {
+     "num": "+24V2",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+24V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP07:5入": [
+    {
+     "num": "+24V2",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+24V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP07:7入": [
+    {
+     "num": "+24V2",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+24V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP05:2出": [
+    {
+     "num": "2201",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT02:1",
+     "sig": "固态供电控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP05:4出": [
+    {
+     "num": "2202",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT02:2",
+     "sig": "灯丝供电控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP05:6出": [
+    {
+     "num": "2203",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT02:3",
+     "sig": "栅极供电控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP05:8出": [
+    {
+     "num": "2204",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT02:4",
+     "sig": "帘栅供电控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP06:2出": [
+    {
+     "num": "2205",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT02:5",
+     "sig": "灯丝风冷控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP06:4出": [
+    {
+     "num": "2206",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT02:6",
+     "sig": "腔体风冷控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP06:6出": [
+    {
+     "num": "2207",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT02:7",
+     "sig": "气泵控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP06:8出": [
+    {
+     "num": "2208",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT06:1",
+     "sig": "充放气控制",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP07:2出": [
+    {
+     "num": "2209",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT07:1",
+     "sig": "风水正常",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP07:4出": [
+    {
+     "num": "2210",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XT07:2",
+     "sig": "灯丝开机",
+     "cable": false,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "AP03:5+": [],
+   "AP07:6出": [],
+   "AP03:7+": [],
+   "AP07:8出": []
+  }
+ },
+ "=A01+B03-AP4": {
+  "part": "ZB2.909.649MX",
+  "page": "=A01+B03/23",
+  "kind": "Blackbox",
+  "text": "电源接口板",
+  "board": true,
+  "pins": {
+   "XP02:1": [
+    {
+     "num": "+15V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP01:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP02:3": [
+    {
+     "num": "-15V1",
+     "col": "BK",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP01:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP02:4": [
+    {
+     "num": "+5V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP01:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP02:5": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "24V-PLC",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/21"
+    }
+   ],
+   "XP02:2": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP7-XS01:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP04:13": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A5:11",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "XP04:14": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A5:12",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "XP04:7": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A5:13",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "XP04:1": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A5:21",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "XP04:9": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A5:22",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "XP04:2": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A5:23",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "XP04:3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A5:24",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "XP04:11": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A5:25",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "XP04:4": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A5:26",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "XP04:12": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A5:27",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "XP04:5": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A5:28",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "XP01:2": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A3:2",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:11": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A3:3",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:5": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A3:4",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:4": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A3:6",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:12": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A3:7",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:6": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A3:13",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:14": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A3:14",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:13": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A3:25",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:1": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A3:26",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:9": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A3:27",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A3:28",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:10": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A3:31",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP03:1": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP7-XS02:1",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP03:6": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP7-XS02:6",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP03:2": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP7-XS02:2",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP03:7": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP7-XS02:7",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP03:3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP7-XS02:3",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP03:8": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP7-XS02:8",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP03:4": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP7-XS02:4",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP03:5": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP03:9",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    },
+    {
+     "num": "2401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP7-XP01:14",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    },
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP7-XP01:15",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    },
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP7-XS02:9",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    },
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP7-XS02:5",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP03:9": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP03:5",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP01:7": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "0V-PLC",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/22"
+    }
+   ],
+   "XP01:8": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP01:15",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP01:15": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP01:8",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP04:8": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP04:15",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP04:15": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP04:8",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP04:6": [],
+   "XP04:10": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "阳联锁fromPLC",
+     "cable": false,
+     "page": "=A01+B03/23",
+     "ext": true
+    }
+   ]
+  }
+ },
+ "=A01+B03-AP5": {
+  "part": "ZB2.909.650MX",
+  "page": "=A01+B03/18",
+  "kind": "Blackbox",
+  "text": "",
+  "board": true,
+  "pins": {
+   "XP01:5": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "-X3:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP08": [
+    {
+     "num": "1818",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP14",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP14": [
+    {
+     "num": "1819",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP20",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP12": [
+    {
+     "num": "1820",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP16",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP10": [
+    {
+     "num": "1821",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP18",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP01:4": [
+    {
+     "num": "+5V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP01:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XP01:1": [
+    {
+     "num": "+15V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP01:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XP01:3": [
+    {
+     "num": "-15V1",
+     "col": "BK",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP01:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XP11": [
+    {
+     "num": "1814",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XS05:1",
+     "sig": "固态反射to保护",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP05": [
+    {
+     "num": "1816",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XS07:1",
+     "sig": "阳压to保护板",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP06": [
+    {
+     "num": "1817",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XS08:1",
+     "sig": "阳流to保护板",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP07": [
+    {
+     "num": "1812",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XS03:1",
+     "sig": "固态入射to保护",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP16": [
+    {
+     "num": "1810",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP8:XP31",
+     "sig": "故障触发from保护板",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP15": [
+    {
+     "num": "1811",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP8:XP33",
+     "sig": "触发from保护板",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP13": [
+    {
+     "num": "1815",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XS06:1",
+     "sig": "反射to保护",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP09": [
+    {
+     "num": "1813",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-XS04:1",
+     "sig": "入射to保护",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP01:2": [
+    {
+     "num": "0V2",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "0V2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/20"
+    }
+   ],
+   "XP02:14": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:15",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP02:15": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:14",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP02:16": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:17",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP02:17": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:16",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP02:18": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:19",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP02:19": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:18",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP02:20": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:21",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP02:21": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:20",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP02:22": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:23",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP02:23": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:22",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP02:24": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:25",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP02:25": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP02:24",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP04:9": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP04:10",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP04:10": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP04:9",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP04:11": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP04:12",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP04:12": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP04:11",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP04:13": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP04:14",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP04:14": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP5-XP04:13",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP02:1": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-A28-A38:2",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "XP02:2": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-A28-A38:36",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "XP02:3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-A28-A38:38",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "XP02:4": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-A28-A38:6",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "XP02:5": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-A28-A38:4",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "XP02:6": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-A28-A38:40",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "XP02:7": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-A28-A38:8",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "XP02:8": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-A28-A38:42",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "XP02:9": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-A28-A38:48",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "XP03:1": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A7:1",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "XP03:2": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A7:3",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "XP03:3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A7:5",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "XP03:4": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A7:7",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "XP03:5": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A7:9",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "XP03:6": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A7:11",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "XP03:7": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A7:13",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "XP03:8": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A7:15",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/14"
+    }
+   ],
+   "XP03:9": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "-A8:1",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B05/15"
+    }
+   ],
+   "XP04:1": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-A28-A38:44",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "XP04:2": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-A28-A38:46",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "XP04:3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-A28-A38:12",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "XP04:4": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-A28-A38:14",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "XP04:5": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-A43:2",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "XP04:6": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-A43:3",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/25"
+    }
+   ],
+   "XP02:10": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "预留FV",
+     "cable": false,
+     "page": "=A01+B03/18",
+     "ext": true
+    }
+   ],
+   "XP02:11": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "阳极电压给定",
+     "cable": false,
+     "page": "=A01+B03/18",
+     "ext": true
+    }
+   ],
+   "XP02:12": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "预留VF",
+     "cable": false,
+     "page": "=A01+B03/18",
+     "ext": true
+    }
+   ],
+   "XP02:13": [],
+   "XP03:10": [],
+   "XP03:11": [],
+   "XP03:12": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "触发toPLC+",
+     "cable": false,
+     "page": "=A01+B03/18",
+     "ext": true
+    }
+   ],
+   "XP03:13": [],
+   "XP03:14": [],
+   "XP03:15": [],
+   "XP03:16": [],
+   "XP03:17": [],
+   "XP03:18": [],
+   "XP03:19": [],
+   "XP03:20": [],
+   "XP03:21": [],
+   "XP03:22": [],
+   "XP03:23": [],
+   "XP03:24": [],
+   "XP03:25": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "触发toPLC-",
+     "cable": false,
+     "page": "=A01+B03/18",
+     "ext": true
+    }
+   ],
+   "XP04:7": [],
+   "XP04:8": [],
+   "XP04:15": []
+  }
+ },
+ "=A01+B03-AP6": {
+  "part": "ZB2.909.651MX",
+  "page": "=A01+B03/19",
+  "kind": "Blackbox",
+  "text": "",
+  "board": true,
+  "pins": {
+   "XP14": [
+    {
+     "num": "1818",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP5-XP08",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP20": [
+    {
+     "num": "1819",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP5-XP14",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP16": [
+    {
+     "num": "1820",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP5-XP12",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP18": [
+    {
+     "num": "1821",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP5-XP10",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP01:4": [
+    {
+     "num": "+5V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "-X5:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    },
+    {
+     "num": "+5V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "+B03-AP5-XP01:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    },
+    {
+     "num": "+5V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "+B03-AP4-XP02:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/23"
+    },
+    {
+     "num": "+5V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "+B03-AP7-XS01:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XP01:1": [
+    {
+     "num": "+15V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "-X5:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    },
+    {
+     "num": "+15V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "+B03-AP5-XP01:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    },
+    {
+     "num": "+15V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "+B03-AP4-XP02:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/23"
+    },
+    {
+     "num": "+15V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "+B03-AP7-XS01:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XP01:3": [
+    {
+     "num": "-15V1",
+     "col": "BK",
+     "cross": "0.5",
+     "to": "-X5:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    },
+    {
+     "num": "-15V1",
+     "col": "BK",
+     "cross": "0.5",
+     "to": "+B03-AP5-XP01:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    },
+    {
+     "num": "-15V1",
+     "col": "BK",
+     "cross": "0.5",
+     "to": "+B03-AP4-XP02:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/23"
+    },
+    {
+     "num": "-15V1",
+     "col": "BK",
+     "cross": "0.5",
+     "to": "+B03-AP7-XS01:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XP05": [
+    {
+     "num": "1901",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-A35-A35:BNC1",
+     "sig": "栅流测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XP06": [
+    {
+     "num": "1902",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-A35-A35:BNC2",
+     "sig": "负栅流测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XP08": [
+    {
+     "num": "1903",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-A35-A35:BNC3",
+     "sig": "阳流测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XP07": [
+    {
+     "num": "1904",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-A35-A35:BNC4",
+     "sig": "帘栅流测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XP13": [
+    {
+     "num": "1905",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-A35-A35:BNC5",
+     "sig": "固态入射测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XP15": [
+    {
+     "num": "1906",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-A35-A35:BNC6",
+     "sig": "固态反射测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XP17": [
+    {
+     "num": "1907",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-A35-A35:BNC7",
+     "sig": "入射测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XP19": [
+    {
+     "num": "1908",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-A35-A35:BNC8",
+     "sig": "反射测量",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XP01:5": [
+    {
+     "num": "24V-PLC",
+     "col": "RD",
+     "cross": "0.75",
+     "to": "+B03-XT09:17",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XP01:2": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "-A10:44",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B05/16"
+    }
+   ],
+   "XP21": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "驱动栅流测量",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP22": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "驱动负栅流测量",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP23": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "驱动帘栅流测量",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP24": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "驱动阳流测量",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP09": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "固态入射(IN)",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP10": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "固态反射(IN)",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP11": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "驱动级入射(IN)",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP12": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "驱动级反射(IN)",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP29": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "末级入射(IN)",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP30": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "末级反射(IN)",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP25": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "驱动级入射测量",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP26": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "驱动级入射to模拟量板",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP27": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "驱动级反射测量",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP28": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "驱动级反射to模拟量板",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP02:1": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "正栅流口0V",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP02:2": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "正栅流(级IN)",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP02:3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "正栅流口+15V",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP02:4": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "正栅流口-15V",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP03:1": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "负栅流口0V",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP03:2": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "负栅流(IN)",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP03:3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "负栅流口+15V",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP03:4": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "负栅流口-15V",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP3:1": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "帘栅流口0V",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP3:2": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "帘栅流(IN)",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP3:3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "帘栅流口+15V",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP3:4": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "帘栅流口-15V",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP4:1": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "阳流口0V",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP4:2": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "阳流(IN)",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP4:3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "阳流口+15V",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ],
+   "XP4:4": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "柜外/无对端",
+     "sig": "阳流口-15V",
+     "cable": false,
+     "page": "=A01+B03/19",
+     "ext": true
+    }
+   ]
+  }
+ },
+ "=A01+B03-AP7": {
+  "part": "ZB2.909.648MX",
+  "page": "=A01+B03/24",
+  "kind": "Blackbox",
+  "text": "",
+  "board": true,
+  "pins": {
+   "XP01:7": [
+    {
+     "num": "1314",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A5:17",
+     "sig": "PLC封锁激励",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "XP01:8": [
+    {
+     "num": "1315",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A5:18",
+     "sig": "发射机就绪",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "XP01:6": [
+    {
+     "num": "1218",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A3:5",
+     "sig": "固态正常toPLC",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:5": [
+    {
+     "num": "1217",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A3:11",
+     "sig": "外送使能toPLC",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:1": [
+    {
+     "num": "1213",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A3:21",
+     "sig": "打火故障1toPLC",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:2": [
+    {
+     "num": "1214",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A3:22",
+     "sig": "打火故障2toPLC",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:3": [
+    {
+     "num": "1215",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A3:23",
+     "sig": "固态驻波保护toPLC",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:4": [
+    {
+     "num": "1216",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A3:24",
+     "sig": "驱动级驻波保护toPLC",
+     "cable": false,
+     "page": "=A01+B05/12"
+    }
+   ],
+   "XP01:9": [
+    {
+     "num": "1316",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A5:34",
+     "sig": "灯丝联锁fromPLC",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "XP01:10": [
+    {
+     "num": "1313",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "-A5:35",
+     "sig": "总复位fromPLC",
+     "cable": false,
+     "page": "=A01+B05/13"
+    }
+   ],
+   "XS01:1": [
+    {
+     "num": "+15V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP01:1",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XS01:3": [
+    {
+     "num": "-15V1",
+     "col": "BK",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP01:3",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XS01:4": [
+    {
+     "num": "+5V1",
+     "col": "RD",
+     "cross": "0.5",
+     "to": "+B03-AP6-XP01:4",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/19"
+    }
+   ],
+   "XS01:2": [
+    {
+     "num": "0V-PLC",
+     "col": "BU",
+     "cross": "0.75",
+     "to": "+B03-AP4-XP02:2",
+     "sig": "",
+     "cable": false,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XS02:1": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP03:1",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XS02:6": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP03:6",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XS02:2": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP03:2",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XS02:7": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP03:7",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XS02:3": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP03:3",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XS02:8": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP03:8",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XS02:4": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP03:4",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP01:14": [
+    {
+     "num": "2401",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP4-XP03:5",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XP01:15": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP03:5",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XS02:9": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP03:5",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XS02:5": [
+    {
+     "num": "",
+     "col": "",
+     "cross": "",
+     "to": "+B03-AP4-XP03:5",
+     "sig": "",
+     "cable": true,
+     "page": "=A01+B03/23"
+    }
+   ],
+   "XS01:5": [],
+   "XP01:11": [],
+   "XP01:12": [],
+   "XP01:13": []
+  }
+ },
+ "=A01+B03-AP8": {
+  "part": "",
+  "page": "=A01+B03/24",
+  "kind": "Board",
+  "text": "",
+  "board": true,
+  "pins": {
+   "XP31": [
+    {
+     "num": "1810",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP5-XP16",
+     "sig": "故障触发from保护板",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "XP33": [
+    {
+     "num": "1811",
+     "col": "WH",
+     "cross": "0.5",
+     "to": "+B03-AP5-XP15",
+     "sig": "触发from保护板",
+     "cable": false,
+     "page": "=A01+B03/18"
+    }
+   ],
+   "V5": [],
+   "V4": [],
+   "V8": [],
+   "V7": [],
+   "V6": [],
+   "V9": [],
+   "SMA1": [],
+   "SMA2": []
+  }
+ }
+}

@@ -1,0 +1,1 @@
+^=A01\+B0[1-6]-(QF\d|KM\d|K\d|G\d|A\d+|AP\d+|Z1|E\d|S\d|H\d)$

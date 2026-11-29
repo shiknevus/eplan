@@ -1,0 +1,10 @@
+ARTICLE_PARTNR AsInt=22001 Index=0 def{MaxIndex=0,Name=部件编号,}
+ARTICLE_TYPENR AsInt=22002 Index=0 def{MaxIndex=0,Name=类型号码,}
+ARTICLE_ORDERNR AsInt=22003 Index=0 def{MaxIndex=0,Name=订货编号,}
+ARTICLE_DESCR1 AsInt=22004 Index=0 def{MaxIndex=0,Name=部件: 名称 1,}
+ARTICLE_DESCR2 AsInt=22005 Index=0 def{MaxIndex=0,Name=部件: 名称 2,}
+ARTICLE_DESCR3 AsInt=22006 Index=0 def{MaxIndex=0,Name=部件: 名称 3,}
+ARTICLE_NOTE AsInt=22009 Index=0 def{MaxIndex=0,Name=描述,}
+ARTICLE_ERPNR AsInt=22056 Index=0 def{MaxIndex=0,Name=ERP 编码,}
+ARTICLE_MANUFACTURER AsInt=22007 Index=0 def{MaxIndex=0,Name=制造商,}
+ARTICLE_SUPPLIER AsInt=22008 Index=0 def{MaxIndex=0,Name=供应商,}

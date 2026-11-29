@@ -1,0 +1,328 @@
+P13.WriteProtected=False
+P13.IsStarSource=False
+P13.IsNameEmpty=False
+P13.IdentifyingNameParts=Eplan.EplApi.DataModel.FunctionBasePropertyList
+P13.VisibleNameParts=Eplan.EplApi.DataModel.FunctionBasePropertyList
+P13.NameParts=Eplan.EplApi.DataModel.FunctionBasePropertyList
+P13.Location=231,175
+P13.VisibleName=P固态供电反馈
+P13.Name==A01-P固态供电反馈
+P13.GraphicalConnectionPoints=Eplan.EplApi.DataModel.PinBase[]
+P13.Block=null
+P13.LogicalAreaSegmentsLocal=Eplan.EplApi.DataModel.SymbolReference+Segment[]
+P13.HasPolylineAsLogicalArea=False
+P13.LogicalAreaSegments=Eplan.EplApi.DataModel.SymbolReference+Segment[]
+P13.GraphicalConnections=Eplan.EplApi.DataModel.SymbolReference+GraphicalConnection[]
+P13.SymbolVariant=Eplan.EplApi.DataModel.MasterData.SymbolVariant
+P13.PropertyPlacements=Eplan.EplApi.DataModel.Graphics.PropertyPlacement[]
+P13.PropertyPlacements[0].BasePoint=InsertionPoint
+P13.PropertyPlacements[0].RelationIndex=!S063059句柄无效。
+P13.PropertyPlacements[0].Relation=!S063059句柄无效。
+P13.PropertyPlacements[0].Centered=NoCentering
+P13.PropertyPlacements[0].Contents=??_??@P固态供电反馈;
+P13.PropertyPlacements[0].DisplayedProperty=Eplan.EplApi.DataModel.AnyPropertyId
+P13.PropertyPlacements[0].Parent=Eplan.EplApi.DataModel.InterruptionPoint
+P13.PropertyPlacements[0].Source=Eplan.EplApi.DataModel.InterruptionPoint
+P13.PropertyPlacements[0].IsAutomaticallyTranslated=True
+P13.PropertyPlacements[0].ParserParameter=Eplan.EplApi.DataModel.Graphics.ProjectParserParameter
+P13.PropertyPlacements[0].ParagraphSpacing=0
+P13.PropertyPlacements[0].RowSpacing=-16002
+P13.PropertyPlacements[0].AlignmentBoxHeight=0
+P13.PropertyPlacements[0].AlignmentBoxWidth=0
+P13.PropertyPlacements[0].AlignmentBoxNeverHyphenateWords=True
+P13.PropertyPlacements[0].AlignmentBoxRemoveBreaks=False
+P13.PropertyPlacements[0].AlignmentBoxFixedHeight=False
+P13.PropertyPlacements[0].AlignmentBoxFixedWidth=False
+P13.PropertyPlacements[0].IsDocked=False
+P13.PropertyPlacements[0].TextColorId=-16002
+P13.PropertyPlacements[0].Font=Eplan.EplApi.DataModel.Graphics.TextBase+FontInfo
+P13.PropertyPlacements[0].DockingDirection=DockToTop
+P13.PropertyPlacements[0].FixedLanguage=L___
+P13.PropertyPlacements[0].LanguageMode=LangModeAll
+P13.PropertyPlacements[0].HasBox=False
+P13.PropertyPlacements[0].Location=-1,0
+P13.PropertyPlacements[0].Height=-16002
+P13.PropertyPlacements[0].IsLeaderLineActivated=False
+P13.PropertyPlacements[0].DrawTextBoxType=FromLayer
+P13.PropertyPlacements[0].DrawAlignmentBox=None
+P13.PropertyPlacements[0].Justification=BottomCenter
+P13.PropertyPlacements[0].Rotation=1.5707963267949
+P13.PropertyPlacements[0].IsVisible=True
+P13.PropertyPlacements[0].Pen=Eplan.EplApi.DataModel.Graphics.Pen
+P13.PropertyPlacements[0].Layer=Eplan.EplApi.DataModel.Graphics.GraphicalLayer
+P13.PropertyPlacements[0].LayerId=403
+P13.PropertyPlacements[0].IsSetAsVisible=ByLayer
+P13.PropertyPlacements[0].IsPlaced=False
+P13.PropertyPlacements[0].DrawingOrder=64
+P13.PropertyPlacements[0].Group=null
+P13.PropertyPlacements[0].CrossReferencedObjectsAll=Eplan.EplApi.DataModel.StorableObject[]
+P13.PropertyPlacements[0].IsValid=True
+P13.PropertyPlacements[0].IsReadOnly=True
+P13.PropertyPlacements[0].IsLocked=False
+P13.PropertyPlacements[0].ObjectIdentifier=3014
+P13.PropertyPlacements[0].TypeIdentifier=45
+P13.PropertyPlacements[0].DatabaseIdentifier=30
+P13.PropertyPlacements[0].IsTransient=False
+P13.PropertyPlacements[0] M CreateFromProjectProperties(3)
+P13.PropertyPlacements[0] M CreateFromPageProperties(3)
+P13.PropertyPlacements[0] M get_Properties(0)
+P13.PropertyPlacements[0] M StoreWithSymbolPropertyPlacementSchema(1)
+P13.PropertyPlacements[0] M get_Properties(0)
+P13.PropertyPlacements[0] M get_DisplayedProperty(0)
+P13.PropertyPlacements[0] M set_DisplayedProperty(1)
+P13.PropertyPlacements[0] M get_Properties(0)
+P13.PropertyPlacements[0] M get_Properties(0)
+P13.PropertyPlacements[0] M get_Properties(0)
+P13.PropertyPlacements[0] M get_Properties(0)
+P13.PropertyPlacements[1].BasePoint=InsertionPoint
+P13.PropertyPlacements[1].RelationIndex=!S063059句柄无效。
+P13.PropertyPlacements[1].Relation=!S063059句柄无效。
+P13.PropertyPlacements[1].Centered=NoCentering
+P13.PropertyPlacements[1].Contents=??_??@=A01+B02/19.7:A;
+P13.PropertyPlacements[1].DisplayedProperty=Eplan.EplApi.DataModel.AnyPropertyId
+P13.PropertyPlacements[1].Parent=Eplan.EplApi.DataModel.InterruptionPoint
+P13.PropertyPlacements[1].Source=Eplan.EplApi.DataModel.InterruptionPoint
+P13.PropertyPlacements[1].IsAutomaticallyTranslated=True
+P13.PropertyPlacements[1].ParserParameter=Eplan.EplApi.DataModel.Graphics.ProjectParserParameter
+P13.PropertyPlacements[1].ParagraphSpacing=0
+P13.PropertyPlacements[1].RowSpacing=-16002
+P13.PropertyPlacements[1].AlignmentBoxHeight=0
+P13.PropertyPlacements[1].AlignmentBoxWidth=0
+P13.PropertyPlacements[1].AlignmentBoxNeverHyphenateWords=True
+P13.PropertyPlacements[1].AlignmentBoxRemoveBreaks=False
+P13.PropertyPlacements[1].AlignmentBoxFixedHeight=False
+P13.PropertyPlacements[1].AlignmentBoxFixedWidth=False
+P13.PropertyPlacements[1].IsDocked=True
+P13.PropertyPlacements[1].TextColorId=-16002
+P13.PropertyPlacements[1].Font=Eplan.EplApi.DataModel.Graphics.TextBase+FontInfo
+P13.PropertyPlacements[1].DockingDirection=DockToTop
+P13.PropertyPlacements[1].FixedLanguage=L___
+P13.PropertyPlacements[1].LanguageMode=LangModeAll
+P13.PropertyPlacements[1].HasBox=False
+P13.PropertyPlacements[1].Location=0,0
+P13.PropertyPlacements[1].Height=-16002
+P13.PropertyPlacements[1].IsLeaderLineActivated=False
+P13.PropertyPlacements[1].DrawTextBoxType=FromLayer
+P13.PropertyPlacements[1].DrawAlignmentBox=None
+P13.PropertyPlacements[1].Justification=BottomCenter
+P13.PropertyPlacements[1].Rotation=1.5707963267949
+P13.PropertyPlacements[1].IsVisible=True
+P13.PropertyPlacements[1].Pen=Eplan.EplApi.DataModel.Graphics.Pen
+P13.PropertyPlacements[1].Layer=Eplan.EplApi.DataModel.Graphics.GraphicalLayer
+P13.PropertyPlacements[1].LayerId=442
+P13.PropertyPlacements[1].IsSetAsVisible=ByLayer
+P13.PropertyPlacements[1].IsPlaced=False
+P13.PropertyPlacements[1].DrawingOrder=64
+P13.PropertyPlacements[1].Group=null
+P13.PropertyPlacements[1].CrossReferencedObjectsAll=Eplan.EplApi.DataModel.StorableObject[]
+P13.PropertyPlacements[1].IsValid=True
+P13.PropertyPlacements[1].IsReadOnly=True
+P13.PropertyPlacements[1].IsLocked=False
+P13.PropertyPlacements[1].ObjectIdentifier=3014
+P13.PropertyPlacements[1].TypeIdentifier=45
+P13.PropertyPlacements[1].DatabaseIdentifier=30
+P13.PropertyPlacements[1].IsTransient=False
+P13.PropertyPlacements[1] M get_Properties(0)
+P13.PropertyPlacements[1] M set_DisplayedProperty(1)
+P13.PropertyPlacements[1] M get_DisplayedProperty(0)
+P13.PropertyPlacements[1] M get_Properties(0)
+P13.PropertyPlacements[1] M get_Properties(0)
+P13.PropertyPlacements[1] M get_Properties(0)
+P13.PropertyPlacements[1] M get_Properties(0)
+P13.PropertyPlacements[1] M get_Properties(0)
+P13.PropertyPlacements[1] M CreateFromProjectProperties(3)
+P13.PropertyPlacements[1] M CreateFromPageProperties(3)
+P13.PropertyPlacements[1] M StoreWithSymbolPropertyPlacementSchema(1)
+P13.PropertyPlacementsSchemas=Eplan.EplApi.DataModel.SymbolReference+PropertyPlacementsSchemasList
+P13.UseLocalPropertyPlacements=False
+P13.SymbolWiringType=NOT_RELVANT
+P13.AreTargetsSpecifed=True
+P13.IsSetAsVisible=ByLayer
+P13.IsPlaced=True
+P13.DrawingOrder=64
+P13.Group=null
+P13.CrossReferencedObjectsAll=Eplan.EplApi.DataModel.StorableObject[]
+P13.IsValid=True
+P13.IsReadOnly=False
+P13.IsLocked=False
+P13.ObjectIdentifier=1898
+P13.TypeIdentifier=70
+P13.DatabaseIdentifier=28
+P13.IsTransient=False
+P13 M get_Properties(0)
+P13 M get_Properties(0)
+P13 M get_Properties(0)
+P13 M get_PropertyPlacements(0)
+P13 M get_PropertyPlacementsSchemas(0)
+P13 M set_UseLocalPropertyPlacements(1)
+P13 M get_UseLocalPropertyPlacements(0)
+P13 M get_Properties(0)
+P13 M get_Properties(0)
+P13 M GetNamePropertyIdsWithSeparators(0)
+P13 M SwitchLocalPropertyPlacements(1)
+P13 M GetPropertyPlacements(1)
+P13 M ReorderPropertyPlacements(1)
+P14.WriteProtected=False
+P14.IsStarSource=False
+P14.IsNameEmpty=False
+P14.IdentifyingNameParts=Eplan.EplApi.DataModel.FunctionBasePropertyList
+P14.VisibleNameParts=Eplan.EplApi.DataModel.FunctionBasePropertyList
+P14.NameParts=Eplan.EplApi.DataModel.FunctionBasePropertyList
+P14.Location=231,175
+P14.VisibleName=打火故障1toPLC
+P14.Name==A01-打火故障1toPLC
+P14.GraphicalConnectionPoints=Eplan.EplApi.DataModel.PinBase[]
+P14.Block=null
+P14.LogicalAreaSegmentsLocal=Eplan.EplApi.DataModel.SymbolReference+Segment[]
+P14.HasPolylineAsLogicalArea=False
+P14.LogicalAreaSegments=Eplan.EplApi.DataModel.SymbolReference+Segment[]
+P14.GraphicalConnections=Eplan.EplApi.DataModel.SymbolReference+GraphicalConnection[]
+P14.SymbolVariant=Eplan.EplApi.DataModel.MasterData.SymbolVariant
+P14.PropertyPlacements=Eplan.EplApi.DataModel.Graphics.PropertyPlacement[]
+P14.PropertyPlacements[0].BasePoint=InsertionPoint
+P14.PropertyPlacements[0].RelationIndex=!S063059句柄无效。
+P14.PropertyPlacements[0].Relation=!S063059句柄无效。
+P14.PropertyPlacements[0].Centered=NoCentering
+P14.PropertyPlacements[0].Contents=??_??@打火故障1toPLC;
+P14.PropertyPlacements[0].DisplayedProperty=Eplan.EplApi.DataModel.AnyPropertyId
+P14.PropertyPlacements[0].Parent=Eplan.EplApi.DataModel.InterruptionPoint
+P14.PropertyPlacements[0].Source=Eplan.EplApi.DataModel.InterruptionPoint
+P14.PropertyPlacements[0].IsAutomaticallyTranslated=True
+P14.PropertyPlacements[0].ParserParameter=Eplan.EplApi.DataModel.Graphics.ProjectParserParameter
+P14.PropertyPlacements[0].ParagraphSpacing=0
+P14.PropertyPlacements[0].RowSpacing=-16002
+P14.PropertyPlacements[0].AlignmentBoxHeight=0
+P14.PropertyPlacements[0].AlignmentBoxWidth=0
+P14.PropertyPlacements[0].AlignmentBoxNeverHyphenateWords=True
+P14.PropertyPlacements[0].AlignmentBoxRemoveBreaks=False
+P14.PropertyPlacements[0].AlignmentBoxFixedHeight=False
+P14.PropertyPlacements[0].AlignmentBoxFixedWidth=False
+P14.PropertyPlacements[0].IsDocked=False
+P14.PropertyPlacements[0].TextColorId=-16002
+P14.PropertyPlacements[0].Font=Eplan.EplApi.DataModel.Graphics.TextBase+FontInfo
+P14.PropertyPlacements[0].DockingDirection=DockToBottom
+P14.PropertyPlacements[0].FixedLanguage=L___
+P14.PropertyPlacements[0].LanguageMode=LangModeAll
+P14.PropertyPlacements[0].HasBox=False
+P14.PropertyPlacements[0].Location=0,-3
+P14.PropertyPlacements[0].Height=-16002
+P14.PropertyPlacements[0].IsLeaderLineActivated=False
+P14.PropertyPlacements[0].DrawTextBoxType=FromLayer
+P14.PropertyPlacements[0].DrawAlignmentBox=None
+P14.PropertyPlacements[0].Justification=TopCenter
+P14.PropertyPlacements[0].Rotation=0
+P14.PropertyPlacements[0].IsVisible=False
+P14.PropertyPlacements[0].Pen=Eplan.EplApi.DataModel.Graphics.Pen
+P14.PropertyPlacements[0].Layer=Eplan.EplApi.DataModel.Graphics.GraphicalLayer
+P14.PropertyPlacements[0].LayerId=403
+P14.PropertyPlacements[0].IsSetAsVisible=Invisible
+P14.PropertyPlacements[0].IsPlaced=False
+P14.PropertyPlacements[0].DrawingOrder=64
+P14.PropertyPlacements[0].Group=null
+P14.PropertyPlacements[0].CrossReferencedObjectsAll=Eplan.EplApi.DataModel.StorableObject[]
+P14.PropertyPlacements[0].IsValid=True
+P14.PropertyPlacements[0].IsReadOnly=False
+P14.PropertyPlacements[0].IsLocked=False
+P14.PropertyPlacements[0].ObjectIdentifier=1435
+P14.PropertyPlacements[0].TypeIdentifier=70
+P14.PropertyPlacements[0].DatabaseIdentifier=28
+P14.PropertyPlacements[0].IsTransient=False
+P14.PropertyPlacements[0] M get_Properties(0)
+P14.PropertyPlacements[0] M set_DisplayedProperty(1)
+P14.PropertyPlacements[0] M get_DisplayedProperty(0)
+P14.PropertyPlacements[0] M get_Properties(0)
+P14.PropertyPlacements[0] M get_Properties(0)
+P14.PropertyPlacements[0] M get_Properties(0)
+P14.PropertyPlacements[0] M get_Properties(0)
+P14.PropertyPlacements[0] M get_Properties(0)
+P14.PropertyPlacements[0] M CreateFromProjectProperties(3)
+P14.PropertyPlacements[0] M CreateFromPageProperties(3)
+P14.PropertyPlacements[0] M StoreWithSymbolPropertyPlacementSchema(1)
+P14.PropertyPlacements[1].BasePoint=InsertionPoint
+P14.PropertyPlacements[1].RelationIndex=!S063059句柄无效。
+P14.PropertyPlacements[1].Relation=!S063059句柄无效。
+P14.PropertyPlacements[1].Centered=NoCentering
+P14.PropertyPlacements[1].Contents=??_??@=A01+B02/23.2:B;
+P14.PropertyPlacements[1].DisplayedProperty=Eplan.EplApi.DataModel.AnyPropertyId
+P14.PropertyPlacements[1].Parent=Eplan.EplApi.DataModel.InterruptionPoint
+P14.PropertyPlacements[1].Source=Eplan.EplApi.DataModel.InterruptionPoint
+P14.PropertyPlacements[1].IsAutomaticallyTranslated=True
+P14.PropertyPlacements[1].ParserParameter=Eplan.EplApi.DataModel.Graphics.ProjectParserParameter
+P14.PropertyPlacements[1].ParagraphSpacing=0
+P14.PropertyPlacements[1].RowSpacing=-16002
+P14.PropertyPlacements[1].AlignmentBoxHeight=0
+P14.PropertyPlacements[1].AlignmentBoxWidth=0
+P14.PropertyPlacements[1].AlignmentBoxNeverHyphenateWords=True
+P14.PropertyPlacements[1].AlignmentBoxRemoveBreaks=False
+P14.PropertyPlacements[1].AlignmentBoxFixedHeight=False
+P14.PropertyPlacements[1].AlignmentBoxFixedWidth=False
+P14.PropertyPlacements[1].IsDocked=True
+P14.PropertyPlacements[1].TextColorId=-16002
+P14.PropertyPlacements[1].Font=Eplan.EplApi.DataModel.Graphics.TextBase+FontInfo
+P14.PropertyPlacements[1].DockingDirection=0
+P14.PropertyPlacements[1].FixedLanguage=L___
+P14.PropertyPlacements[1].LanguageMode=LangModeAll
+P14.PropertyPlacements[1].HasBox=False
+P14.PropertyPlacements[1].Location=0,0
+P14.PropertyPlacements[1].Height=-16002
+P14.PropertyPlacements[1].IsLeaderLineActivated=False
+P14.PropertyPlacements[1].DrawTextBoxType=FromLayer
+P14.PropertyPlacements[1].DrawAlignmentBox=None
+P14.PropertyPlacements[1].Justification=TopCenter
+P14.PropertyPlacements[1].Rotation=0
+P14.PropertyPlacements[1].IsVisible=True
+P14.PropertyPlacements[1].Pen=Eplan.EplApi.DataModel.Graphics.Pen
+P14.PropertyPlacements[1].Layer=Eplan.EplApi.DataModel.Graphics.GraphicalLayer
+P14.PropertyPlacements[1].LayerId=442
+P14.PropertyPlacements[1].IsSetAsVisible=ByLayer
+P14.PropertyPlacements[1].IsPlaced=False
+P14.PropertyPlacements[1].DrawingOrder=64
+P14.PropertyPlacements[1].Group=null
+P14.PropertyPlacements[1].CrossReferencedObjectsAll=Eplan.EplApi.DataModel.StorableObject[]
+P14.PropertyPlacements[1].IsValid=True
+P14.PropertyPlacements[1].IsReadOnly=False
+P14.PropertyPlacements[1].IsLocked=False
+P14.PropertyPlacements[1].ObjectIdentifier=1435
+P14.PropertyPlacements[1].TypeIdentifier=70
+P14.PropertyPlacements[1].DatabaseIdentifier=28
+P14.PropertyPlacements[1].IsTransient=False
+P14.PropertyPlacements[1] M get_Properties(0)
+P14.PropertyPlacements[1] M set_DisplayedProperty(1)
+P14.PropertyPlacements[1] M get_DisplayedProperty(0)
+P14.PropertyPlacements[1] M get_Properties(0)
+P14.PropertyPlacements[1] M get_Properties(0)
+P14.PropertyPlacements[1] M get_Properties(0)
+P14.PropertyPlacements[1] M get_Properties(0)
+P14.PropertyPlacements[1] M get_Properties(0)
+P14.PropertyPlacements[1] M CreateFromProjectProperties(3)
+P14.PropertyPlacements[1] M CreateFromPageProperties(3)
+P14.PropertyPlacements[1] M StoreWithSymbolPropertyPlacementSchema(1)
+P14.PropertyPlacementsSchemas=Eplan.EplApi.DataModel.SymbolReference+PropertyPlacementsSchemasList
+P14.UseLocalPropertyPlacements=True
+P14.SymbolWiringType=NOT_RELVANT
+P14.AreTargetsSpecifed=True
+P14.IsSetAsVisible=ByLayer
+P14.IsPlaced=True
+P14.DrawingOrder=64
+P14.Group=null
+P14.CrossReferencedObjectsAll=Eplan.EplApi.DataModel.StorableObject[]
+P14.IsValid=True
+P14.IsReadOnly=False
+P14.IsLocked=False
+P14.ObjectIdentifier=1435
+P14.TypeIdentifier=70
+P14.DatabaseIdentifier=28
+P14.IsTransient=False
+P14 M get_Properties(0)
+P14 M get_Properties(0)
+P14 M get_Properties(0)
+P14 M get_PropertyPlacements(0)
+P14 M get_PropertyPlacementsSchemas(0)
+P14 M set_UseLocalPropertyPlacements(1)
+P14 M get_UseLocalPropertyPlacements(0)
+P14 M get_Properties(0)
+P14 M get_Properties(0)
+P14 M GetNamePropertyIdsWithSeparators(0)
+P14 M SwitchLocalPropertyPlacements(1)
+P14 M GetPropertyPlacements(1)
+P14 M ReorderPropertyPlacements(1)

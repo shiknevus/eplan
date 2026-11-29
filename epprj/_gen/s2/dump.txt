@@ -1,0 +1,378 @@
+#PAGE =A01+B02/13
+Text	28/30/31865/0		131,61	txt=??_??@灯丝风冷P; rot=1.0471975511966 h=-16002
+Text	28/30/31866/0		141,61	txt=??_??@腔体风冷P; rot=1.0471975511966 h=-16002
+Text	28/30/31867/0		161,61	txt=??_??@灯丝故障P; rot=1.0471975511966 h=-16002
+Text	28/30/31868/0		165,50	txt=??_??@机保断开状态反馈P; rot=1.0471975511966 h=-16002
+Text	28/30/31869/0		175,50	txt=??_??@机保闭合状态反馈P; rot=1.0471975511966 h=-16002
+Text	28/30/31870/0		189,58	txt=??_??@接地棒反馈P; rot=1.0471975511966 h=-16002
+Text	28/30/31871/0		197,55	txt=??_??@允许调谐反馈P; rot=1.0471975511966 h=-16002
+Text	28/30/31872/0		223,56	txt=??_??@固态供电反馈P; rot=1.0471975511966 h=-16002
+Text	28/30/31873/0		234,56	txt=??_??@灯丝供电反馈P; rot=1.0471975511966 h=-16002
+Text	28/30/31874/0		244,56	txt=??_??@栅极供电反馈P; rot=1.0471975511966 h=-16002
+Text	28/30/31875/0		254,56	txt=??_??@帘栅供电反馈P; rot=1.0471975511966 h=-16002
+Text	28/30/31876/0		264,56	txt=??_??@灯丝风冷反馈P; rot=1.0471975511966 h=-16002
+Text	28/30/31877/0		274,56	txt=??_??@腔体风冷反馈P; rot=1.0471975511966 h=-16002
+Text	28/30/31878/0		284,56	txt=??_??@气泵控制反馈P; rot=1.0471975511966 h=-16002
+Text	28/30/31879/0		296,61	txt=??_??@相序检测P; rot=1.0471975511966 h=-16002
+Text	28/30/31880/0		326,61	txt=??_??@帘栅水冷P; rot=1.0471975511966 h=-16002
+Text	28/30/31881/0		336,61	txt=??_??@灯丝水冷P; rot=1.0471975511966 h=-16002
+Text	28/30/31882/0		345,61	txt=??_??@阳极水冷P; rot=1.0471975511966 h=-16002
+Text	28/30/31883/0		355,61	txt=??_??@固态水冷P; rot=1.0471975511966 h=-16002
+Text	28/30/31884/0		365,59	txt=??_??@水负载水冷P; rot=1.0471975511966 h=-16002
+Text	28/30/31885/0		376,61	txt=??_??@预留水冷P; rot=1.0471975511966 h=-16002
+Text	28/30/31886/0		385,57	txt=??_??@调谐供电反馈; rot=1.0471975511966 h=-16002
+Text	28/30/37455/0		38.8,63.3	txt=??_??@备份1P; rot=1.0471975511966 h=-16002
+Text	28/30/37456/0		48.8,63.3	txt=??_??@备份2P; rot=1.0471975511966 h=-16002
+Text	28/30/37457/0		58.8,63.3	txt=??_??@备份3P; rot=1.0471975511966 h=-16002
+Text	28/30/37458/0		68.8,63.3	txt=??_??@备份4P; rot=1.0471975511966 h=-16002
+Text	28/30/37459/0		78.8,63.3	txt=??_??@备份5P; rot=1.0471975511966 h=-16002
+Text	28/30/37460/0		88.8,63.3	txt=??_??@备份6P; rot=1.0471975511966 h=-16002
+Text	28/30/37461/0		98.8,63.3	txt=??_??@备份7P; rot=1.0471975511966 h=-16002
+Text	28/30/37462/0		108.8,63.3	txt=??_??@备份8P; rot=1.0471975511966 h=-16002
+Terminal	28/17/3244/0	=A01+B02-A2-M:31	330,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3245/0	=A01+B02-A2-M:32	340,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3246/0	=A01+B02-A2-M:33	350,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3247/0	=A01+B02-A2-M:34	360,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3248/0	=A01+B02-A2-M:35	370,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3249/0	=A01+B02-A2-M:36	380,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3250/0	=A01+B02-A2-M:37	390,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3251/0	=A01+B02-A2-M:38	400,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3252/0	=A01+B02-A2-M:21	231,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3253/0	=A01+B02-A2-M:22	241,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3254/0	=A01+B02-A2-M:23	251,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3255/0	=A01+B02-A2-M:24	261,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3256/0	=A01+B02-A2-M:25	271,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3257/0	=A01+B02-A2-M:26	281,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3258/0	=A01+B02-A2-M:27	291,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3259/0	=A01+B02-A2-M:28	301,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3260/0	=A01+B02-A2:11	135,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3261/0	=A01+B02-A2:12	145,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3262/0	=A01+B02-A2:13	155,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3263/0	=A01+B02-A2:14	165,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3264/0	=A01+B02-A2:15	175,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3265/0	=A01+B02-A2:16	185,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3266/0	=A01+B02-A2:17	195,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3267/0	=A01+B02-A2:18	205,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3268/0	=A01+B02-A2:1	40,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3269/0	=A01+B02-A2:2	50,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3270/0	=A01+B02-A2:3	60,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3271/0	=A01+B02-A2:4	70,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3272/0	=A01+B02-A2:5	80,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3273/0	=A01+B02-A2:6	90,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3274/0	=A01+B02-A2:7	100,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3275/0	=A01+B02-A2:8	110,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+PLC	28/17/3276/0	=A01+B02-A2	32,96	sym=PLCC/0 ft=西门子DI32*24VDC addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=True
+Terminal	28/17/6114/0	=A01+B02-A2-M:20	218,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/6115/0	=A01+B02-A2-M:40	407,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Function	28/17/6121/0	=A01+B02-KM3	390,151	sym=S/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Function	28/17/6122/0	=A01+B02-KM1	390,191	sym=S/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/6460/0	+B02-X3:1	25,250	sym=X/3 ft=!未将对象引用设置到对象的实例。 addrA=!未将对象引用设置到对象的实例。 addrM=!未将对象引用设置到对象的实例。 main=False
+Terminal	28/17/6461/0	+B02:3	25,241	sym=X/3 ft=!未将对象引用设置到对象的实例。 addrA= addrM=!未将对象引用设置到对象的实例。 main=False
+InterruptionPoint	28/70/1896/0	=A01-24V-PLC	408,250	sym=BP/0 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1897/0	=A01-0V-PLC	408,241	sym=BP/0 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1898/0	=A01-P固态供电反馈	231,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1899/0	=A01-P灯丝供电反馈	241,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1900/0	=A01-P栅极供电反馈	251,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1901/0	=A01-P帘栅供电反馈	261,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1902/0	=A01-P灯丝风冷反馈	271,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1903/0	=A01-P腔体风冷反馈	281,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1904/0	=A01-P气泵控制反馈	291,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1905/0	=A01-P相序检测	301,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1906/0	=A01-P帘栅水冷	330,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1907/0	=A01-P灯丝水冷	340,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1908/0	=A01-P阳极水冷	350,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1909/0	=A01-P固态水冷	360,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1910/0	=A01-P水负载水冷	370,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1911/0	=A01-P预留水冷	380,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1912/0	=A01-P灯丝风冷	135,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1913/0	=A01-P腔体风冷	145,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1915/0	=A01-P灯丝故障	165,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1916/0	=A01-P机保断开状态反馈	175,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1917/0	=A01-P机保闭合状态反馈	185,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1918/0	=A01-P接地棒反馈	195,175	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1919/0	=A01-P允许调谐反馈	205,175	sym=BP/3 ft= addrA= addrM= main=
+#PAGE =A01+B02/14
+Text	28/30/31933/0		35,61	txt=??_??@灯丝到位P; rot=1.0471975511966 h=-16002
+Text	28/30/31934/0		46,63	txt=??_??@栅压正常; rot=1.0471975511966 h=-16002
+Text	28/30/31935/0		56,63	txt=??_??@阳压正常; rot=1.0471975511966 h=-16002
+Text	28/30/31936/0		64,60	txt=??_??@帘栅压正常; rot=1.0471975511966 h=-16002
+Text	28/30/31937/0		76,63	txt=??_??@固态正常; rot=1.0471975511966 h=-16002
+Text	28/30/31938/0		80,52	txt=??_??@软启开关合闸状态; rot=1.0471975511966 h=-16002
+Text	28/30/31939/0		92,54	txt=??_??@开关柜合闸状态; rot=1.0471975511966 h=-16002
+Text	28/30/31941/0		131,63	txt=??_??@外送使能; rot=1.0471975511966 h=-16002
+Text	28/30/31943/0		153,66	txt=??_??@预留1; rot=1.0471975511966 h=-16002
+Text	28/30/31944/0		163,66	txt=??_??@预留2; rot=1.0471975511966 h=-16002
+Text	28/30/31948/0		226,61	txt=??_??@打火故障1; rot=1.0471975511966 h=-16002
+Text	28/30/31949/0		237,61	txt=??_??@打火故障2; rot=1.0471975511966 h=-16002
+Text	28/30/31950/0		245,57	txt=??_??@固态驻波保护; rot=1.0471975511966 h=-16002
+Text	28/30/31951/0		253,55	txt=??_??@驱动级驻波保护; rot=1.0471975511966 h=-16002
+Text	28/30/31952/0		266,60	txt=??_??@帘栅流过流; rot=1.0471975511966 h=-16002
+Text	28/30/31953/0		276,60	txt=??_??@正栅流过流; rot=1.0471975511966 h=-16002
+Text	28/30/31954/0		286,60	txt=??_??@负栅流过流; rot=1.0471975511966 h=-16002
+Text	28/30/31955/0		324,57	txt=??_??@阳极故障汇总; rot=1.0471975511966 h=-16002
+Text	28/30/31956/0		337,63	txt=??_??@急停输入; rot=1.0471975511966 h=-16002
+Text	28/30/31962/0		297,63	txt=??_??@阳极过流; rot=1.0471975511966 h=-16002
+Terminal	28/17/3277/0	=A01+B02-A3:1	40,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3278/0	=A01+B02-A3:2	50,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3279/0	=A01+B02-A3:3	60,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3280/0	=A01+B02-A3:4	70,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3281/0	=A01+B02-A3:5	80,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3282/0	=A01+B02-A3:6	90,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3283/0	=A01+B02-A3:7	100,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3284/0	=A01+B02-A3:8	110,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3285/0	=A01+B02-A3:11	135,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3286/0	=A01+B02-A3:12	145,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3287/0	=A01+B02-A3:13	155,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3288/0	=A01+B02-A3:14	165,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3289/0	=A01+B02-A3:15	175,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3290/0	=A01+B02-A3:16	185,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3291/0	=A01+B02-A3:17	195,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3292/0	=A01+B02-A3:18	205,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3293/0	=A01.A01+B02.B02-A3-A3:21	231,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3294/0	=A01.A01+B02.B02-A3-A3:22	241,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3295/0	=A01.A01+B02.B02-A3-A3:23	251,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3296/0	=A01.A01+B02.B02-A3-A3:24	261,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3297/0	=A01.A01+B02.B02-A3-A3:25	271,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3298/0	=A01.A01+B02.B02-A3-A3:26	281,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3299/0	=A01.A01+B02.B02-A3-A3:27	291,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3300/0	=A01.A01+B02.B02-A3-A3:28	301,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3301/0	=A01.A01+B02.B02-A3-A3:31	330,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3302/0	=A01.A01+B02.B02-A3-A3:32	340,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3303/0	=A01.A01+B02.B02-A3-A3:33	350,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3304/0	=A01.A01+B02.B02-A3-A3:34	360,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3305/0	=A01.A01+B02.B02-A3-A3:35	370,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3306/0	=A01.A01+B02.B02-A3-A3:36	380,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3307/0	=A01.A01+B02.B02-A3-A3:37	390,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3308/0	=A01.A01+B02.B02-A3-A3:38	400,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+PLC	28/17/3309/0	=A01+B02-A3	32,96	sym=PLCC/0 ft=西门子DI32*24VDC addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=True
+Function	28/17/5209/0	=A01+B02-S1	340,187	sym=SONOT1/0 ft=急停按钮 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=True
+Terminal	28/17/6116/0	=A01.A01+B02.B02-A3-A3:20	218,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/6117/0	=A01.A01+B02.B02-A3-A3:40	407,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/6462/0	+B02-X3:1	17,254	sym=X/3 ft=!未将对象引用设置到对象的实例。 addrA=!未将对象引用设置到对象的实例。 addrM=!未将对象引用设置到对象的实例。 main=False
+Terminal	28/17/6463/0	+B02:3	17,245	sym=X/3 ft=!未将对象引用设置到对象的实例。 addrA= addrM=!未将对象引用设置到对象的实例。 main=False
+InterruptionPoint	28/70/1425/0	=A01-P灯丝到位	40,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1426/0	=A01-栅压正常toPLC	50,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1427/0	=A01-阳压正常toPLC	60,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1428/0	=A01-帘栅压正常toPLC	70,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1429/0	=A01-固态正常toPLC	80,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1430/0	=A01-软启开关合闸状态toPLC	90,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1431/0	=A01-开关柜合闸状态toPLC	100,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1432/0	=A01-外送使能toPLC	135,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1433/0	=A01-预留1toPLC	155,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1434/0	=A01-预留2toPLC	165,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1435/0	=A01-打火故障1toPLC	231,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1436/0	=A01-打火故障2toPLC	241,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1437/0	=A01-固态驻波保护toPLC	251,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1438/0	=A01-驱动级驻波保护toPLC	261,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1439/0	=A01-帘栅流过流toPLC	271,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1440/0	=A01-正栅流过流toPLC	281,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1441/0	=A01-负栅流过流toPLC	291,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1442/0	=A01-阳极过流toPLC	301,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1443/0	=A01-阳极故障汇总toPLC	330,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1758/0	=A01-0V-PLC	218,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1759/0	=A01-0V-PLC	407,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1920/0	=A01-P灯丝到位	40,195	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1921/0	=A01-24V-PLC	408,254	sym=BP/0 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1922/0	=A01-0V-PLC	408,245	sym=BP/0 ft= addrA= addrM= main=
+#PAGE =A01+B02/15
+Text	28/30/31991/0		39,263	txt=??_??@固态供电控制; rot=1.0471975511966 h=-16002
+Text	28/30/31992/0		50,263	txt=??_??@灯丝供电控制
+; rot=1.0471975511966 h=-16002
+Text	28/30/31993/0		60,263	txt=??_??@栅极供电控制
+; rot=1.0471975511966 h=-16002
+Text	28/30/31994/0		69,263	txt=??_??@帘栅供电控制
+; rot=1.0471975511966 h=-16002
+Text	28/30/31995/0		80,263	txt=??_??@灯丝风冷控制
+; rot=1.0471975511966 h=-16002
+Text	28/30/31996/0		89,263	txt=??_??@腔体风冷控制
+; rot=1.0471975511966 h=-16002
+Text	28/30/31997/0		98,263	txt=??_??@气泵控制
+; rot=1.0471975511966 h=-16002
+Text	28/30/31998/0		134,262	txt=??_??@帘栅压开通p; rot=1.0471975511966 h=-16002
+Text	28/30/31999/0		145,264	txt=??_??@预留1fromP; rot=1.0471975511966 h=-16002
+Text	28/30/32000/0		155,264	txt=??_??@预留2fromP; rot=1.0471975511966 h=-16002
+Text	28/30/32001/0		163,261	txt=??_??@风水正常P; rot=1.0471975511966 h=-16002
+Text	28/30/32002/0		175,264	txt=??_??@灯丝开机P; rot=1.0471975511966 h=-16002
+Text	28/30/32003/0		184,263	txt=??_??@调谐供电控制p; rot=1.0471975511966 h=-16002
+Text	28/30/32004/0		194,263	txt=??_??@PLC封锁激励; rot=1.0471975511966 h=-16002
+Text	28/30/32005/0		231,263	txt=??_??@栅压开通p; rot=1.0471975511966 h=-16002
+Text	28/30/32006/0		242,265	txt=??_??@栅压二档p; rot=1.0471975511966 h=-16002
+Text	28/30/32007/0		252,265	txt=??_??@PLC开高压p; rot=1.0471975511966 h=-16002
+Text	28/30/32008/0		260,262	txt=??_??@PLC开阳极复位p; rot=1.0471975511966 h=-16002
+Text	28/30/32009/0		272,265	txt=??_??@开关柜合闸p; rot=1.0471975511966 h=-16002
+Text	28/30/32010/0		280,263	txt=??_??@软启开p; rot=1.0471975511966 h=-16002
+Text	28/30/32011/0		290,263	txt=??_??@电压升p; rot=1.0471975511966 h=-16002
+Text	28/30/32012/0		329,264	txt=??_??@H1黄灯; rot=1.0471975511966 h=-16002
+Text	28/30/32013/0		340,266	txt=??_??@H1绿灯; rot=1.0471975511966 h=-16002
+Text	28/30/32014/0		350,266	txt=??_??@H1红灯; rot=1.0471975511966 h=-16002
+Text	28/30/32015/0		358,263	txt=??_??@灯丝联锁fromPLC; rot=1.0471975511966 h=-16002
+Text	28/30/32016/0		370,266	txt=??_??@总复位fromPLC; rot=1.0471975511966 h=-16002
+Text	28/30/32017/0		376,263	txt=??_??@驱高压计时; rot=1.0471975511966 h=-16002
+Text	28/30/32019/0		108,264	txt=??_??@充放气控制
+; rot=1.0471975511966 h=-16002
+Text	28/30/37463/0		204,263	txt=??_??@发射机就绪; rot=1.0471975511966 h=-16002
+Text	28/30/37464/0		300,263	txt=??_??@电压降p; rot=1.0471975511966 h=-16002
+Text	28/30/38409/0		382,180	txt=??_??@K3 驱高压计时; rot=-16002 h=-16002
+Terminal	28/17/3343/0	=A01+B02-A5:1	38,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3344/0	=A01+B02-A5:2	48,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3345/0	=A01+B02-A5:3	58,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3346/0	=A01+B02-A5:4	68,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3347/0	=A01+B02-A5:5	78,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3348/0	=A01+B02-A5:6	88,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3349/0	=A01+B02-A5:7	98,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3350/0	=A01+B02-A5:8	108,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3351/0	=A01+B02-A5:9	134,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3352/0	=A01+B02-A5:10	144,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3353/0	=A01+B02-A5:11	154,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3354/0	=A01+B02-A5:12	164,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3355/0	=A01+B02-A5:13	174,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3356/0	=A01+B02-A5:14	184,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3357/0	=A01+B02-A5:15	194,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3358/0	=A01+B02-A5:16	204,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3359/0	=A01+B02-A5:17	230,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3360/0	=A01+B02-A5:18	240,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3361/0	=A01+B02-A5:19	250,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3362/0	=A01+B02-A5:20	260,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3363/0	=A01+B02-A5:21	270,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3364/0	=A01+B02-A5:22	280,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3365/0	=A01+B02-A5:23	290,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3366/0	=A01+B02-A5:24	300,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3367/0	=A01+B02-A5:25	326,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3368/0	=A01+B02-A5:26	336,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3369/0	=A01+B02-A5:27	346,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3370/0	=A01+B02-A5:28	356,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3371/0	=A01+B02-A5:29	366,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3372/0	=A01+B02-A5:30	376,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3373/0	=A01+B02-A5:31	386,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3374/0	=A01+B02-A5:32	396,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+PLC	28/17/3375/0	=A01+B02-A5	31,263	sym=PLCC/0 ft=西门子DQ32*24VDC addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Function	28/17/5210/0	=A01+B02-H1	326,200	sym=H/0 ft=黄 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=True
+Function	28/17/5211/0	=A01+B02-H2	336,200	sym=H/0 ft=绿 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=True
+Function	28/17/5212/0	=A01+B02-H3	346,200	sym=H/0 ft=红 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=True
+Function	28/17/5213/0	=A01+B02-K3	376,200	sym=KP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=True
+Function	28/17/6123/0	=A01+B02-K1	184,199	sym=KP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=True
+InterruptionPoint	28/70/1444/0	=A01-p固态供电控制	38,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1445/0	=A01-p灯丝供电控制	48,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1446/0	=A01-p栅极供电控制	58,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1447/0	=A01-p帘栅供电控制	68,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1448/0	=A01-p灯丝风冷控制	78,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1449/0	=A01-p腔体风冷控制	88,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1450/0	=A01-p气泵控制	98,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1451/0	=A01-p充放气控制	108,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1452/0	=A01-帘栅压开通p	134,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1453/0	=A01-预留1fromP	144,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1454/0	=A01-预留2fromP	154,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1455/0	=A01-p风水正常	164,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1456/0	=A01-p灯丝开机	174,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1457/0	=A01-PLC封锁激励	194,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1458/0	=A01-发射机就绪	204,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1459/0	=A01-栅压开通p	230,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1460/0	=A01-栅压二档p	240,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1461/0	=A01-PLC开高压p	250,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1462/0	=A01-PLC开阳极复位p	260,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1463/0	=A01-开关柜合闸p	270,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1464/0	=A01-软启开p	280,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1465/0	=A01-电压升p	290,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1466/0	=A01-电压降p	300,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1467/0	=A01-灯丝联锁fromPLC	356,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1468/0	=A01-总复位fromPLC	366,236	sym=BP/1 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1770/0	=A01-0V	20,87	sym=BP/0 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1771/0	=A01-0V	397,87	sym=BP/0 ft= addrA= addrM= main=
+#PAGE =A01+B02/16
+Text	28/30/37465/0		37,60.1	txt=??_??@灯丝电压; rot=1.0471975511966 h=-16002
+Text	28/30/37466/0		47,60.1	txt=??_??@灯丝电流; rot=1.0471975511966 h=-16002
+Text	28/30/37467/0		61,67.1	txt=??_??@栅压; rot=1.0471975511966 h=-16002
+Text	28/30/37468/0		71,67.1	txt=??_??@栅流; rot=1.0471975511966 h=-16002
+Text	28/30/37469/0		79,63.6	txt=??_??@负栅流; rot=1.0471975511966 h=-16002
+Text	28/30/37470/0		91,67.1	txt=??_??@阳压; rot=1.0471975511966 h=-16002
+Text	28/30/37471/0		101,67.1	txt=??_??@阳流; rot=1.0471975511966 h=-16002
+Text	28/30/37472/0		109,63.6	txt=??_??@帘栅压; rot=1.0471975511966 h=-16002
+Terminal	28/17/3409/0	=A01+B02-A6:29	330,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3410/0	=A01+B02-A6:30	340,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3411/0	=A01+B02-A6:31	350,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3412/0	=A01+B02-A6:32	360,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3413/0	=A01+B02-A6:33	370,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3414/0	=A01+B02-A6:34	380,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3415/0	=A01+B02-A6:35	390,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3416/0	=A01+B02-A6:36	400,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3417/0	=A01+B02-A6:21	231,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3418/0	=A01+B02-A6:22	241,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3419/0	=A01+B02-A6:23	251,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3420/0	=A01+B02-A6:24	261,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3421/0	=A01+B02-A6:25	271,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3422/0	=A01+B02-A6:26	281,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3423/0	=A01+B02-A6:27	291,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3424/0	=A01+B02-A6:28	301,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3425/0	=A01+B02-A6:9	135,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3426/0	=A01+B02-A6:10	145,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3427/0	=A01+B02-A6:11	155,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3428/0	=A01+B02-A6:12	165,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3429/0	=A01+B02-A6:13	175,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3430/0	=A01+B02-A6:14	185,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3431/0	=A01+B02-A6:15	195,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3432/0	=A01+B02-A6:16	205,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3433/0	=A01+B02-A6:1	40,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3434/0	=A01+B02-A6:2	50,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3435/0	=A01+B02-A6:3	60,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3436/0	=A01+B02-A6:4	70,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3437/0	=A01+B02-A6:5	80,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3438/0	=A01+B02-A6:6	90,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3439/0	=A01+B02-A6:7	100,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3440/0	=A01+B02-A6:8	110,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+PLC	28/17/3441/0	=A01+B02-A6	32,96	sym=PLCC/0 ft=西门子AI8*U/I/R/RTD addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=True
+InterruptionPoint	28/70/1717/0	=A01-灯丝电压PLC	40,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1718/0	=A01-灯丝电流PLC	50,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1719/0	=A01-栅压PLC	60,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1720/0	=A01-栅流PLC	70,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1721/0	=A01-负栅流PLC	80,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1722/0	=A01-阳压PLC	90,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1723/0	=A01-阳流PLC	100,100	sym=BP/3 ft= addrA= addrM= main=
+InterruptionPoint	28/70/1724/0	=A01-帘栅压PLC	110,100	sym=BP/3 ft= addrA= addrM= main=
+#PAGE =A01+B02/17
+Text	28/30/37473/0		39,63.6	txt=??_??@帘栅流; rot=1.0471975511966 h=-16002
+Terminal	28/17/3442/0	=A01+B02-A7:29	330,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3443/0	=A01+B02-A7:30	340,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3444/0	=A01+B02-A7:31	350,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3445/0	=A01+B02-A7:32	360,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3446/0	=A01+B02-A7:33	370,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3447/0	=A01+B02-A7:34	380,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3448/0	=A01+B02-A7:35	390,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3449/0	=A01+B02-A7:36	400,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3450/0	=A01+B02-A7:21	231,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3451/0	=A01+B02-A7:22	241,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3452/0	=A01+B02-A7:23	251,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3453/0	=A01+B02-A7:24	261,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3454/0	=A01+B02-A7:25	271,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3455/0	=A01+B02-A7:26	281,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3456/0	=A01+B02-A7:27	291,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3457/0	=A01+B02-A7:28	301,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3458/0	=A01+B02-A7:9	135,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3459/0	=A01+B02-A7:10	145,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3460/0	=A01+B02-A7:11	155,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3461/0	=A01+B02-A7:12	165,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3462/0	=A01+B02-A7:13	175,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3463/0	=A01+B02-A7:14	185,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3464/0	=A01+B02-A7:15	195,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3465/0	=A01+B02-A7:16	205,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3466/0	=A01+B02-A7:1	40,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3467/0	=A01+B02-A7:2	50,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3468/0	=A01+B02-A7:3	60,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3469/0	=A01+B02-A7:4	70,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3470/0	=A01+B02-A7:5	80,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3471/0	=A01+B02-A7:6	90,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3472/0	=A01+B02-A7:7	100,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3473/0	=A01+B02-A7:8	110,84	sym=PLCCP/0 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+PLC	28/17/3474/0	=A01+B02-A7	32,96	sym=PLCC/0 ft=西门子AI8*U/I/R/RTD addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=True
+InterruptionPoint	28/70/1725/0	=A01-帘栅流PLC	40,100	sym=BP/3 ft= addrA= addrM= main=
+#PAGE =A01+B02/18
+Text	28/30/37474/0		129,263	txt=??_??@驱阳压设置SMA; rot=1.0471975511966 h=-16002
+Text	28/30/37475/0		149,263	txt=??_??@备份设置SMA; rot=1.0471975511966 h=-16002
+PLC	28/17/3574/0	=A01+B02-A8	32,263	sym=PLCC/0 ft=西门子AQ4*U/I  ST addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=True
+Terminal	28/17/3575/0	=A01+B02-A8:1	129,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3576/0	=A01+B02-A8:2	149,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3577/0	=A01+B02-A8:3	169,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3578/0	=A01+B02-A8:4	189,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3579/0	=A01+B02-A8:5	224,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3580/0	=A01+B02-A8:6	244,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3581/0	=A01+B02-A8:7	264,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False
+Terminal	28/17/3582/0	=A01+B02-A8:8	284,252	sym=PLCCP/2 ft=!未将对象引用设置到对象的实例。 addrA=!S063109属性无效。 addrM=!S063109属性无效。 main=False

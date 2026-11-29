@@ -1,0 +1,24 @@
+new =A01+B02-A18 ERP=E13-01-0131 PartNr=E13-01-0131 (refs before: 0)
+   ref has no Article; project lookup: none
+   created Article object
+   readback(article): ERP=E13-01-0131 D1=工控机 D2=外购件 D3=PLC及周边
+   readback(ref.Article): ERP=E13-01-0131 D1=工控机 D2=外购件 D3=PLC及周边
+   PartNr=E13-01-0131 refs now: 1
+new =A01+B03-A24 ERP=E13-01-0177 PartNr=E13-01-0177 (refs before: 0)
+   ref has no Article; project lookup: none
+   created Article object
+   readback(article): ERP=E13-01-0177 D1=PG-785xR采集卡 D2=外购件 D3=PLC及周边
+   readback(ref.Article): ERP=E13-01-0177 D1=PG-785xR采集卡 D2=外购件 D3=PLC及周边
+   PartNr=E13-01-0177 refs now: 1
+new =A01+B03-A26 ERP=E13-01-0178 PartNr=E13-01-0178 (refs before: 0)
+   ref has no Article; project lookup: none
+   created Article object
+   readback(article): ERP=E13-01-0178 D1=端子台HL-SCSI-26P（CN）-MINI+3米数据线 D2=外购件 D3=PLC及周边
+   readback(ref.Article): ERP=E13-01-0178 D1=端子台HL-SCSI-26P（CN）-MINI+3米数据线 D2=外购件 D3=PLC及周边
+   PartNr=E13-01-0178 refs now: 1
+new =A01+B03-A28 ERP=E13-01-0177 PartNr=HL-VHDCI68-RA (refs before: 0)
+   ref has no Article; project lookup: none
+   created Article object
+   readback(article): ERP=E13-01-0177 D1=端子台HL-VHDCI68-RA D2=外购件 D3=PLC及周边
+   readback(ref.Article): ERP=E13-01-0177 D1=端子台HL-VHDCI68-RA D2=外购件 D3=PLC及周边
+   PartNr=HL-VHDCI68-RA refs now: 1
