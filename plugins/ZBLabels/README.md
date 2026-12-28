@@ -1,6 +1,6 @@
 ﻿# Y044 配电分机原生标注 v1.1
 
-适用版本为 Eplan Electric P8 2026.0.3，程序已在本机登记为随 EPLAN 加载。本机加载文件为 `D:\eplanprj\plugins\ZBLabels\bin\Eplan.EplAddIn.ZBLabels11.dll`。
+适用版本为 Eplan Electric P8 2026.0.3。按[根目录说明](../../README.md#zblabels-插件)部署后，在 EPLAN 中加载 `plugins\ZBLabels\bin\Eplan.EplAddIn.ZBLabels11.dll`。
 
 ## 使用
 
