@@ -5,8 +5,8 @@ using Eplan.EplApi.ApplicationFramework;
 using Eplan.EplApi.DataModel;
 using Eplan.EplApi.Gui;
 using Eplan.EplApi.HEServices;
-[assembly: System.Reflection.AssemblyTitle("Eplan.EplAddIn.ZBLabels")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyTitle("Eplan.EplAddIn.ZBLabels11")]
+[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
 namespace ZB.NativeLabels {
  public class Module : IEplAddIn {
    internal const string Tab="自动出图", Group="Y044 配电分机", Check="ZBLabelCheck", Run="ZBLabelApply";
@@ -19,7 +19,7 @@ namespace ZB.NativeLabels {
          var t=bar.GetTab(Tab)??bar.AddTab(Tab);var g=t.GetCommandGroup(Group)??t.AddCommandGroup(Group);
          if(g.GetCommand(Check)==null)g.AddCommand("检查标注",Check,"检查当前布局页","只读核对设备位号、引线和可用空间");
          if(g.GetCommand(Run)==null)g.AddCommand("自动标注",Run,"生成或更新原生标注","更新过期视图，排列断路器位号和引线");
-         Log("ribbon check="+(g.GetCommand(Check)!=null)+" apply="+(g.GetCommand(Run)!=null));
+         Log("v1.1 ribbon check="+(g.GetCommand(Check)!=null)+" apply="+(g.GetCommand(Run)!=null));
        }catch(Exception e){Log(e.ToString());}
      });
    }
@@ -45,7 +45,7 @@ namespace ZB.NativeLabels {
            }
          }
        }
-       Log((write?"apply ":"check ")+result);
+       Log("v1.1 "+(write?"apply ":"check ")+result);
        if(!silent)MessageBox.Show(result,Group,MessageBoxButtons.OK,MessageBoxIcon.Information);
        return true;
      }catch(Exception e){
@@ -54,12 +54,12 @@ namespace ZB.NativeLabels {
    }
  }
  public class CheckAction:IEplAction {
-   public bool OnRegister(ref string name,ref int n){name=Module.Check;n=20;return true;}
+   public bool OnRegister(ref string name,ref int n){name=Module.Check;n=25;return true;}
    public bool Execute(ActionCallingContext ctx){string silent="";ctx.GetParameter("SILENT",ref silent);return Module.Execute(false,silent=="1");}
    public void GetActionProperties(ref ActionProperties p){}
  }
  public class ApplyAction:IEplAction {
-   public bool OnRegister(ref string name,ref int n){name=Module.Run;n=20;return true;}
+   public bool OnRegister(ref string name,ref int n){name=Module.Run;n=25;return true;}
    public bool Execute(ActionCallingContext ctx){return Module.Execute(true,false);}
    public void GetActionProperties(ref ActionProperties p){}
  }

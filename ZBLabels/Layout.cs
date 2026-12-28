@@ -26,7 +26,7 @@ namespace ZB.NativeLabels {
      a.Location=offset;a.IsLeaderLineActivated=leader;
      if(leader){var pen=a.Pen;pen.ColorId=0;pen.Width=0.13;a.Pen=pen;}
    }
-   // Only the verified text/line pairs from the old drawing can be retired.
+   // Handle partial manual cleanup. A missing object is harmless; a modified one is protected.
    static List<Placement> Legacy(Page page){
      var old=new List<Placement>();
      string[] names={"QF1","QF2","QF4","QF3","QF5"};
@@ -36,14 +36,22 @@ namespace ZB.NativeLabels {
        double x=35+i*8.5;
        var txt=all.FirstOrDefault(b=>b.ObjectIdentifier==411967+2*i);
        var seg=all.FirstOrDefault(b=>b.ObjectIdentifier==411968+2*i);
-       if(txt==null && seg==null)continue;
-       var t=txt as Text;var l=seg as Line;
-       Require(t!=null&&l!=null&&t.GetDisplayString()==names[i]&&Near(t.Location.X,x)&&Near(t.Location.Y,113)
-         &&Near(t.Height,2.2)&&t.TextColorId==1&&Near(l.StartPoint.X,x)&&Near(l.StartPoint.Y,111.1)
-         &&Near(l.EndPoint.X,end[i])&&Near(l.EndPoint.Y,103.7),"原有 QF 文字或引线已改动，保留现场并停止。");
-       old.Add(t);old.Add(l);
+       if(txt!=null){
+         var t=txt as Text;
+         Require(t!=null&&t.GetDisplayString()==names[i]&&Near(t.Location.X,x)&&Near(t.Location.Y,113)
+           &&Near(t.Height,2.2)&&t.TextColorId==1,
+           names[i]+" 旧文字与原图不符，已保留。请检查对象 "+txt.ObjectIdentifier+"。");
+         old.Add(t);
+       }
+       if(seg!=null){
+         var l=seg as Line;
+         Require(l!=null&&Near(l.StartPoint.X,x)&&Near(l.StartPoint.Y,111.1)
+           &&Near(l.EndPoint.X,end[i])&&Near(l.EndPoint.Y,103.7),
+           names[i]+" 旧引线与原图不符，已保留。请检查对象 "+seg.ObjectIdentifier+"。");
+         old.Add(l);
+       }
      }
-     Require(old.Count==0||old.Count==10,"原有标注只有部分存在，请先核对。");
+
      return old;
    }
    public static string Apply(Page page,bool write){
@@ -99,6 +107,7 @@ namespace ZB.NativeLabels {
        if(!old.Any(z=>z.ObjectIdentifier==t.ObjectIdentifier)&&Math.Abs(t.Location.Y-y)<3.2&&t.Location.X>start-gap&&t.Location.X<start+gap*items.Length)
          throw new InvalidOperationException("拟排版区域存在其他文字，请核对。");
      }
+     int textCount=old.OfType<Text>().Count(), lineCount=old.OfType<Line>().Count();
      if(write){
        for(int i=0;i<items.Length;i++){
          var q=items[i];
@@ -114,7 +123,7 @@ namespace ZB.NativeLabels {
        foreach(var obj in old)obj.Remove();
      }
      return "A4、A5 保留原生位号和位置。"+Environment.NewLine+"断路器从左到右为 "+string.Join("  ",items.Select(q=>q.tag))+
-       Environment.NewLine+(write?"已排版":"预计排版")+" "+items.Length+" 个原生位号和引线，"+(old.Count==0?"无旧文字需要替换。":(write?"已替换":"将替换")+" 5 组旧文字和直线。")+
+       Environment.NewLine+(write?"已排版":"预计排版")+" "+items.Length+" 个原生位号和引线，"+(old.Count==0?"无需替换旧标注。":(write?"已替换":"将替换")+" "+textCount+" 个旧文字和 "+lineCount+" 条旧引线。")+
        (stale&&!write?"\r\n有过期视图，执行时会先刷新并重新检查。":"");
    }
  }
