@@ -1,0 +1,14 @@
+**/build/
+**/obj/
+**/bin/
+.vs/
+*.user
+*.suo
+*.pdb
+*.log
+*.tmp
+*.lck
+*.dll
+*.exe
+*.elk
+*.edb/

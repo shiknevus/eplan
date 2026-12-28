@@ -1,0 +1,121 @@
+﻿using System;
+using System.Linq;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using Eplan.EplApi.Base;
+using Eplan.EplApi.DataModel;
+using Eplan.EplApi.DataModel.E3D;
+using Eplan.EplApi.DataModel.Graphics;
+namespace ZB.NativeLabels {
+ internal static class Layout {
+   const int Tag=20215;
+   static void Require(bool ok,string why){if(!ok)throw new InvalidOperationException(why);}
+   static bool Near(double a,double b){return Math.Abs(a-b)<0.04;}
+   static string NameOf(ViewPart b){var s=b.Source as Function3D;return s==null?"":s.Name;}
+   static PropertyPlacement Label(ViewPart b){
+     var arr=b.PropertyPlacements.Where(a=>a.DisplayedProperty.AsInt==Tag).ToArray();
+     Require(arr.Length==1,"视图部件缺少唯一的设备标识属性 20215。请核对组件标签方案。");
+     return arr[0];
+   }
+   static void CheckView(ViewPlacement v){
+     Require(v.ViewDirection.ToString()=="FromFront" && Near(v.Scale,10) && !v.ModelRotated90Degrees && !v.ModelRotated270Degrees,"仅支持本图未旋转的 1∶10 正视图。");
+   }
+   static void SetLabel(PropertyPlacement a,PointD offset,double height,bool leader){
+     a.IsVisible=true;a.Height=height;a.TextColorId=1;
+     a.Justification=TextBase.JustificationType.MiddleCenter;
+     a.Location=offset;a.IsLeaderLineActivated=leader;
+     if(leader){var pen=a.Pen;pen.ColorId=0;pen.Width=0.13;a.Pen=pen;}
+   }
+   // Only the verified text/line pairs from the old drawing can be retired.
+   static List<Placement> Legacy(Page page){
+     var old=new List<Placement>();
+     string[] names={"QF1","QF2","QF4","QF3","QF5"};
+     double[] end={45.24,48.84,52.44,55.08,56.92};
+     var all=page.AllFirstLevelPlacements;
+     for(int i=0;i<5;i++){
+       double x=35+i*8.5;
+       var txt=all.FirstOrDefault(b=>b.ObjectIdentifier==411967+2*i);
+       var seg=all.FirstOrDefault(b=>b.ObjectIdentifier==411968+2*i);
+       if(txt==null && seg==null)continue;
+       var t=txt as Text;var l=seg as Line;
+       Require(t!=null&&l!=null&&t.GetDisplayString()==names[i]&&Near(t.Location.X,x)&&Near(t.Location.Y,113)
+         &&Near(t.Height,2.2)&&t.TextColorId==1&&Near(l.StartPoint.X,x)&&Near(l.StartPoint.Y,111.1)
+         &&Near(l.EndPoint.X,end[i])&&Near(l.EndPoint.Y,103.7),"原有 QF 文字或引线已改动，保留现场并停止。");
+       old.Add(t);old.Add(l);
+     }
+     Require(old.Count==0||old.Count==10,"原有标注只有部分存在，请先核对。");
+     return old;
+   }
+   public static string Apply(Page page,bool write){
+     Require(page!=null && page.Name=="=Y044+Prod.布局图.145.z/7","请打开 Y044 布局图 145.z 第 7 页。");
+     var views=page.AllFirstLevelPlacements.OfType<ViewPlacement>().ToArray();
+     var main=views.SingleOrDefault(v=>v.ObjectIdentifier==309160);
+     var detail=views.SingleOrDefault(v=>v.ObjectIdentifier==357367);
+     Require(main!=null&&detail!=null&&detail.Properties[36507].ToString()=="Y044_Breakers","未找到配套的正视图和 Y044_Breakers 局部视图。");
+     CheckView(main);CheckView(detail);
+     var old=Legacy(page);
+     bool stale=!detail.IsUpToDate||!main.IsUpToDate;
+     if(write){
+       if(!main.IsUpToDate)main.Update();
+       if(!detail.IsUpToDate)detail.Update();
+       Require(main.IsUpToDate&&detail.IsUpToDate,"视图没有成功刷新。");
+     }
+     var front=main.SubPlacements.OfType<ViewPart>().ToArray();
+     foreach(var id in new[]{"-A4","-A5"}){
+       var b=front.SingleOrDefault(x=>NameOf(x)=="=Y044+A4"+id && ((Function3D)x.Source).ArticleReferences.Length>0);
+       Require(b!=null,"缺少主视图设备 "+id);
+       var a=Label(b);
+       Require(a.GetDisplayString()==id,"主视图属性与设备不符。");
+       // A5's open left panel avoids the ventilation grille. Preserve user offsets.
+       if(write && (!a.IsVisible || a.TextColorId!=1 || !Near(a.Height,24))) SetLabel(a,a.Location,24,false);
+     }
+     var parts=detail.SubPlacements.OfType<ViewPart>().Where(b=>Regex.IsMatch(NameOf(b),@"^=Y044\+A4-QF\d+$")).ToArray();
+     var items=parts.GroupBy(NameOf).Select(grp=>{
+       var roots=grp.Where(b=>((Function3D)b.Source).ArticleReferences.Length>0).ToArray();
+       Require(roots.Length==1,"无法确定主部件 "+grp.Key);
+       var root=roots[0];var no=((Function3D)root.Source).ArticleReferences[0].PartNr;
+       bool one=no=="IC65N-D16A-1P";
+       Require(one||no=="IC65N-D63A-2P"||no=="IC65N-D32A-2P","未标定的断路器宏 "+no);
+       // Pick the top subcomponent of the 1P macro so its leader terminates at the top edge.
+       var target=one?grp.SingleOrDefault(z=>Near(z.Location.Y-root.Location.Y,8.62)&&Near(z.Location.X-root.Location.X,0.64)):root;
+       Require(target!=null,"单极开关上端几何已变化，请核对部件宏。");
+       var label=Label(target);
+       var tag=label.GetDisplayString();
+       Require(grp.Key.EndsWith(tag)&&tag.StartsWith("-QF"),"位号不匹配 "+grp.Key);
+       var labels=grp.SelectMany(z=>z.PropertyPlacements).Where(q=>q.DisplayedProperty.AsInt==Tag).ToArray();
+       Require(labels.All(a=>a.GetDisplayString()==tag),"同一组件内存在不同位号。");
+       return new {root,target,tag,one,labels,center=root.Location.X+(one?0.94:1.82),top=root.Location.Y+(one?8.9:9.4)};
+     }).OrderBy(q=>q.center).ToArray();
+     Require(items.Length>0&&items.Length<=6,"局部视图支持一排 1 至 6 个断路器。");
+     var r=detail.Rectangle;var ll=r.LowerLeftCorner;var ur=r.UpperRightCorner;
+     Require(Near(ur.X-ll.X,45)&&Near(ur.Y-ll.Y,30),"局部视图尺寸与模板不符。");
+     double y=items.Max(q=>q.top)+9.58;
+     double gap=Math.Max(8.5,items.Max(q=>q.tag.Length)*1.65+1.6);
+     double mid=Math.Round(items.Average(q=>q.center),0);
+     double start=mid-gap*(items.Length-1)*0.5;
+     Require(items.All(q=>Math.Abs(q.top+9.58-y)<0.65)&&y<=ur.Y+0.35&&y>ll.Y+12&&start-gap*.42>ll.X && start+gap*(items.Length-1+.42)<ur.X,"可用空间不足，已停止排版。");
+     for(int i=1;i<items.Length;i++)Require(items[i].center-items[i-1].center>1.3,"设备投影重叠。");
+     foreach(var t in page.AllFirstLevelPlacements.OfType<Text>()){
+       if(!old.Any(z=>z.ObjectIdentifier==t.ObjectIdentifier)&&Math.Abs(t.Location.Y-y)<3.2&&t.Location.X>start-gap&&t.Location.X<start+gap*items.Length)
+         throw new InvalidOperationException("拟排版区域存在其他文字，请核对。");
+     }
+     if(write){
+       for(int i=0;i<items.Length;i++){
+         var q=items[i];
+         foreach(var a in q.labels)if(a.ObjectIdentifier!=q.target.ObjectIdentifier && a.IsVisible)a.IsVisible=false;
+         // Local property origins, in model mm, measured from the macro's projection.
+         var p=q.target.Location;
+         var point=new PointD((start+gap*i-p.X)*detail.Scale-(q.one?3:18.2),(y-p.Y)*detail.Scale-(q.one?1.35:47));
+         SetLabel(Label(q.target),point,22,true);
+         var check=Label(q.target);
+         Require(check.IsVisible && check.IsLeaderLineActivated && check.GetDisplayString()==q.tag && Near(check.Location.X,point.X)&&Near(check.Location.Y,point.Y)
+           && q.labels.Count(a=>a.IsVisible)==1,"属性回读失败 "+q.tag);
+       }
+       foreach(var obj in old)obj.Remove();
+     }
+     return "A4、A5 保留原生位号和位置。"+Environment.NewLine+"断路器从左到右为 "+string.Join("  ",items.Select(q=>q.tag))+
+       Environment.NewLine+(write?"已排版":"预计排版")+" "+items.Length+" 个原生位号和引线，"+(old.Count==0?"无旧文字需要替换。":(write?"已替换":"将替换")+" 5 组旧文字和直线。")+
+       (stale&&!write?"\r\n有过期视图，执行时会先刷新并重新检查。":"");
+   }
+ }
+}
