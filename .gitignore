@@ -1,0 +1,63 @@
+# 本机资料及临时作业
+/common/
+/commondoc/
+/tmp/
+/output/
+/*/PROD/
+/*/doc/
+!/Yedz/doc/
+/Yedz/doc/*
+!/Yedz/doc/output/
+/Yedz/doc/output/*
+!/Yedz/doc/output/fnbase/
+!/Yedz/doc/output/fnbase/**
+/*/backup/
+/*/buckup/
+*.[eE][mM][aA]
+
+# 工具构建与个人设置
+/plugins/**/*.dll
+/plugins/**/*.exe
+/plugins/**/*.elk
+/plugins/**/*.edb/
+**/bin/
+**/obj/
+**/build/
+.vs/
+__pycache__/
+*.pyc
+*.pdb
+*.user
+*.suo
+*.tmp
+*.log
+*.LOG
+*.bak
+*.crdownload
+~$*
+Thumbs.db
+desktop.ini
+.env
+
+# EPLAN 数据库的本机锁和会话文件
+*.lck
+*.~hx*
+*.~fm
+**/Project Logs for */
+**/__Previews/
+**/History/
+
+# 仅忽略已验证可重建的主库索引与工程摘要，保留子库索引和 Y044 必需的两份索引。
+/Y011/EPLAN/*.edb/ProjectInfo.xml
+/Y011/EPLAN/*.edb/*.eox
+/Y034/EPLAN/*.edb/ProjectInfo.xml
+/Y034/EPLAN/*.edb/*.eox
+/Y044/EPLAN/*.edb/ProjectInfo.xml
+/Y044/EPLAN/*.edb/*.eox
+/Yedz/EPLAN/*.edb/ProjectInfo.xml
+/Yedz/EPLAN/*.edb/*.eox
+!/Y044/EPLAN/Y044.edb/Blob.eox
+!/Y044/EPLAN/Y044.edb/XBlob.eox
+
+# 工程主库的大对象文件暂留在本机；子库同名文件继续随库保存。
+/Y*/EPLAN/*.edb/XBlob.eod

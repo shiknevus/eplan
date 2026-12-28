@@ -10,9 +10,10 @@
 
 ## 构建和更新
 
-在仓库根目录使用 PowerShell 执行以下命令。
+在仓库根目录使用 PowerShell 进入插件目录后执行以下命令。
 
 ```powershell
+Set-Location -LiteralPath .\plugins
 .\ZBLabels\Build.ps1
 git status --short
 git diff -- ZBLabels
