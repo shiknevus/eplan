@@ -1,6 +1,6 @@
 ﻿# Y044 配电分机原生标注 v1.1
 
-适用版本为 Eplan Electric P8 2026.0.3，程序已在本机登记为随 EPLAN 加载。安装目录为 D:\eplanprj\common\tools\ZBLabels。保留此目录及其中的 DLL。
+适用版本为 Eplan Electric P8 2026.0.3，程序已在本机登记为随 EPLAN 加载。本机加载文件为 `D:\eplanprj\plugins\ZBLabels\bin\Eplan.EplAddIn.ZBLabels11.dll`。
 
 ## 使用
 
@@ -25,8 +25,8 @@ v1.1 用只剩 QF4、QF3、QF5 三条旧引线的现场副本再次验证。五�
 
 v1.0 于 2026-12-28 在 Y044 工程副本执行首次替换、重复排版、强制刷新两个模型视图后重新排版。各次都关闭工程，再只读重开并导出 PDF。三次整页以同一倍率渲染，像素差均为 0。五个 QF 各显示一次。与原图相比，变化位于 QF 区域和图签修改日期。
 
-当前桌面会话已通过 EPLAN API 回读两个功能区命令，并在原图运行只读检查。未重启用户的 EPLAN 测试启动加载。功能区截图服务不可用。
+2026-12-28 迁移到 plugins 仓库后，已核对 EPLAN 登记路径和两个功能区命令，并在第 7 页通过只读检查。
 
 ## 维护
 
-源文件为 Layout.cs 和 Addin.cs。Build.ps1 使用本机 .NET Framework 4.x 编译器及 EPLAN 2026.0.3 程序集，在 build 子目录生成 DLL，不会替换已加载的版本。插件迁移到其他电脑时需要在相应 EPLAN 环境重新注册。
+源文件为 Layout.cs 和 Addin.cs。Build.ps1 使用本机 .NET Framework 4.x 编译器及 EPLAN 2026.0.3 程序集，在 build 子目录生成 DLL，不会替换已加载的版本。显式指定 -Deploy 会复制到 bin 目录，之后需在 EPLAN 中注册或重新加载。其他安装路径可用 -EplanBin 指定平台的 Bin 目录。
