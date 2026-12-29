@@ -7,7 +7,16 @@ using Eplan.EplApi.DataModel;
 using Eplan.EplApi.DataModel.E3D;
 using Eplan.EplApi.DataModel.Graphics;
 namespace ZB.NativeLabels {
+ // Compatibility path for the original, calibrated native property placements.
  internal static class Layout {
+   internal static bool Matches(Page page,ViewPlacement[] views){
+     if(page.Name!="=Y044+Prod.布局图.145.z/7")return false;
+     var detail=views.SingleOrDefault(v=>v.ObjectIdentifier==357367);
+     return detail!=null && views.Any(v=>v.ObjectIdentifier==309160)
+       && !detail.Properties[36507].IsEmpty && detail.Properties[36507].ToString()=="Y044_Breakers";
+   }
+   internal static bool IsDetail(ViewPlacement view){return view.ObjectIdentifier==357367;}
+   internal static bool IsBreaker(string name){return Regex.IsMatch(name,@"^=Y044\+A4-QF\d+$");}
    const int Tag=20215;
    static void Require(bool ok,string why){if(!ok)throw new InvalidOperationException(why);}
    static bool Near(double a,double b){return Math.Abs(a-b)<0.04;}
@@ -54,22 +63,23 @@ namespace ZB.NativeLabels {
 
      return old;
    }
-   public static string Apply(Page page,bool write){
+   public static string Apply(Page page,bool write,bool detailOnly){
      Require(page!=null && page.Name=="=Y044+Prod.布局图.145.z/7","请打开 Y044 布局图 145.z 第 7 页。");
      var views=page.AllFirstLevelPlacements.OfType<ViewPlacement>().ToArray();
      var main=views.SingleOrDefault(v=>v.ObjectIdentifier==309160);
      var detail=views.SingleOrDefault(v=>v.ObjectIdentifier==357367);
      Require(main!=null&&detail!=null&&detail.Properties[36507].ToString()=="Y044_Breakers","未找到配套的正视图和 Y044_Breakers 局部视图。");
-     CheckView(main);CheckView(detail);
+     if(!detailOnly)CheckView(main);
+     CheckView(detail);
      var old=Legacy(page);
-     bool stale=!detail.IsUpToDate||!main.IsUpToDate;
+     bool stale=!detail.IsUpToDate||(!detailOnly&&!main.IsUpToDate);
      if(write){
-       if(!main.IsUpToDate)main.Update();
+       if(!detailOnly&&!main.IsUpToDate)main.Update();
        if(!detail.IsUpToDate)detail.Update();
-       Require(main.IsUpToDate&&detail.IsUpToDate,"视图没有成功刷新。");
+       Require((detailOnly||main.IsUpToDate)&&detail.IsUpToDate,"视图没有成功刷新。");
      }
      var front=main.SubPlacements.OfType<ViewPart>().ToArray();
-     foreach(var id in new[]{"-A4","-A5"}){
+     if(!detailOnly)foreach(var id in new[]{"-A4","-A5"}){
        var b=front.SingleOrDefault(x=>NameOf(x)=="=Y044+A4"+id && ((Function3D)x.Source).ArticleReferences.Length>0);
        Require(b!=null,"缺少主视图设备 "+id);
        var a=Label(b);
@@ -77,7 +87,7 @@ namespace ZB.NativeLabels {
        // A5's open left panel avoids the ventilation grille. Preserve user offsets.
        if(write && (!a.IsVisible || a.TextColorId!=1 || !Near(a.Height,24))) SetLabel(a,a.Location,24,false);
      }
-     var parts=detail.SubPlacements.OfType<ViewPart>().Where(b=>Regex.IsMatch(NameOf(b),@"^=Y044\+A4-QF\d+$")).ToArray();
+     var parts=detail.SubPlacements.OfType<ViewPart>().Where(b=>IsBreaker(NameOf(b))).ToArray();
      var items=parts.GroupBy(NameOf).Select(grp=>{
        var roots=grp.Where(b=>((Function3D)b.Source).ArticleReferences.Length>0).ToArray();
        Require(roots.Length==1,"无法确定主部件 "+grp.Key);
@@ -122,8 +132,8 @@ namespace ZB.NativeLabels {
        }
        foreach(var obj in old)obj.Remove();
      }
-     return "A4、A5 保留原生位号和位置。"+Environment.NewLine+"断路器从左到右为 "+string.Join("  ",items.Select(q=>q.tag))+
-       Environment.NewLine+(write?"已排版":"预计排版")+" "+items.Length+" 个原生位号和引线，"+(old.Count==0?"无需替换旧标注。":(write?"已替换":"将替换")+" "+textCount+" 个旧文字和 "+lineCount+" 条旧引线。")+
+     return (detailOnly?"":"A4、A5 保留原生位号和位置。"+Environment.NewLine)+"断路器从左到右为 "+string.Join("  ",items.Select(q=>q.tag))+
+       Environment.NewLine+(write?"已排版":"预计排版")+" "+items.Length+" 个断路器原生位号和引线。"+(old.Count==0?"":(write?"已替换":"将替换")+" "+textCount+" 个旧文字和 "+lineCount+" 条旧引线。")+
        (stale&&!write?"\r\n有过期视图，执行时会先刷新并重新检查。":"");
    }
  }

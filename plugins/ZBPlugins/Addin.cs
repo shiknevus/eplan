@@ -6,10 +6,17 @@ using Eplan.EplApi.DataModel;
 using Eplan.EplApi.Gui;
 using Eplan.EplApi.HEServices;
 [assembly: System.Reflection.AssemblyTitle("Eplan.EplAddIn.ZBLabels11")]
-[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("2.0.0.0")]
 namespace ZB.NativeLabels {
- public class Module : IEplAddIn {
-   internal const string Tab="自动出图", Group="Y044 配电分机", Check="ZBLabelCheck", Run="ZBLabelApply";
+ public class Module : IEplAddIn, IEplAddInShadowCopy {
+   // EPLAN can shadow-copy only the managed DLL. Resolve the Rust executable
+   // relative to the registered assembly, never the active project's directory.
+   internal static string AssemblyPath=typeof(Module).Assembly.Location;
+   public void OnBeforeInit(string originalAssemblyPath){
+     if(!string.IsNullOrEmpty(originalAssemblyPath) && Path.IsPathRooted(originalAssemblyPath))
+       AssemblyPath=originalAssemblyPath;
+   }
+   internal const string Tab="自动出图", Group="模型视图标注", Check="ZBLabelCheck", Run="ZBLabelApply";
    internal static void Log(string s){
      try{File.AppendAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"ZBLabels.log"),DateTime.Now.ToString("s")+" "+s+Environment.NewLine);}catch(IOException){}catch(UnauthorizedAccessException){}
    }
@@ -17,9 +24,9 @@ namespace ZB.NativeLabels {
      new RibbonBar().AddDelayedAction(bar=>{
        try{
          var t=bar.GetTab(Tab)??bar.AddTab(Tab);var g=t.GetCommandGroup(Group)??t.AddCommandGroup(Group);
-         if(g.GetCommand(Check)==null)g.AddCommand("检查标注",Check,"检查当前布局页","只读核对设备位号、引线和可用空间");
-         if(g.GetCommand(Run)==null)g.AddCommand("自动标注",Run,"生成或更新原生标注","更新过期视图，排列断路器位号和引线");
-         Log("v1.1 ribbon check="+(g.GetCommand(Check)!=null)+" apply="+(g.GetCommand(Run)!=null));
+         if(g.GetCommand(Check)==null)g.AddCommand("检查标注",Check,"预览标注范围","检查当前页或选中的模型视图，不写图");
+         if(g.GetCommand(Run)==null)g.AddCommand("自动标注",Run,"补齐位号和引线","自动识别端子排和断路器。选中视图部件可指定其他设备。");
+         Log("v2.0 ribbon check="+(g.GetCommand(Check)!=null)+" apply="+(g.GetCommand(Run)!=null));
        }catch(Exception e){Log(e.ToString());}
      });
    }
@@ -34,18 +41,19 @@ namespace ZB.NativeLabels {
      try{
        var ss=new SelectionSet{LockProjectByDefault=false,LockSelectionByDefault=false};
        var page=ss.CurrentlyEdited as Page;
+       var selection=ss.Selection ?? new StorableObject[0];
        string result;
-       if(!write)result=Layout.Apply(page,false);
+       if(!write)result=PageLabels.Apply(page,selection,false);
        else{
-         if(page==null||page.Project.IsReadOnly)throw new InvalidOperationException("请打开可编辑的 Y044 布局图第 7 页。");
+         if(page==null||page.Project.IsReadOnly)throw new InvalidOperationException("请打开可编辑的模型视图页。");
          using(var undo=new UndoManager().CreateUndoStep()){
-           undo.SetUndoDescription("Y044 配电分机自动标注");
+           undo.SetUndoDescription("模型视图自动标注");
            using(var sp=SafetyPoint.Create()){
-             result=Layout.Apply(page,true);sp.Commit();
+             result=PageLabels.Apply(page,selection,true);sp.Commit();
            }
          }
        }
-       Log("v1.1 "+(write?"apply ":"check ")+result);
+       Log("v2.0 "+(write?"apply ":"check ")+result);
        if(!silent)MessageBox.Show(result,Group,MessageBoxButtons.OK,MessageBoxIcon.Information);
        return true;
      }catch(Exception e){
