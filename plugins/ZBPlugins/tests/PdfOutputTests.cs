@@ -11,6 +11,10 @@ namespace ZBPlugins {
 
         static void Main() {
             Check(PdfOutput.DirectoryFor(@"D:\Y044\EPLAN\Y044.elk") == @"D:\Y044\doc\output", "EPLAN directory");
+            Check(PdfOutput.DirectoryFor(@"D:\.eplanprj\2026\Y042\EPLAN\Y042.elk") ==
+                  @"D:\.eplanprj\2026\Y042\doc\output", "project under year folder");
+            Check(PdfOutput.DirectoryFor(@"D:\.eplanprj\2026\Yedz\EPLAN\edz_edit_cd.elk") ==
+                  @"D:\.eplanprj\2026\Yedz\doc\output", "project folder differs from link name");
             Check(PdfOutput.DirectoryFor(@"D:\图纸\测试.elk") == @"D:\图纸\doc\output", "standalone project");
             Check(new BookKey("Y044", " Prod ").Code == "Y044_Prod", "plant and location");
             Check(new BookKey("A", " ").Code == "A", "missing location");

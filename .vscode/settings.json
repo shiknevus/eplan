@@ -1,3 +1,10 @@
 {
-    "git.detectWorktrees": true
+    "git.detectWorktrees": true,
+    "git.scanRepositories": [
+        "2026/Y011",
+        "2026/Y034",
+        "2026/Y042",
+        "2026/Y044",
+        "2026/Yedz"
+    ]
 }

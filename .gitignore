@@ -8,14 +8,6 @@
 /*/doc/
 **/doc/input/
 **/*.edb/DOC/
-!/Yedz/doc/
-/Yedz/doc/*
-!/Yedz/doc/output/
-/Yedz/doc/output/*
-!/Yedz/doc/output/fnbase/
-!/Yedz/doc/output/fnbase/**
-!/Yedz/doc/output/fnextra/
-!/Yedz/doc/output/fnextra/**
 /*/backup/
 /*/buckup/
 *.[eE][mM][aA]
@@ -52,22 +44,14 @@ desktop.ini
 **/__Previews/
 **/History/
 
-# 仅忽略已验证可重建的主库索引与工程摘要，保留子库索引和 Y044 必需的两份索引。
-/Y011/EPLAN/*.edb/ProjectInfo.xml
-/Y011/EPLAN/*.edb/*.eox
-/Y034/EPLAN/*.edb/ProjectInfo.xml
-/Y034/EPLAN/*.edb/*.eox
-/Y044/EPLAN/*.edb/ProjectInfo.xml
-/Y044/EPLAN/*.edb/*.eox
-/Yedz/EPLAN/*.edb/ProjectInfo.xml
-/Yedz/EPLAN/*.edb/*.eox
-!/Y044/EPLAN/Y044.edb/Blob.eox
-!/Y044/EPLAN/Y044.edb/XBlob.eox
+# 工程分支各自维护 EPLAN、PROD 和文档的版本规则，main 只管理公共文件。
+/2026/Y011/
+/2026/Y034/
+/2026/Y042/
+/2026/Y044/
+/2026/Yedz/
 
-# 工程主库的大对象文件暂留在本机；子库同名文件继续随库保存。
-/Y*/EPLAN/*.edb/XBlob.eod
-
-# Independent EPLAN worktrees
+# 兼容尚未迁移工作树的电脑，避免在 main 中暂存嵌套仓库。
 /Y011/
 /Y034/
 /Y042/

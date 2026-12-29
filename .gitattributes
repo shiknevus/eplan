@@ -1,8 +1,9 @@
 # 保持工程、图纸及第三方资料的原始字节
-/Y*/** -text
+/2026/Y*/** -text
 
 # 插件源码与说明
 /README.md text eol=lf
+/2026/README.md text eol=lf
 /plugins/** text=auto
 /plugins/**/*.cs text eol=crlf
 /plugins/**/*.ps1 text eol=crlf
