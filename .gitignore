@@ -1,17 +1,21 @@
 # 本机资料及临时作业
 /common/
 /commondoc/
-/tmp/
+/temp/
 /output/
 /input/
 /*/PROD/
 /*/doc/
+**/doc/input/
+**/*.edb/DOC/
 !/Yedz/doc/
 /Yedz/doc/*
 !/Yedz/doc/output/
 /Yedz/doc/output/*
 !/Yedz/doc/output/fnbase/
 !/Yedz/doc/output/fnbase/**
+!/Yedz/doc/output/fnextra/
+!/Yedz/doc/output/fnextra/**
 /*/backup/
 /*/buckup/
 *.[eE][mM][aA]

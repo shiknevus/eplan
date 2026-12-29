@@ -6,11 +6,11 @@ param(
 $ErrorActionPreference = 'Stop'
 $framework = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
 $compiler = Join-Path $framework 'csc.exe'
-$assembly = 'Eplan.EplAddIn.ZBLabels11.dll'
+$assembly = 'ZBPlugins.dll'
 $buildDir = Join-Path $PSScriptRoot 'build'
 $output = Join-Path $buildDir $assembly
 $rust = Join-Path $PSScriptRoot 'engine'
-$engine = 'zb-layout.exe'
+$engine = 'ZBPlugins.Layout.exe'
 $localRust = Join-Path $PSScriptRoot '..\..\common\tools\rust-gnu-x64\bin'
 if (!(Get-Command cargo.exe -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath "$localRust\cargo.exe")) {
     $env:Path = "$localRust;$env:Path"
@@ -27,9 +27,17 @@ $references = 'Base','DataModel','System','Starter','HEServices','AF','Gui','Mas
     "/r:$path"
 }
 New-Item -ItemType Directory -Force -Path $buildDir | Out-Null
-& $compiler /nologo /codepage:65001 /platform:x64 /optimize+ /target:library "/r:$framework\WPF\PresentationCore.dll" "/r:$framework\WPF\WindowsBase.dll" /r:System.Windows.Forms.dll $references "/out:$output" "$PSScriptRoot\Layout.cs" "$PSScriptRoot\PageLabels.cs" "$PSScriptRoot\Addin.cs"
+$pdfTests = Join-Path $buildDir 'ZBPlugins.PdfTests.exe'
+& $compiler /nologo /codepage:65001 /platform:x64 /target:exe "/out:$pdfTests" "$PSScriptRoot\PdfOutput.cs" "$PSScriptRoot\tests\PdfOutputTests.cs"
+if ($LASTEXITCODE -ne 0) { throw 'PDF 测试编译失败。' }
+& $pdfTests
+if ($LASTEXITCODE -ne 0) { throw 'PDF 分组和文件输出测试未通过。' }
+$sources = 'Layout.cs','PageLabels.cs','ProjectAudit.cs','PdfOutput.cs','PdfExport.cs','Addin.cs' | ForEach-Object {
+    Join-Path $PSScriptRoot $_
+}
+& $compiler /nologo /codepage:65001 /platform:x64 /optimize+ /target:library "/r:$framework\WPF\PresentationCore.dll" "/r:$framework\WPF\WindowsBase.dll" /r:System.Windows.Forms.dll $references "/out:$output" $sources
 if ($LASTEXITCODE -ne 0) { throw '编译失败，未部署。' }
-Copy-Item -LiteralPath "$rust\target\release\$engine" -Destination $buildDir -Force
+Copy-Item -LiteralPath "$rust\target\release\zb-layout.exe" -Destination "$buildDir\$engine" -Force
 $identity = [Reflection.AssemblyName]::GetAssemblyName($output)
 Write-Output "编译完成 $output ($($identity.Version))"
 if ($Deploy) {

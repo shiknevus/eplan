@@ -310,7 +310,7 @@ fn main() {
     io::stdin()
         .read_to_string(&mut input)
         .expect("UTF-8 request");
-    let p = plan(&input).expect("invalid ZBLabels request");
+    let p = plan(&input).expect("invalid ZBPlugins request");
     println!("ZB2\t{}\t{}", p.kept, p.skipped.join(","));
     for a in p.labels {
         println!(

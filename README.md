@@ -45,12 +45,21 @@ git worktree list
 ## 版本管理范围
 
 - 工程库链接文件 `.flk`、`.slk`、`.xlk` 随对应工程提交。保留同名 `.edb` 目录。主库 `XBlob.eod` 仅在本机保存，完整恢复需要对应版本的原始资料。
-- 根目录的 `common`、`commondoc`、`output`、`tmp` 仅在本地保留。
-- 项目下的 `PROD`、`doc`、`backup`、`buckup` 默认忽略。[Yedz 的表格和图框模板](https://github.com/shiknevus/eplan/tree/Yedz/doc/output/fnbase/) 单独纳入版本管理。
+- 根目录的 `common`、`commondoc`、`output`、`temp` 仅在本地保留。
+- 项目下的 `PROD`、`doc`、`backup`、`buckup` 默认忽略。Yedz 的 [JL、DL、MX、通用目录及三册封面](Yedz/doc/output/fnbase/)和[图框及其他表格](Yedz/doc/output/fnextra/)单独纳入版本管理。
 - 所有 `.ema` 文件仅保存在本地。EPLAN 主库中验证过可重建的索引、锁文件和编译输出按各工作树的忽略规则排除。Y044 保留 `Blob.eox` 和 `XBlob.eox`。大文件及换行规则见对应工作树的 `.gitattributes`。
 
 ## ZBPlugins 插件
 
-插件位于 [plugins/ZBPlugins](plugins/ZBPlugins/)，包含 C# 标注模块和 Rust 布局引擎。请使用当前目录下的 [Build.ps1](plugins/ZBPlugins/Build.ps1)。旧版说明中的 `plugins/ZBLabels` 路径已变更。
+[ZBPlugins](plugins/ZBPlugins/README.md) 页签提供「2D布局标注」「项目核查」「文件导出」三个功能组。点击「一键导出 PDF」，插件按主高层代号和主位置代号的组合对当前工程全部页面分册，保存到项目的 `doc\output`。文件名为 `高层代号_位置代号_时间戳.pdf`，如 `Y042_Prod_20261229_185358.pdf`。导出前可用「核查当前工程」只读核对当前数据。标注可按当前页、选中视图或视图部件补标，Y044 第 7 页保留断路器原生引线。
+
+使用 EPLAN Electric P8 2026.0.3 和 Rust x64 工具链时，从仓库根目录运行以下 PowerShell 命令。
+
+```powershell
+.\plugins\ZBPlugins\Build.ps1
+git diff -- plugins/ZBPlugins
+```
+
+运行 `.\plugins\ZBPlugins\Build.ps1 -Deploy` 可将编译结果从 `build` 同步到 `bin`。将 `ZBPlugins.dll` 与 `ZBPlugins.Layout.exe` 放在同一目录。在 EPLAN 的 API 插件管理中先注销旧版，再注册新 DLL。切换分支不会自动替换已加载的 DLL。
 
 历史版本标签为 `ZBLabels/v1.0.0` 和 `ZBLabels/v1.1.0`。两个标签均早于目录迁移，源码位于标签根目录下的 `ZBLabels`。
