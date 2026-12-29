@@ -62,3 +62,10 @@ desktop.ini
 
 # 工程主库的大对象文件暂留在本机；子库同名文件继续随库保存。
 /Y*/EPLAN/*.edb/XBlob.eod
+
+# Independent EPLAN worktrees
+/Y011/
+/Y034/
+/Y042/
+/Y044/
+/Yedz/
