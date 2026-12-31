@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<audit strictBooks="true" allWires="true" cableProject="true">
+  <book location="Workshop" />
+  <group name="Rack-A" />
+  <address from="=Panel+Old-" to="=Panel+New-" />
+  <form name="Parts" filter="Make" role="materials" group="Rack-A" />
+  <form name="Parts" filter="Buy" role="supply" group="Rack-A" />
+  <form name="WireList" role="wires" group="Rack-A" lengthUnit="mm">
+    <column field="number" property="31011" />
+    <column field="length" x="168.5" />
+  </form>
+</audit>

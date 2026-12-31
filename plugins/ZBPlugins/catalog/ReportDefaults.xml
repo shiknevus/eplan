@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LEV3 name="1">
+  <Setting name="Action" type="string">
+    <Val />
+  </Setting>
+  <Setting name="AutoDescribe" type="bool">
+    <Val />
+  </Setting>
+  <Setting name="DissectAssemblies" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="DissectModules" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="FilterSchemeData" type="string">
+    <Val />
+  </Setting>
+  <Setting name="FilterSchemeName" type="string">
+    <Val />
+  </Setting>
+  <Setting name="FormName" type="string">
+    <Val />
+  </Setting>
+  <Setting name="IncludeAddOnPartsAssembly" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="IncludeAddOnPartsModule" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="IncludeBusbarConnectorParts" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="IncludeBusbarParts" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="IncludeCableConnectionParts" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="IncludeCableParts" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="IncludeCableProjectParts" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="IncludeConnectionParts" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="IncludeDeviceTagsWithoutPartNumber" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="IncludeHarnessAssemblyParts" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="IncludeHarnessMainPart" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="IncludePinAndJackParts" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="IncludePlanningParts" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="IncludePlugParts" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="IncludeTerminalParts" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="IncludeTerminalStripParts" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="KindOfOutput" type="int">
+    <Val>0</Val>
+  </Setting>
+  <Setting name="KindOfOutputString" type="string">
+    <Val>0.0</Val>
+  </Setting>
+  <Setting name="Name" type="string">
+    <Val />
+  </Setting>
+  <Setting name="NewPageSchemeData" type="string">
+    <Val />
+  </Setting>
+  <Setting name="NewPageSchemeName" type="string">
+    <Val />
+  </Setting>
+  <Setting name="Order" type="unsigned int">
+    <Val />
+  </Setting>
+  <Setting name="PageCraft" type="long">
+    <Val>99</Val>
+  </Setting>
+  <Setting name="PageDescription" type="mlstring">
+    <Val />
+  </Setting>
+  <Setting name="SheetCounter" type="string">
+    <Val />
+  </Setting>
+  <Setting name="SortSchemeData" type="string">
+    <Val />
+  </Setting>
+  <Setting name="SortSchemeName" type="string">
+    <Val />
+  </Setting>
+  <Setting name="SourceProject" type="string">
+    <Val />
+  </Setting>
+  <Setting name="StartPage" type="string">
+    <Val />
+  </Setting>
+  <Setting name="SubFilterSchemeData" type="string">
+    <Val />
+  </Setting>
+  <Setting name="SubFilterSchemeName" type="string">
+    <Val />
+  </Setting>
+  <Setting name="SubFormName" type="string" />
+  <Setting name="SubNewPageSchemeData" type="string">
+    <Val />
+  </Setting>
+  <Setting name="SubNewPageSchemeName" type="string">
+    <Val />
+  </Setting>
+  <Setting name="SubSortSchemeData" type="string">
+    <Val />
+  </Setting>
+  <Setting name="SubSortSchemeName" type="string">
+    <Val />
+  </Setting>
+</LEV3>

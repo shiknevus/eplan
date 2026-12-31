@@ -1,6 +1,6 @@
 [package]
 name = "zb-layout"
-version = "2.0.0"
+version = "4.6.6"
 edition = "2021"
 publish = false
 
