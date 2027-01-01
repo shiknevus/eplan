@@ -51,7 +51,7 @@ namespace ZBPlugins {
         internal static List<FileGroup> Scan(Project p,out int skip) {
             var data=new Dictionary<string,FileGroup>(StringComparer.OrdinalIgnoreCase);
             skip=0;
-            foreach(var b in p.Pages.SelectMany(pg=>pg.AllPlacements.OfType<MacroBox>())) {
+            foreach(var b in Layout.PagesWith<MacroBox>(p,p.Pages).SelectMany(pg=>pg.AllPlacements.OfType<MacroBox>())) {
                 CommandHost.Checkpoint();
                 if(b.TypeOfUsage!=MacroBox.Enums.TypeOfUsage.Definition || b.ReferencedPlacements.Length==0){skip++;continue;}
                 var group=Group(data,b.MacroName);

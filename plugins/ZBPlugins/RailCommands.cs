@@ -63,11 +63,14 @@ namespace ZBPlugins.Mounting {
         static InstallationSpace Of(Placement3D part){
             return part==null?null:(part as InstallationSpace)??part.InstallationSpace;
         }
-        static InstallationSpace Choose(string title,Project project,SelectionSet ss,StorableObject[] selection) {
+        internal static InstallationSpace Choose(string title,Project project,SelectionSet ss,StorableObject[] selection) {
             var spaces=new List<InstallationSpace>();
             foreach(var obj in selection){
                 var group=obj as Group3D;
-                var parts=group==null?new[]{RailNative.AsPart(obj)}:group.SubPlacement3Ds;
+                var wire=obj as Connection3D;
+                if(wire==null && obj is Connection)wire=((Connection)obj).Connection3D;
+                var parts=wire!=null?new Placement3D[]{wire.StartObject,wire.EndObject}:
+                    group==null?new[]{RailNative.AsPart(obj)}:group.SubPlacement3Ds;
                 foreach(var part in parts){
                     var s=Of(part);
                     if(s!=null && s.IsValid && !spaces.Any(x=>x.Equals(s)))spaces.Add(s);
@@ -91,13 +94,17 @@ namespace ZBPlugins.Mounting {
         static void ShowDiff(Project project,InstallationSpace space,RailRecord record,string notice) {
             var scope=new RailNative(project,space);
             var result=CommandHost.Run(DiffTitle,job=>scope.Compare(record,job));
+            long[] review;
             using(var dlg=new RailDiffDialog(scope.Book,record,result,notice,(owner,row)=>{
                 var wire=row.After??row.Before;
                 var points=ToolUi.Children(space).OfType<Function3D>().Where(x=>x.ObjectIdentifier==wire.A.Device ||
                     x.ObjectIdentifier==wire.B.Device).Select(x=>Navigation.Point(x,x.ObjectIdentifier==wire.A.Device?"源连接点":"目标连接点",
                     x.ObjectIdentifier==wire.A.Device?wire.A.Label:wire.B.Label)).ToArray();
                 Navigation.Go(owner,points,target=>Navigation.Open(project,target));
-            }))dlg.ShowDialog();
+            })){
+                dlg.ShowDialog();review=dlg.ReviewIds;
+            }
+            if(review!=null)WireTools.Open(project,space,new StorableObject[0],WireMode.Reroute,review);
         }
         static string Run(RailMode? mode,Project p,SelectionSet ss) {
             string title=Title(mode);
@@ -123,7 +130,7 @@ namespace ZBPlugins.Mounting {
                 var scan=native.Scan(mode.Value,job);job.Check();return scan;
             });
             RailPlan plan;
-            using(var dlg=new RailDialog(book,mode.Value)){
+            using(var dlg=new RailDialog(book,mode.Value,native.ReadAnchors)){
                 if(dlg.ShowDialog()!=DialogResult.OK)return null;
                 plan=dlg.Approved;
             }

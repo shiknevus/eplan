@@ -255,11 +255,14 @@ namespace ZBPlugins.Mounting {
                 Book.Parts.Add(ReadPart(item,mode==RailMode.Insert));
             }
             CheckGroups();
+            job.Phase("已安装元件");
             if(mode==RailMode.Insert)ReadPending(job,reviewed==null?null:
                 new HashSet<long>(reviewed.Items.Where(x=>x.Part.Pending).Select(x=>x.Part.ObjectId)));
+            if(mode==RailMode.Insert)job.Phase("待安装元件");
             job.Report("正在核对接线和线长",82);
             Book.Wires.AddRange(ReadWires(space.Connection3Ds,job,reviewed==null?null:
                 new HashSet<long>(reviewed.Items.SelectMany(x=>x.Part.Members))));
+            job.Phase("三维接线");
             job.Report(reviewed==null?"准备预览":"正在复核排布",reviewed==null?100:85);
             job.Check();
             return Book;

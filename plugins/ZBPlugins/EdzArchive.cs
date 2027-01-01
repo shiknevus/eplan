@@ -20,7 +20,7 @@ namespace ZBPlugins {
             stopping=stop;
             try{return action();}finally{stopping=prior;}
         }
-        static void CheckStop(){if(stopping!=null && stopping())throw new OperationCanceledException();}
+        internal static void CheckStop(){if(stopping!=null && stopping())throw new OperationCanceledException();}
         static readonly Lazy<string> Tool=new Lazy<string>(()=>Executables().FirstOrDefault(p=>
             !String.IsNullOrWhiteSpace(p) && Path.IsPathRooted(p) && File.Exists(p) &&
             new[]{"7z.exe","7za.exe"}.Contains(Path.GetFileName(p),StringComparer.OrdinalIgnoreCase)));
@@ -61,6 +61,23 @@ namespace ZBPlugins {
         }
         static byte[] Run(string folder, params string[] args) {return Run(folder,false,args);}
         static byte[] Run(string folder,bool digest,params string[] args) {
+            return Pipe(folder,stream=>{
+                if(digest)using(var sha=SHA256.Create())return sha.ComputeHash(stream);
+                var block=new byte[32768];long size=0;
+                bool headerOnly=args.Length>0 && args[0]=="e" && args.Last().EndsWith(".ema",StringComparison.OrdinalIgnoreCase);
+                using(var buffer=new MemoryStream()) {
+                    int n;while((n=stream.Read(block,0,block.Length))>0){
+                        if(size<8*1024*1024)buffer.Write(block,0,n);
+                        size+=n;
+                    }
+                    if(!headerOnly && size>8*1024*1024)throw new InvalidDataException("EDZ 元数据过大。");
+                    return buffer.ToArray();
+                }
+            },args);
+        }
+        // New readers can stream a large manufacturer archive without buffering
+        // all of its parts. The consumer must not invoke the EPLAN API.
+        internal static T Pipe<T>(string folder,Func<Stream,T> consume,params string[] args) {
             CheckStop();
             string executable=Executable;
             if(executable==null)throw new FileNotFoundException("请安装 7-Zip，或将 ZBPLUGINS_7ZIP 指向 7z.exe 或 7za.exe。");
@@ -73,22 +90,13 @@ namespace ZBPlugins {
             using(var process=Process.Start(psi)) {
                 process.StandardInput.Close();
                 var err=process.StandardError.ReadToEndAsync();
-                var read=Task.Run(()=>{
-                    if(digest)using(var sha=SHA256.Create())return sha.ComputeHash(process.StandardOutput.BaseStream);
-                    var block=new byte[32768];long size=0;
-                    bool headerOnly=args.Length>0 && args[0]=="e" && args.Last().EndsWith(".ema",StringComparison.OrdinalIgnoreCase);
-                    using(var buffer=new MemoryStream()) {
-                        int n;while((n=process.StandardOutput.BaseStream.Read(block,0,block.Length))>0){
-                            if(size<8*1024*1024)buffer.Write(block,0,n);
-                            size+=n;
-                        }
-                        if(!headerOnly && size>8*1024*1024)throw new InvalidDataException("EDZ 元数据过大。");
-                        return buffer.ToArray();
-                    }
-                });
+                var cancel=stopping;
+                var read=Task.Run(()=>WithCancellation(cancel,()=>consume(process.StandardOutput.BaseStream)));
                 var clock=Stopwatch.StartNew();
                 try{
                     while(!process.WaitForExit(80)) {
+                        // A rejected stream may still be blocking the producer.
+                        if(read.IsFaulted || read.IsCanceled)read.GetAwaiter().GetResult();
                         CheckStop();
                         if(clock.ElapsedMilliseconds>=120000)throw new TimeoutException("归档操作超时。");
                     }
@@ -96,10 +104,11 @@ namespace ZBPlugins {
                     // Only terminate the private 7-Zip process working on a
                     // staged file. Never interrupt EPLAN or another export.
                     if(!process.HasExited)try{process.Kill();process.WaitForExit(3000);}catch(InvalidOperationException){}
+                    try{read.GetAwaiter().GetResult();}catch(Exception){}
                     throw;
                 }
-                CheckStop();
                 var data=read.GetAwaiter().GetResult();
+                CheckStop();
                 if(process.ExitCode!=0)throw new IOException("归档校验失败 "+process.ExitCode+" "+err.GetAwaiter().GetResult().Trim());
                 return data;
             }
@@ -109,13 +118,22 @@ namespace ZBPlugins {
                 LibraryPaths.Relative(item))).Replace("-","").ToLowerInvariant();
         }
         internal static string Digest(string file) {
-            using(var buf=File.OpenRead(file))using(var sha=SHA256.Create())
-                return BitConverter.ToString(sha.ComputeHash(buf)).Replace("-","").ToLowerInvariant();
+            using(var stream=new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.Read,65536,FileOptions.SequentialScan))
+            using(var sha=SHA256.Create()){
+                var block=new byte[(int)Math.Min(65536,Math.Max(1,stream.Length))];
+                int n;
+                while((n=stream.Read(block,0,block.Length))!=0) {
+                    CheckStop();
+                    sha.TransformBlock(block,0,n,block,0);
+                }
+                sha.TransformFinalBlock(block,0,0);
+                return BitConverter.ToString(sha.Hash).Replace("-","").ToLowerInvariant();
+            }
         }
         internal static string Variants(string file) {
             using(var data=File.OpenRead(file))return Variants(data,file);
         }
-        static string Variants(Stream data,string file) {
+        internal static string Variants(Stream data,string file) {
             using(var reader=XmlReader.Create(data,new XmlReaderSettings{ DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null })) {
                 var pairs=new List<string>();
                 reader.MoveToContent();

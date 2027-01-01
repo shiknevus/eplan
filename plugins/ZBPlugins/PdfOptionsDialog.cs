@@ -17,6 +17,9 @@ namespace ZBPlugins {
         readonly Button visible=Small("勾选可见"),remove=Small("取消全部"),active=Small("仅当前页"),selected=Small("导航器所选");
         readonly Button export=ToolUi.Btn("导出 PDF");
         readonly DataGridView grid=ToolUi.Table(new[]{"序号","完整页名","页描述","分册"},true);
+        readonly string[][] pageRows,bookRows;
+        int[] displayed=new int[0];
+        bool showingBooks;
         bool filling;
         bool Books {get{return plan.Range==PdfRange.Books;}}
         bool Whole {get{return plan.Range==PdfRange.Whole;}}
@@ -40,6 +43,8 @@ namespace ZBPlugins {
         }
         internal PdfOptionsDialog(PdfPlan options) {
             plan=options;
+            pageRows=plan.All.Select((p,i)=>new[]{(i+1).ToString(),p.Name,p.Description,PdfPlan.BookLabel(p.Key)}).ToArray();
+            bookRows=plan.Groups.Select(g=>new[]{g.Count().ToString(),PdfPlan.BookLabel(g.Key),g.First().Name,g.Last().Name}).ToArray();
             Text=ToolUi.Caption("ZBPlugins",plan.Project,Module.PdfOptionsTitle);
             ClientSize=new Size(1000,650);MinimumSize=new Size(810,515);
             Padding=new Padding(10,4,10,4);
@@ -58,12 +63,17 @@ namespace ZBPlugins {
             grid.Name="PdfItems";grid.MultiSelect=false;
             grid.Columns[1].MinimumWidth=59;grid.Columns[1].FillWeight=26;
             grid.Columns[2].FillWeight=170;grid.Columns[3].FillWeight=140;grid.Columns[4].FillWeight=100;
+            grid.VirtualMode=true;
+            grid.CellValueNeeded+=(s,e)=>{
+                if(e.RowIndex<0 || e.RowIndex>=displayed.Length || e.ColumnIndex<0)return;
+                int index=displayed[e.RowIndex];
+                if(e.ColumnIndex==0)e.Value=IsMarked(index);
+                else e.Value=(showingBooks?bookRows:pageRows)[index][e.ColumnIndex-1];
+            };
             grid.CurrentCellDirtyStateChanged+=(s,e)=>{if(grid.IsCurrentCellDirty)grid.CommitEdit(DataGridViewDataErrorContexts.Commit);};
-            grid.CellValueChanged+=(s,e)=>{
-                if(filling || Whole || e.RowIndex<0 || e.ColumnIndex!=0)return;
-                var row=grid.Rows[e.RowIndex];
-                if(row.Tag==null)return;
-                Mark((int)row.Tag,Object.Equals(row.Cells[0].Value,true));Preview();
+            grid.CellValuePushed+=(s,e)=>{
+                if(filling || Whole || showingBooks!=Books || e.RowIndex<0 || e.RowIndex>=displayed.Length || e.ColumnIndex!=0)return;
+                Mark(displayed[e.RowIndex],Object.Equals(e.Value,true));Preview();
             };
             grid.CellDoubleClick+=(s,e)=>{
                 if(Whole || e.RowIndex<0 || e.ColumnIndex<=0)return;
@@ -87,6 +97,7 @@ namespace ZBPlugins {
             bar.Controls.Add(close);bar.Controls.Add(export);
             bottom.Controls.Add(stats);bottom.Controls.Add(bar);
             Controls.Add(grid);Controls.Add(actions);Controls.Add(banner);Controls.Add(header);Controls.Add(settings);Controls.Add(bottom);
+            GridKeys.Find(this,search,grid);
             clear.Click+=(s,e)=>{search.Clear();search.Focus();};
             search.TextChanged+=(s,e)=>Fill();
             range.SelectedIndexChanged+=(s,e)=>{
@@ -94,13 +105,13 @@ namespace ZBPlugins {
                 if(name.Text=="{分册}" || name.Text=="{工程}")name.Text=Books?"{分册}":"{工程}";
                 banner.Visible=Whole;actions.Visible=!Whole;
                 active.Visible=selected.Visible=plan.Range==PdfRange.Selected;
-                search.Clear();Fill();
+                ResetSearch();
             };
             actions.Visible=false;
             active.Enabled=plan.All.Any(p=>p.Current);selected.Enabled=plan.All.Any(p=>p.Selected);
             active.Click+=(s,e)=>UsePages(false);selected.Click+=(s,e)=>UsePages(true);
             visible.Click+=(s,e)=>{
-                foreach(DataGridViewRow row in grid.Rows)Mark((int)row.Tag,true);
+                foreach(int i in displayed)Mark(i,true);
                 Fill();
             };
             remove.Click+=(s,e)=>{if(Books)plan.Books.Clear();else plan.Pages.Clear();Fill();};
@@ -120,13 +131,18 @@ namespace ZBPlugins {
         void UsePages(bool navigator){
             plan.Pages.Clear();
             plan.Pages.UnionWith(plan.All.Where(p=>navigator?p.Selected:p.Current).Select(p=>p.Index));
-            search.Clear();Fill();
+            ResetSearch();
+        }
+        void ResetSearch(){if(search.TextLength==0)Fill();else search.Clear();}
+        bool IsMarked(int index){
+            return Whole || (showingBooks?plan.Books.Contains(plan.Groups[index].Key):plan.Pages.Contains(plan.All[index].Index));
         }
         void Mark(int index,bool value) {
             if(Books) {
                 if(value)plan.Books.Add(plan.Groups[index].Key);else plan.Books.Remove(plan.Groups[index].Key);
             }else if(!Whole){
-                if(value)plan.Pages.Add(index);else plan.Pages.Remove(index);
+                int page=plan.All[index].Index;
+                if(value)plan.Pages.Add(page);else plan.Pages.Remove(page);
             }
         }
         void Fill() {
@@ -142,19 +158,12 @@ namespace ZBPlugins {
                 grid.Columns[4].HeaderText=Books?"末页":"分册";
                 grid.Columns[4].FillWeight=Books?150:95;
                 string query=search.Text.Trim();
-                int total=Books?plan.Groups.Length:plan.All.Length;
-                for(int i=0;i<total;i++){
-                    var group=Books?plan.Groups[i]:null;
-                    var page=Books?null:plan.All[i];
-                    string a=Books?PdfPlan.BookLabel(group.Key):page.Name;
-                    string b=Books?group.First().Name:page.Description;
-                    string c=Books?group.Last().Name:PdfPlan.BookLabel(page.Key);
-                    if(query.Length>0 && (a+"\n"+b+"\n"+c).IndexOf(query,StringComparison.OrdinalIgnoreCase)<0)continue;
-                    bool mark=Whole || (Books?plan.Books.Contains(group.Key):plan.Pages.Contains(i));
-                    int n=grid.Rows.Add(mark,Books?group.Count():i+1,a,b,c);
-                    grid.Rows[n].Tag=i;
-                }
-                visible.Enabled=grid.Rows.Count!=0;
+                showingBooks=Books;
+                var source=Books?bookRows:pageRows;
+                displayed=Enumerable.Range(0,source.Length).Where(i=>query.Length==0 ||
+                    source[i].Skip(1).Any(value=>(value??"").IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0)).ToArray();
+                grid.RowCount=displayed.Length;
+                visible.Enabled=displayed.Length!=0;
             }finally{grid.ResumeLayout();filling=false;}
             Preview();
         }
@@ -170,7 +179,7 @@ namespace ZBPlugins {
                 if(File.Exists(plan.Folder))throw new ArgumentException("输出目录不能是文件。");
                 var files=plan.Files();
                 int total=files.Sum(f=>f.Pages.Length);
-                int shown=grid.Rows.Cast<DataGridViewRow>().Count(r=>Object.Equals(r.Cells[0].Value,true));
+                int shown=displayed.Count(IsMarked);
                 int hidden=(Books?files.Length:total)-shown;
                 stats.Text=files.Length+" 份 PDF    "+total+" 页"+
                     (hidden>0?"    含筛选隐藏的 "+hidden+(Books?" 册":" 页"):"");

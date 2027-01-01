@@ -11,6 +11,8 @@ namespace ZBPlugins {
         static readonly string[] LinkFilters={"全部连接","未布线","已布线","已勾选","有冲突"};
         // Detached rows keep checks and per-point overrides when filtered.
         readonly List<DataGridViewRow> pointRows=new List<DataGridViewRow>(),linkRows=new List<DataGridViewRow>();
+        readonly Dictionary<RouteLink,string> linkText=new Dictionary<RouteLink,string>();
+        bool pointsReady,scopedPoints;
         long device;
         int pointFilter;
         RouteLink CurrentLink {get{return !byConnection || links.CurrentRow==null?null:links.CurrentRow.Tag as RouteLink;}}
@@ -41,17 +43,22 @@ namespace ZBPlugins {
                 }else view.Locate();
             };
         }
-        void SetupSelection(bool scoped) {
-            Prepare(ports,"Points",new[]{92,64,46,146},new[]{70,54,49,108});
-            Prepare(links,"Connections",new[]{51,153,153,58},new[]{44,93,93,53});
+        void EnsurePoints(){
+            if(pointsReady)return;
             // A picked device may have dozens of distinct terminals.
             // Do not silently select every pin on a board in manual mode.
             var unambiguous=new HashSet<long>(scene.Ports.Where(p=>!p.Partner && p.Owner!=null)
                 .GroupBy(p=>p.Owner.Id).Where(g=>g.Count()==1).Select(g=>g.Key));
-            bool explicitLinks=scene.Links.Any(l=>l.Picked);
+            var picked=new HashSet<Port>(scene.Links.Where(l=>l.Picked).SelectMany(l=>new[]{l.From,l.To}));
             foreach(var p in scene.Ports.OrderBy(a=>a.Name,StringComparer.Ordinal).ThenBy(a=>a.PointName,StringComparer.Ordinal))
-                AddRow(p,scoped && !p.Partner && (p.Owner==null ||
-                    (p.Original.Valid && (unambiguous.Contains(p.Owner.Id) || (explicitLinks && scene.Links.Any(l=>l.Picked && l.Has(p)))))));
+                AddRow(p,scopedPoints && !p.Partner && (p.Owner==null ||
+                    (p.Original.Valid && (unambiguous.Contains(p.Owner.Id) || picked.Contains(p)))));
+            pointsReady=true;
+        }
+        void SetupSelection(bool scoped) {
+            Prepare(ports,"Points",new[]{92,64,46,146},new[]{70,54,49,108});
+            Prepare(links,"Connections",new[]{51,153,153,58},new[]{44,93,93,53});
+            scopedPoints=scoped;
             if(!scoped && scene.Ports.Any(p=>p.Owner!=null && p.Original.Valid))pointFilter=1;
             foreach(var l in scene.Links.OrderByDescending(l=>l.Picked).ThenBy(l=>l.Routed).ThenBy(SortNumber).ThenBy(l=>l.Number)) {
                 var row=(DataGridViewRow)links.RowTemplate.Clone();
@@ -74,6 +81,7 @@ namespace ZBPlugins {
         }
         void Switch(bool useLinks) {
             if(useLinks && scene.Links.Count==0)return;
+            if(!useLinks)EnsurePoints();
             if(!byConnection && filter.SelectedIndex>=0)pointFilter=filter.SelectedIndex;
             changing=true;
             try {
@@ -92,6 +100,7 @@ namespace ZBPlugins {
         void ToManual() {
             var link=CurrentLink;
             if(link==null)return;
+            EnsurePoints();
             foreach(var r in pointRows)r.Cells[0].Value=link.Has((Port)r.Tag);
             pointFilter=1;Switch(false);
             var first=pointRows.First(r=>r.Tag==link.From);
@@ -142,26 +151,29 @@ namespace ZBPlugins {
             var d=Options==null?p.Original:Options.Vector(p);
             return d+(overrides.ContainsKey(p.Key)?"*":"");
         }
+        static void SetCell(DataGridViewCell cell,string value,string hint){
+            if(!Object.Equals(cell.Value,value))cell.Value=value;
+            if(cell.ToolTipText!=hint)cell.ToolTipText=hint;
+        }
         void UpdateRows() {
             foreach(var row in byConnection?linkRows:pointRows) {
-                string issue=null;
+                string issue=null,state;
                 if(byConnection) {
                     var l=(RouteLink)row.Tag;
                     RoutePlan result;
                     if(Plan.Paths.TryGetValue(l.Key,out result))issue=result.Error??result.Issues.Values.FirstOrDefault();
-                    row.Cells[2].Value=l.From.Terminal+"   "+Axis(l.From);
-                    row.Cells[3].Value=l.To.Terminal+"   "+Axis(l.To);
-                    row.Cells[2].ToolTipText=l.From.Label+"    "+Axis(l.From);
-                    row.Cells[3].ToolTipText=l.To.Label+"    "+Axis(l.To);
-                    row.Cells[4].Value=issue!=null?"冲突":l.Routed?"已布线":"未布线";
+                    string from=Axis(l.From),to=Axis(l.To);
+                    SetCell(row.Cells[2],l.From.Terminal+"   "+from,l.From.Label+"    "+from);
+                    SetCell(row.Cells[3],l.To.Terminal+"   "+to,l.To.Label+"    "+to);
+                    state=issue!=null?"冲突":l.Routed?"已布线":"未布线";
                 }else {
                     var p=(Port)row.Tag;
-                    row.Cells[3].Value=Axis(p);
-                    row.Cells[3].ToolTipText="连接点方向 "+p.Original+"    布线方向 "+Hint(p);
-                    row.Cells[4].Value=Plan.Issues.TryGetValue(p.Key,out issue)?issue:p.Point.ToString();
+                    SetCell(row.Cells[3],Axis(p),"连接点方向 "+p.Original+"    布线方向 "+Hint(p));
+                    state=Plan.Issues.TryGetValue(p.Key,out issue)?issue:p.Point.ToString();
                 }
-                row.Cells[4].ToolTipText=issue??row.Cells[4].Value.ToString();
-                row.DefaultCellStyle.ForeColor=issue==null?PluginTheme.Ink:PluginTheme.Warning;
+                SetCell(row.Cells[4],state,issue??state);
+                Color ink=issue==null?PluginTheme.Ink:PluginTheme.Warning;
+                if(row.DefaultCellStyle.ForeColor!=ink)row.DefaultCellStyle.ForeColor=ink;
             }
         }
         static string Hint(Port p){return p.Preferred==0?"自动":Port.AxisName(p.Preferred);}
@@ -216,7 +228,9 @@ namespace ZBPlugins {
                     case 3:if(!Checked(row))return false;break;
                     case 4:if(!Object.Equals(row.Cells[4].Value,"冲突"))return false;break;
                 }
-                text=l.Number+" "+l.From.Label+" "+l.To.Label+" "+l.From.Original+" "+l.To.Original;
+                if(query.Length==0)return true;
+                if(!linkText.TryGetValue(l,out text))
+                    linkText[l]=text=l.Number+" "+l.From.Label+" "+l.To.Label+" "+l.From.Original+" "+l.To.Original;
             }else {
                 var p=(Port)row.Tag;
                 if(device!=0)return p.Owner!=null && p.Owner.Id==device;
@@ -228,9 +242,10 @@ namespace ZBPlugins {
                     case 5:if(!Checked(row))return false;break;
                     case 6:if(Plan==null || !Plan.Issues.ContainsKey(p.Key))return false;break;
                 }
+                if(query.Length==0)return true;
                 text=p.Label+" "+row.Cells[3].Value+" "+p.Point;
             }
-            return query.Length==0 || text.IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0;
+            return text.IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0;
         }
         void FilterRows() {
             string query=search.Text.Trim();
@@ -259,9 +274,10 @@ namespace ZBPlugins {
                 (hidden!=0?"    隐藏的勾选项仍参与本次生成。":""));
         }
         void Refilter() {
+            var prior=CurrentLink;
             FilterRows();
             if(Plan==null)return;
-            if(byConnection && !batch.Checked)Rebuild();else UpdateView();
+            if(byConnection && !batch.Checked && prior!=CurrentLink)Rebuild();else UpdateView();
         }
         void ClearFilter() {
             changing=true;device=0;search.Clear();filter.SelectedIndex=0;changing=false;Refilter();

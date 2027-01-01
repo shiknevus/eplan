@@ -223,7 +223,12 @@ namespace ZBPlugins {
     }
     public sealed class PackageExportAction : IEplAction {
         public bool OnRegister(ref string name,ref int n){name=PackageExport.Id;n=25;return true;}
-        public bool Execute(ActionCallingContext ctx){return ToolUi.Execute(PackageExport.Title,PackageExport.Run);}
+        public bool Execute(ActionCallingContext ctx){
+            string id="";
+            if(ctx!=null)ctx.GetParameter(Edz.EdzTools.Parameter,ref id);
+            if(!String.IsNullOrEmpty(id))return Edz.EdzTools.Dispatch(id);
+            return ToolUi.Execute(PackageExport.Title,PackageExport.Run);
+        }
         public void GetActionProperties(ref ActionProperties p){}
     }
 }

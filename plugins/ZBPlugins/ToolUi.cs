@@ -148,7 +148,7 @@ namespace ZBPlugins {
                 MinimumSize=new Size(760,430),Padding=new Padding(10,6,10,4)};
         }
         internal static DataGridView Table(string[] headers, bool editable) {
-            var grid = new DataGridView {
+            var grid = new PluginGrid {
                 Dock=DockStyle.Fill, AllowUserToResizeRows=false, AllowUserToAddRows=false,
                 AllowUserToDeleteRows=false, RowHeadersVisible=false, ReadOnly=!editable,
                 ColumnHeadersHeightSizeMode=DataGridViewColumnHeadersHeightSizeMode.AutoSize,
@@ -168,6 +168,15 @@ namespace ZBPlugins {
                 grid.Columns.Add(col);
             }
             return grid;
+        }
+        internal static DataGridViewRow Row(DataGridView grid,object tag,params object[] values) {
+            var row=(DataGridViewRow)grid.RowTemplate.Clone();
+            row.CreateCells(grid,values);row.Tag=tag;
+            return row;
+        }
+        internal static void AddRows(DataGridView grid,IEnumerable<DataGridViewRow> rows) {
+            var items=rows as DataGridViewRow[]??rows.ToArray();
+            if(items.Length!=0)grid.Rows.AddRange(items);
         }
         internal static Label Intro(string text, int height) {
             return new Label { Text=text, Dock=DockStyle.Top, Height=height, AutoEllipsis=true,
@@ -251,14 +260,86 @@ namespace ZBPlugins {
             }
         }
 
+        // Use the original source index for every write, even if the viewport
+        // has been filtered or an offscreen check box has never been drawn.
+        internal sealed class PreviewList {
+            internal readonly DataGridView Grid;
+            internal int[] Visible {get;private set;}
+            internal int Count {get;private set;}
+            internal event System.Action Changed;
+            readonly IList<string[]> data;
+            readonly bool[] eligible,marked;
+            readonly int[] all;
+
+            internal PreviewList(string[] headers,IList<string[]> items,Func<int,bool> allowed,bool selectAll,bool together){
+                data=items;
+                all=Enumerable.Range(0,data.Count).ToArray();
+                eligible=all.Select(allowed).ToArray();
+                marked=eligible.Select(ok=>ok && selectAll).ToArray();
+                Count=marked.Count(on=>on);
+                Visible=all;
+                Grid=Table(headers,true);
+                foreach(DataGridViewColumn col in Grid.Columns)col.ReadOnly=true;
+                Grid.Columns.Insert(0,new DataGridViewCheckBoxColumn {
+                    HeaderText="选择", Width=56, AutoSizeMode=DataGridViewAutoSizeColumnMode.None,
+                    SortMode=DataGridViewColumnSortMode.NotSortable,Visible=!together });
+                Grid.VirtualMode=true;
+                Grid.CellValueNeeded+=(s,e)=>{
+                    if(e.RowIndex<0 || e.RowIndex>=Visible.Length || e.ColumnIndex<0)return;
+                    int i=Visible[e.RowIndex];
+                    if(e.ColumnIndex==0)e.Value=marked[i];
+                    else if(e.ColumnIndex<=data[i].Length)e.Value=data[i][e.ColumnIndex-1];
+                };
+                Grid.CellFormatting+=(s,e)=>{
+                    if(e.RowIndex>=0 && e.RowIndex<Visible.Length && !eligible[Visible[e.RowIndex]])
+                        e.CellStyle.ForeColor=PluginTheme.Muted;
+                };
+                Grid.CellBeginEdit+=(s,e)=>{if(!eligible[Visible[e.RowIndex]] || together)e.Cancel=true;};
+                Grid.CurrentCellDirtyStateChanged+=(s,e)=>{
+                    if(Grid.IsCurrentCellDirty)Grid.CommitEdit(DataGridViewDataErrorContexts.Commit);
+                };
+                Grid.CellValuePushed+=(s,e)=>{
+                    if(together || e.ColumnIndex!=0 || e.RowIndex<0 || e.RowIndex>=Visible.Length)return;
+                    Set(Visible[e.RowIndex],Object.Equals(e.Value,true));
+                    if(Changed!=null)Changed();
+                };
+                Grid.RowCount=all.Length;
+            }
+            void Set(int index,bool on){
+                if(!eligible[index] || marked[index]==on)return;
+                marked[index]=on;Count+=on?1:-1;
+            }
+            internal void Mark(bool on){
+                Grid.EndEdit();
+                foreach(int i in on?Visible:all)Set(i,on);
+                Grid.InvalidateColumn(0);
+                if(Changed!=null)Changed();
+            }
+            internal int[] Checked(){return all.Where(i=>eligible[i] && marked[i]).ToArray();}
+            internal void Filter(string text){
+                Grid.EndEdit();
+                string query=text.Trim();
+                var items=query.Length==0?all:all.Where(i=>data[i].Any(
+                    t=>(t??"").IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0)).ToArray();
+                Grid.SuspendLayout();
+                try{
+                    Grid.Rows.Clear();
+                    Visible=items;Grid.RowCount=items.Length;
+                    if(items.Length>0)Grid.CurrentCell=Grid.Rows[0].Cells[1];
+                }finally{Grid.ResumeLayout();}
+                if(Changed!=null)Changed();
+            }
+        }
+
         // One place to read and copy paths, formulas and values that do not fit in a column.
-        static TextBox Details(DataGridView grid,string[] headers,IList<string[]> data) {
+        static TextBox Details(PreviewList list,string[] headers,IList<string[]> data) {
+            var grid=list.Grid;
             var box=new TextBox{Dock=DockStyle.Bottom,ReadOnly=true,Multiline=true,Height=80,
                 WordWrap=true,ScrollBars=ScrollBars.Vertical};
             System.Action show=()=>{
                 var r=grid.CurrentRow;
-                if(r==null || r.Tag==null || !r.Visible){box.Clear();return;}
-                var values=data[(int)r.Tag];
+                if(r==null || r.Index<0 || r.Index>=list.Visible.Length){box.Clear();return;}
+                var values=data[list.Visible[r.Index]];
                 var summary=new List<string>();
                 var content=new List<string>();
                 for(int j=0;j<headers.Length;j++) {
@@ -282,23 +363,11 @@ namespace ZBPlugins {
             IList<string[]> data, Func<int,bool> allowed, string applyText, bool selectAll, bool together=false,
             Func<int[],string> draft=null) {
             using (var dlg=Dialog(Caption(project.ProjectName,title),1150,670)) {
-                var grid=Table(headers,true);
-                foreach (DataGridViewColumn col in grid.Columns) col.ReadOnly=true;
-                grid.Columns.Insert(0,new DataGridViewCheckBoxColumn {
-                    HeaderText="选择", Width=56, AutoSizeMode=DataGridViewAutoSizeColumnMode.None,
-                    SortMode=DataGridViewColumnSortMode.NotSortable });
-                for (int i=0;i<data.Count;i++) {
-                    bool enabled=allowed(i);
-                    var row=grid.Rows[grid.Rows.Add(new object[]{enabled && selectAll}.Concat(data[i]).ToArray())];
-                    row.Tag=i;
-                    if (!enabled) {
-                        row.Cells[0].ReadOnly=true;
-                        row.DefaultCellStyle.ForeColor=PluginTheme.Muted;
-                    }
-                }
-                if(together) grid.Columns[0].Visible=false;
-                var details=Details(grid,headers,data);
+                var list=new PreviewList(headers,data,allowed,selectAll,together);
+                var grid=list.Grid;
+                var details=Details(list,headers,data);
                 var filter=new TextBox { Dock=DockStyle.Fill, Margin=new Padding(4) };
+                GridKeys.Find(dlg,filter,grid);
                 var filterBar=new TableLayoutPanel { Dock=DockStyle.Top, ColumnCount=3, RowCount=1,Height=36 };
                 filterBar.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,70));
                 filterBar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
@@ -312,49 +381,26 @@ namespace ZBPlugins {
                 var sel=Btn("勾选可见行");var none=Btn("取消全部勾选");
                 buttons.Controls.AddRange(new Control[]{close,accept,save,none,sel});
                 if(together) {sel.Visible=false;none.Visible=false;}
-                var rows=grid.Rows.Cast<DataGridViewRow>().ToArray();
                 if(draft!=null) {
                     var export=Btn("另存可见行改名草稿");buttons.Controls.Add(export);
                     export.Click+=(s,e)=>{
                         try{
-                            string file=draft(rows.Where(r=>r.Visible).Select(r=>(int)r.Tag).ToArray());
+                            string file=draft(list.Visible.ToArray());
                             Notice("草稿已保存。请用文本编辑器填写第 5 列，删除已核对行开头的 #，然后在校准宏路径时选择该清单。\r\n"+file,"导出改名草稿",dlg);
                         }catch(Exception err){Notice(err.Message,"导出失败",dlg,true);}
                     };
                 }
-                Func<int[]> checkedRows=()=>rows.Where(r=>(bool)r.Cells[0].Value).Select(r=>(int)r.Tag).ToArray();
-                bool changing=false;
                 System.Action refresh=()=>{
-                    if (changing) return;
-                    int n=checkedRows().Length;
-                    accept.Enabled=n>0;
-                    stats.Text="可见 "+rows.Count(r=>r.Visible)+" / "+rows.Length+(together?"　可处理 ":"　共勾选 ")+n;
+                    accept.Enabled=list.Count>0;
+                    stats.Text="可见 "+grid.RowCount+" / "+data.Count+(together?"　可处理 ":"　共勾选 ")+list.Count;
                 };
-                grid.CurrentCellDirtyStateChanged+=(s,e)=>{
-                    if(grid.IsCurrentCellDirty) grid.CommitEdit(DataGridViewDataErrorContexts.Commit);
-                };
-                grid.CellValueChanged+=(s,e)=>refresh();
-                filter.TextChanged+=(s,e)=>{
-                    grid.CurrentCell=null;
-                    foreach (var r in rows)
-                        r.Visible=data[(int)r.Tag].Any(t=>(t??"").IndexOf(filter.Text.Trim(),StringComparison.OrdinalIgnoreCase)>=0);
-                    var first=rows.FirstOrDefault(r=>r.Visible);
-                    if(first!=null)grid.CurrentCell=first.Cells[1];
-                    refresh();
-                };
-                sel.Click+=(s,e)=>{
-                    changing=true;
-                    foreach(var r in rows) if(r.Visible && !r.Cells[0].ReadOnly) r.Cells[0].Value=true;
-                    changing=false;refresh();
-                };
-                none.Click+=(s,e)=>{
-                    changing=true;
-                    foreach(var r in rows) r.Cells[0].Value=false;
-                    changing=false;refresh();
-                };
+                list.Changed+=refresh;
+                filter.TextChanged+=(s,e)=>list.Filter(filter.Text);
+                sel.Click+=(s,e)=>list.Mark(true);
+                none.Click+=(s,e)=>list.Mark(false);
                 accept.Click+=(s,e)=>{
                     grid.EndEdit();
-                    var count=checkedRows().Length;
+                    var count=list.Count;
                     if(count>0 && Confirm(Caption(project.ProjectName,title)+"\r\n"+applyText+"，共 "+count+
                         (together?" 项（整组处理，包含隐藏行）。":" 项（含筛选后隐藏的勾选行）。")+"\r\n确认继续？",title)) dlg.DialogResult=DialogResult.OK;
                 };
@@ -365,7 +411,7 @@ namespace ZBPlugins {
                 dlg.Controls.Add(grid);dlg.Controls.Add(details);dlg.Controls.Add(filterBar);
                 dlg.Controls.Add(Intro(description,58));dlg.Controls.Add(buttons);
                 refresh();
-                return dlg.ShowDialog()==DialogResult.OK ? checkedRows() : new int[0];
+                return dlg.ShowDialog()==DialogResult.OK ? list.Checked() : new int[0];
             }
         }
     }

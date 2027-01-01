@@ -260,6 +260,37 @@ internal static class RoutePlannerTests {
             scene.Bodies.All(box=>!box.Inflate(1).Blocks(line.A,line.B))),"跨层三维绕行并复核所有障碍");
         Check(r.Outlets[a.Key].X==10 && r.Outlets[b.Key].X==90 && r.Matches(Plan(scene,opt)),"三维绕行方向和复算");
     }
+    static void ComparePlans(){
+        var scene=new RouteScene();
+        var a=Pin("A",new XYZ(0,0,0));var b=Pin("B",new XYZ(200,0,0));
+        var c=Pin("C",new XYZ(50,0,0));var d=Pin("D",new XYZ(160,0,0));
+        scene.Ports.AddRange(new[]{a,b,c,d});
+        scene.Links.Add(new RouteLink{Key="pair1",Number="10",From=a,To=b});
+        scene.Links.Add(new RouteLink{Key="pair2",Number="11",From=d,To=c});
+        var opt=new RouteOptions{Pitch=60,Clearance=0,Normal=2};
+        opt.Connections.AddRange(scene.Links);
+        var set=BundlePlan.Compare(scene,scene.Ports,opt,null);
+        Check(set.Length==4 && set.All(x=>x.Valid && x.Plan.Paths.Count==2),"四种方案保留独立配对");
+        foreach(var p in set){
+            Check(p.Spans.Count==3 && p.Trunk==110 && p.Added==200 && p.Length==310 && p.Turns==0,"部分重合按所有者分段");
+            Check(p.Spans.Single(x=>x.Shared).Positions(60).Select(v=>v.X).SequenceEqual(new[]{77.5,132.5}),"扎带位于共用直段内");
+            Check(p.Plan.Matches(Plan(scene,p.Options)),"复算与预览相同");
+        }
+        c.Point=new XYZ(50,12,0);d.Point=new XYZ(160,12,0);
+        set=BundlePlan.Compare(scene,scene.Ports,opt,null);
+        Check(set[0].Trunk==0 && set[1].Length==310 && set[2].Turns==0,"最短与少弯独立路径");
+        var shared=set[3];
+        Check(shared.Trunk==110 && shared.Added==224 && shared.Length==334 && shared.Turns==2,"共用优先以支线换取主干复用");
+        Check(shared.Plan.Paths["pair2"].Lines.All(l=>l.A.X>=50 && l.B.X<=160),"无多余支线");
+        scene.Existing.Add(X(5,90));
+        scene.Bodies.Add(new Body(50,"挡块",new XYZ(92,-8,-5),new XYZ(115,17,5)));
+        foreach(var proposal in BundlePlan.Compare(scene,scene.Ports,opt,null)){
+            Check(proposal.Valid && proposal.Plan.Lines.All(l=>!scene.Bodies[0].Blocks(l.A,l.B)),"共享和已有段都要重新避障");
+            Check(proposal.Plan.Matches(Plan(scene,proposal.Options)),"绕障稳定");
+        }
+        Reject(()=>new RouteOptions{Pitch=Double.NaN}.Check(),"非法扎带间距");
+        Reject(()=>new RouteOptions{Goal=(RouteGoal)10}.Check(),"非法策略");
+    }
     static void Main() {
         var first=new Port{Key="1/13",Name="=P+L-AP2",Connector="XS10",Pin="2"};
         var other=new Port{Key="1/13",Name="=P+L-AP2",Connector="XS11",Pin="2"};
@@ -267,7 +298,7 @@ internal static class RoutePlannerTests {
         Check(!first.SamePin(other),"插头变动后重新预览");
         first.Connector="";
         Check(first.Terminal=="AP2 / 2","未指定插头的端点沿用原名称");
-        Geometry();RowsAndBranches();Obstacles();Networks();Directions();Connections();ThreeAxes();
+        Geometry();RowsAndBranches();Obstacles();Networks();Directions();Connections();ThreeAxes();ComparePlans();
         Console.WriteLine("ZBPlugins 3D routing tests passed: "+count);
     }
 }

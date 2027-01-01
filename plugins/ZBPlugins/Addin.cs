@@ -8,8 +8,8 @@ using Eplan.EplApi.Gui;
 using Eplan.EplApi.HEServices;
 using ZBPlugins.Mounting;
 using EplanEvent=Eplan.EplApi.ApplicationFramework.EventHandler;
-[assembly: System.Reflection.AssemblyTitle("ZBPlugins.2026.v46")]
-[assembly: System.Reflection.AssemblyVersion("4.6.6.0")]
+[assembly: System.Reflection.AssemblyTitle("ZBPlugins.2026.v50")]
+[assembly: System.Reflection.AssemblyVersion("5.1.0.0")]
 namespace ZBPlugins {
  public class Module : IEplAddIn, IEplAddInShadowCopy {
    // EPLAN can shadow-copy only the managed DLL. Resolve the Rust executable
@@ -153,6 +153,8 @@ namespace ZBPlugins {
          }catch(Exception e){Log("3D安装组更新失败 "+e);}
          var routes=t.GetCommandGroup(Routing)??t.AddCommandGroup(Routing);
          if(routes.GetCommand(DuctlessRoutes.Id)==null)routes.AddCommand(DuctlessRoutes.Title,DuctlessRoutes.Id,"在原模型中预览无槽布线路径","选择连接或点选接线口，按两端方向预览并生成原生路径。保留现有导线和线长。");
+         int design=0;
+         try{design=DesignTools.Add(t,routes);}catch(Exception e){Log("电气设计与布线工具更新失败 "+e);}
          var a=t.GetCommandGroup(AuditGroup)??t.AddCommandGroup(AuditGroup);
          if(a.GetCommand(Audit)==null)a.AddCommand(AuditTitle,Audit,"只读核查当前工程","按工程实际数据核对分册、目录、模型视图、报表和连接。");
          var pdf=t.GetCommandGroup(PdfGroup)??t.AddCommandGroup(PdfGroup);
@@ -172,8 +174,12 @@ namespace ZBPlugins {
          if(oldExport!=null && oldExport.IsCustom && oldExport.Text!=MacroExport.Title)oldExport.Remove();
          if(h.GetCommand(MacroExport.Id)==null)h.AddCommand(MacroExport.Title,MacroExport.Id,"生成窗口宏","按宏定义、布局空间或选中图元生成宏，保存到新目录并核对变体。");
          if(h.GetCommand(PackageExport.Id)==null)h.AddCommand(PackageExport.Title,PackageExport.Id,"按工程导出或重打包源文件","核对部件变型、宏和图片，批量生成 EDZ 和结果清单。");
+         int edzTools=0;
+         try{edzTools=Edz.EdzTools.Add(t);}catch(Exception e){Log("EDZ 管理工具更新失败 "+e);}
          Log(Version+" ribbon "+t.DisplayName+" groups="+t.CommandGroups.Length+" commands="+t.CommandGroups.Sum(grp=>grp.Commands.Count)
+             +" edzTools="+edzTools
              +" routes="+(routes.GetCommand(DuctlessRoutes.Id)!=null)
+             +" design="+design
              +" mounting="+mounted+" mountingVia3D="+viaRoutes
              +" check="+(g.GetCommand(Check)!=null)+" apply="+(g.GetCommand(Run)!=null)+" audit="+(a.GetCommand(Audit)!=null)
              +" pdf="+(pdf.GetCommand(Pdf)!=null)+" pdfOptions="+(pdf.GetCommand(PdfOptions)!=null)
@@ -210,11 +216,13 @@ namespace ZBPlugins {
      using(var bar=new RibbonBar(true)){
        RemoveCommands(bar,Tab,Group,Check,Run,LayoutDetails.Id);
        RemoveCommands(bar,Tab,RailTools.Group,RailTools.Actions.Concat(RailTools.Actions.Select(RailTools.Compatible)).ToArray());
-       RemoveCommands(bar,Tab,Routing,DuctlessRoutes.Id);
+       RemoveCommands(bar,Tab,Routing,DesignTools.Commands(DesignTools.Routing).Concat(new[]{DuctlessRoutes.Id}).ToArray());
+       RemoveCommands(bar,Tab,DesignTools.Group,DesignTools.Commands(DesignTools.Electrical));
        RemoveCommands(bar,Tab,AuditGroup,Audit);
        RemoveCommands(bar,Tab,PdfGroup,Pdf,PdfOptions,StepExport.Id,PackageExport.Id);
        RemoveCommands(bar,Tab,Maintenance,TerminalDirection.Id,NativeTemplates.Id,ReportFields.Id);
        RemoveCommands(bar,Tab,Macros,MacroAlignment.Id,MacroExport.Id,PackageExport.Id);
+       RemoveCommands(bar,Tab,Edz.EdzTools.Group,Edz.EdzTools.Ids.Concat(Edz.EdzTools.Ids.Select(Edz.EdzTools.Compatible)).ToArray());
        RemoveEmptyTab(bar,Tab);
      }
      return true;

@@ -385,7 +385,7 @@ namespace ZBPlugins {
             }catch(BaseException){return false;}
             return false;
         }
-        static string Run(Project p,SelectionSet ss,out Func<bool> next) {
+        static string Run(Project p,SelectionSet ss,out Func<bool> next,bool bundle) {
             next=null;
             var selection=ss.Selection??new StorableObject[0];
             var picked=selection.Where(x=>x!=null && x.IsValid && Supported(x)).ToArray();
@@ -421,7 +421,7 @@ namespace ZBPlugins {
             RailMode? mode=null;
             var message=CommandHost.Show(host=>{
                 using(var dlg=new RouteDialog(projectName,caption,scene,scoped,readOnly,
-                    (headers,rows)=>ToolUi.SaveSheet(link,projectName,Title,headers,rows),scope.Create,host,scope.job)) {
+                    (headers,rows)=>ToolUi.SaveSheet(link,projectName,Title,headers,rows),scope.Create,host,scope.job,bundle)) {
                     var result=dlg.ShowDialog();
                     if(dlg.GenerationError!=null)dlg.GenerationError.Throw();
                     if(result==DialogResult.Retry){mounting=true;mode=dlg.MountingMode;return null;}
@@ -435,9 +435,9 @@ namespace ZBPlugins {
             if(mounting)next=()=>RailTools.FromPreview(mode,scope.Space,selection);
             return message;
         }
-        internal static bool Execute(){
+        internal static bool Execute(bool bundle=false){
             Func<bool> next=null;
-            bool ok=ToolUi.Execute(Title,(p,ss)=>Run(p,ss,out next));
+            bool ok=ToolUi.Execute(bundle?"智能线束规划":Title,(p,ss)=>Run(p,ss,out next,bundle));
             return ok && (next==null || next());
         }
     }
@@ -446,7 +446,9 @@ namespace ZBPlugins {
         public bool Execute(ActionCallingContext ctx){
             string id="";
             if(ctx!=null)ctx.GetParameter(RailTools.Parameter,ref id);
-            return String.IsNullOrEmpty(id)?DuctlessRoutes.Execute():RailTools.Dispatch(id,RailTools.Execute);
+            if(!String.IsNullOrEmpty(id))return RailTools.Dispatch(id,RailTools.Execute);
+            if(ctx!=null)ctx.GetParameter(DesignTools.Parameter,ref id);
+            return String.IsNullOrEmpty(id)?DuctlessRoutes.Execute():DesignTools.Dispatch(id);
         }
         public void GetActionProperties(ref ActionProperties p){}
     }

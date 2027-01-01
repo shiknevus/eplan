@@ -20,18 +20,25 @@ namespace ZBPlugins.Mounting {
         readonly RailStrip strip=new RailStrip();
         readonly PluginTip tips=new PluginTip();
         readonly Button apply=ToolUi.Btn("应用排布"),export=ToolUi.Btn("导出接线 CSV");
+        readonly Button recommend=RailView.Small("推荐位置…");
         readonly DataGridView list=RailView.Table(new[]{"设备位号","部件编号","占宽","所在导轨"},-54,-46,68,106);
         readonly DataGridView changes,wires;
         readonly List<string> chosen=new List<string>();
+        readonly CheckRange range=new CheckRange();
         readonly Dictionary<string,RailPart> parts;
+        readonly Action<JobStatus> readAnchors;
+        readonly Dictionary<RailPart,DataGridViewRow> partRows=new Dictionary<RailPart,DataGridViewRow>();
+        readonly Dictionary<RailPart,DataGridViewRow> changeRows=new Dictionary<RailPart,DataGridViewRow>();
+        readonly Dictionary<RailWire,DataGridViewRow> wireRows=new Dictionary<RailWire,DataGridViewRow>();
+        readonly Dictionary<RailPart,string> searchText=new Dictionary<RailPart,string>();
         readonly RailPart[] sorted;
         static readonly string[] WireHeaders={"线号","源连接点","目标连接点","现有线长","状态"};
-        bool updating;
+        bool updating,binding;
         internal RailPlan Approved;
         internal RailPlan Preview {get;private set;}
         RailLine Target {get{return target.SelectedItem as RailLine;}}
-        internal RailDialog(RailBook data,RailMode kind) {
-            book=data;mode=kind;inspect=kind==RailMode.Inspect;
+        internal RailDialog(RailBook data,RailMode kind,Action<JobStatus> anchors=null) {
+            book=data;mode=kind;inspect=kind==RailMode.Inspect;readAnchors=anchors;
             Text=ToolUi.Caption("ZBPlugins",book.Project,book.Space,RailTools.Title(kind));
             ClientSize=new Size(1340,780);MinimumSize=new Size(1020,610);
             Padding=new Padding(10,6,10,4);
@@ -69,17 +76,21 @@ namespace ZBPlugins.Mounting {
             main.Panel2.Controls.Add(RightPanel());
             tips.SetToolTip(main,"拖动调整左右宽度，双击恢复默认比例。");
             GridKeys.Find(this,find,list);
-            var footer=RailView.Line(-100,126,130,92);
+            var footer=RailView.Line(-100,inspect?0:117,126,130,92);
             footer.Dock=DockStyle.Bottom;footer.Height=40;
             var close=RailView.Small("关闭");close.DialogResult=DialogResult.Cancel;
             CancelButton=close;
             apply.Text=inspect?"保存移位前记录":kind==RailMode.Move?"应用移位":"应用排布";
             PluginTheme.StyleButton(apply,true);
-            footer.Controls.Add(status,0,0);footer.Controls.Add(export,1,0);footer.Controls.Add(apply,2,0);footer.Controls.Add(close,3,0);
+            recommend.Visible=!inspect;recommend.Click+=(s,e)=>Suggest();
+            tips.SetToolTip(recommend,"按勾选顺序、成组规则、间距和端部留量，比较各导轨可用位置。不会立即写入。");
+            footer.Controls.Add(status,0,0);footer.Controls.Add(recommend,1,0);footer.Controls.Add(export,2,0);
+            footer.Controls.Add(apply,3,0);footer.Controls.Add(close,4,0);
             close.Margin=new Padding(5,5,0,5);
             Controls.Add(main);Controls.Add(footer);
             tips.SetToolTip(find,"输入设备位号、部件编号或描述。查找只隐藏行，保留已勾选项。");
-            tips.SetToolTip(list,"勾选或双击元件。按空格键也可切换选择。智能插入按勾选顺序排布。");
+            tips.SetToolTip(list,"勾选、双击或按空格。按住 Shift 勾选另一行，沿用上一次勾选或取消状态，范围只含可见行。智能插入按勾选顺序排布。");
+            tips.SetToolTip(changes,"双击元件或按回车，在左侧列表定位。");
             tips.SetToolTip(plates,"随组带入与已选元件相邻的端板、挡板及固定件。原生组始终保持完整。");
             tips.SetToolTip(distance,"沿导轨从起点到终点计量，单位 mm。同轨移位允许负数。");
             tips.SetToolTip(gap,kind==RailMode.Move?"组外留出的最小间距，组内间距保持不变。":"相邻元件或成组部件间的最小间距，单位 mm。");
@@ -97,19 +108,20 @@ namespace ZBPlugins.Mounting {
                 if(updating)return;
                 if(position.SelectedIndex==3 && chosen.Any(k=>parts[k].Source!=(Target==null?0:Target.Id)))
                     position.SelectedIndex=0;
-                Review();
+                else Review();
             };
             position.SelectedIndexChanged+=(s,e)=>Review();
             foreach(var field in new[]{distance,gap,margin})field.TextChanged+=(s,e)=>Review();
             plates.CheckedChanged+=(s,e)=>Review();
-            list.CellClick+=(s,e)=>{if(e.RowIndex>=0 && e.ColumnIndex==0)Toggle(e.RowIndex);};
-            list.CellDoubleClick+=(s,e)=>{if(e.RowIndex>=0 && e.ColumnIndex>0)Toggle(e.RowIndex);};
+            list.CellClick+=(s,e)=>{if(e.RowIndex>=0 && e.ColumnIndex==0)Toggle(e.RowIndex,(ModifierKeys&Keys.Shift)!=0);};
+            list.CellDoubleClick+=(s,e)=>{if(e.RowIndex>=0 && e.ColumnIndex>0)Toggle(e.RowIndex,(ModifierKeys&Keys.Shift)!=0);};
             list.KeyDown+=(s,e)=>{
                 if(e.KeyCode!=Keys.Space || list.CurrentRow==null)return;
-                e.SuppressKeyPress=true;Toggle(list.CurrentRow.Index);
+                e.SuppressKeyPress=true;Toggle(list.CurrentRow.Index,e.Shift);
             };
-            list.SelectionChanged+=(s,e)=>FocusItem();
-            wires.SelectionChanged+=(s,e)=>ShowPin();
+            Navigation.OnActivate(changes,row=>LocatePart(((RailChange)row.Tag).Part));
+            list.SelectionChanged+=(s,e)=>{if(!binding)FocusItem();};
+            wires.SelectionChanged+=(s,e)=>{if(!binding)ShowPin();};
             apply.Click+=(s,e)=>Approve();
             export.Click+=(s,e)=>SaveWires();
             strip.Pick=d=>{updating=true;position.SelectedIndex=2;distance.Text=RailPlan.Mm(d);updating=false;Review();};
@@ -124,7 +136,7 @@ namespace ZBPlugins.Mounting {
             pane.Controls.Add(first,0,1);
             var search=RailView.Line(48,-100,60);
             var clear=RailView.Small("清空");
-            clear.Click+=(s,e)=>find.Clear();
+            clear.Click+=(s,e)=>{find.Clear();find.Focus();};
             search.Controls.Add(RailView.Text("查找"));search.Controls.Add(find);search.Controls.Add(clear);
             pane.Controls.Add(search,0,2);pane.Controls.Add(list,0,3);
             var batch=RailView.Line(-100,86,86);
@@ -191,6 +203,7 @@ namespace ZBPlugins.Mounting {
             return inspect || (String.IsNullOrEmpty(p.Problem) && (mode!=RailMode.Move || p.Source!=0));
         }
         void Filter(){
+            range.Reset();
             string filter=(string)category.SelectedItem;
             string search=find.Text.Trim();
             var track=source.SelectedItem as RailLine;
@@ -202,27 +215,34 @@ namespace ZBPlugins.Mounting {
                 if(filter=="已勾选" && !pick || filter=="工程待安装" && (!p.Pending || !valid) ||
                     filter=="其他已安装" && (p.Pending || p.Source!=0) || filter=="已上轨" && p.Source==0 ||
                     filter=="不可安装" && valid)continue;
-                string original=book.RailName(p.Source);
-                string text=p.Label+" "+p.Number+" "+p.Description+" "+original+" "+p.ObjectId;
-                if(search!="" && text.IndexOf(search,StringComparison.OrdinalIgnoreCase)<0)continue;
-                var row=new DataGridViewRow{Tag=p};
-                row.CreateCells(list,pick,RailView.Label(p),p.Number,p.Width<=0?"—":RailPlan.Mm(p.Width),
-                    p.Pending?"待安装":original==""?"未上轨":RailView.Tag(original));
-                row.Cells[4].ToolTipText=original;
-                if(!valid)row.DefaultCellStyle.ForeColor=PluginTheme.Muted;
-                row.Cells[1].ToolTipText=p.Label+"  ["+p.ObjectId+"]  "+p.Description;
-                row.Cells[2].ToolTipText=p.Number+" / "+p.Variant+"  "+p.Description;
-                if(!valid)row.Cells[0].ToolTipText=p.Problem??"请选择已上轨的元件";
+                if(search!=""){
+                    string text;
+                    if(!searchText.TryGetValue(p,out text))
+                        searchText[p]=text=p.Label+" "+p.Number+" "+p.Description+" "+book.RailName(p.Source)+" "+p.ObjectId;
+                    if(text.IndexOf(search,StringComparison.OrdinalIgnoreCase)<0)continue;
+                }
+                DataGridViewRow row;
+                if(!partRows.TryGetValue(p,out row)){
+                    string original=book.RailName(p.Source);
+                    partRows[p]=row=(DataGridViewRow)list.RowTemplate.Clone();row.Tag=p;
+                    row.CreateCells(list,pick,RailView.Label(p),p.Number,p.Width<=0?"—":RailPlan.Mm(p.Width),
+                        p.Pending?"待安装":original==""?"未上轨":RailView.Tag(original));
+                    row.Cells[4].ToolTipText=original;
+                    if(!valid)row.DefaultCellStyle.ForeColor=PluginTheme.Muted;
+                    row.Cells[1].ToolTipText=p.Label+"  ["+p.ObjectId+"]  "+p.Description;
+                    row.Cells[2].ToolTipText=p.Number+" / "+p.Variant+"  "+p.Description;
+                    if(!valid)row.Cells[0].ToolTipText=p.Problem??"请选择已上轨的元件";
+                }else if(!Object.Equals(row.Cells[0].Value,pick))row.Cells[0].Value=pick;
                 rows.Add(row);
             }
             var prior=list.CurrentRow==null?null:list.CurrentRow.Tag;
             int first=list.FirstDisplayedScrollingRowIndex;
-            list.SuspendLayout();
+            binding=true;list.SuspendLayout();
             try{
                 list.Rows.Clear();if(rows.Count!=0)list.Rows.AddRange(rows.ToArray());
                 foreach(var row in rows)if(!CanPick((RailPart)row.Tag))row.Cells[0].ReadOnly=true;
                 GridKeys.Restore(list,prior,first);
-            }finally{list.ResumeLayout();}
+            }finally{list.ResumeLayout();binding=false;}
             Counts();FocusItem();
         }
         void Counts(){
@@ -244,17 +264,32 @@ namespace ZBPlugins.Mounting {
             tips.SetToolTip(note,note.Text);
         }
         static string Span(double a,double b){return RailPlan.Mm(a)+" - "+RailPlan.Mm(b);}
-        void Toggle(int index){
-            var row=list.Rows[index];var p=(RailPart)row.Tag;
-            bool on=!chosen.Remove(p.Key);
-            if(on) {
-                if(!CanPick(p)){FocusItem();return;}
-                if(chosen.Count==0 && mode==RailMode.Move && book.PickedRail==0 && position.SelectedIndex==3)
-                    target.SelectedItem=book.Rails.FirstOrDefault(t=>t.Id==p.Source);
-                if(position.SelectedIndex==3 && Target!=null && p.Source!=Target.Id)position.SelectedIndex=0;
-                chosen.Add(p.Key);
+        void LocatePart(RailPart part){
+            if(!list.Rows.Cast<DataGridViewRow>().Any(r=>r.Tag==part)){
+                category.SelectedIndex=0;source.SelectedIndex=0;find.Clear();
             }
-            row.Cells[0].Value=on;
+            var row=list.Rows.Cast<DataGridViewRow>().FirstOrDefault(r=>r.Tag==part);
+            if(row!=null){list.CurrentCell=row.Cells[1];list.Focus();}
+        }
+        void Toggle(int index,bool extend){
+            var hit=(RailPart)list.Rows[index].Tag;
+            if(!CanPick(hit)){FocusItem();return;}
+            var seen=new HashSet<string>(chosen);
+            updating=true;
+            try{
+                range.Apply(index,extend,seen.Contains(hit.Key),(i,on)=>{
+                    var row=list.Rows[i];var p=(RailPart)row.Tag;
+                    if(!CanPick(p))return;
+                    if(on && seen.Add(p.Key)){
+                        if(chosen.Count==0 && mode==RailMode.Move && book.PickedRail==0 && position.SelectedIndex==3)
+                            target.SelectedItem=book.Rails.FirstOrDefault(t=>t.Id==p.Source);
+                        if(position.SelectedIndex==3 && Target!=null && p.Source!=Target.Id)position.SelectedIndex=0;
+                        chosen.Add(p.Key);
+                    }else if(!on)seen.Remove(p.Key);
+                    row.Cells[0].Value=on;
+                });
+                chosen.RemoveAll(k=>!seen.Contains(k));
+            }finally{updating=false;}
             if((string)category.SelectedItem=="已勾选") {
                 if(chosen.Count==0)category.SelectedIndex=0;else Filter();
             }
@@ -280,6 +315,35 @@ namespace ZBPlugins.Mounting {
                 "源    "+RailView.Pin(w.A)+"\r\n目标    "+RailView.Pin(w.B);
             tips.SetToolTip(point,point.Text);
         }
+        DataGridViewRow WireEntry(RailWire w){
+            DataGridViewRow row;
+            if(wireRows.TryGetValue(w,out row))return row;
+            row=ToolUi.Row(wires,w,w.Code,RailView.Tag(w.A.Label,true),RailView.Tag(w.B.Label,true),w.WireLength,w.Status);
+            row.Cells[1].ToolTipText=w.A.Label;row.Cells[2].ToolTipText=w.B.Label;
+            if(!w.Routed || String.IsNullOrWhiteSpace(w.Length))row.DefaultCellStyle.ForeColor=PluginTheme.Warning;
+            return wireRows[w]=row;
+        }
+        DataGridViewRow ChangeEntry(RailPlan plan,RailChange item){
+            var p=item.Part;
+            DataGridViewRow row;
+            if(!changeRows.TryGetValue(p,out row)){
+                string track=p.Pending?"待安装":p.Source==0?"未上轨":RailView.Tag(book.RailName(p.Source));
+                string from=p.Source==0?"—":RailPlan.Mm(p.Left);
+                row=ToolUi.Row(changes,item,RailView.Label(p),track,from,inspect?p.Number:RailPlan.Mm(p.Width));
+                row.Cells[0].ToolTipText=p.Label+"    "+p.Number+"    "+p.Description;
+                row.Cells[1].ToolTipText=book.RailName(p.Source);
+                changeRows.Add(p,row);
+            }
+            row.Tag=item;
+            if(!inspect){
+                row.Cells[4].Value=plan.Ready?RailPlan.Mm(item.Start):"—";
+                row.Cells[5].Value=plan.Ready?RailPlan.Mm(item.End):"—";
+            }
+            var action=row.Cells[inspect?4:6];
+            action.Value=item.Reason!=""?item.Reason:inspect?"手动勾选":p.Pending?"新装":item.MovesTo(plan.Request.Target)?"移位":"原位";
+            action.Style.ForeColor=item.Reason!=""?PluginTheme.Warning:p.Pending?RailView.Added:PluginTheme.Accent;
+            return row;
+        }
         void Review(){
             if(updating)return;
             var rail=Target;
@@ -292,28 +356,25 @@ namespace ZBPlugins.Mounting {
             }
             var request=new RailRequest{Mode=mode,Target=rail==null?0:rail.Id,Position=style,Distance=Number(distance),
                 Gap=Number(gap),Margin=Number(margin),Keys=chosen.ToArray(),EndPlates=plates.Checked};
+            var previous=Preview;
             var plan=Preview=RailPlan.Build(book,request);
             strip.Line=rail;strip.Plan=plan;strip.Invalidate();
-            changes.Rows.Clear();wires.Rows.Clear();
-            foreach(var item in plan.Items.OrderBy(x=>x.Start)){
-                var p=item.Part;
-                string track=p.Pending?"待安装":p.Source==0?"未上轨":RailView.Tag(book.RailName(p.Source));
-                string from=p.Source==0?"—":RailPlan.Mm(p.Left);
-                string action=item.Reason!=""?item.Reason:inspect?"手动勾选":p.Pending?"新装":item.MovesTo(request.Target)?"移位":"原位";
-                var values=inspect?new[]{RailView.Label(p),track,from,p.Number,action}:new[]{RailView.Label(p),track,from,
-                    RailPlan.Mm(p.Width),plan.Ready?RailPlan.Mm(item.Start):"—",plan.Ready?RailPlan.Mm(item.End):"—",action};
-                var row=changes.Rows[changes.Rows.Add(values)];
-                row.Tag=item;row.Cells[0].ToolTipText=p.Label+"    "+p.Number+"    "+p.Description;
-                row.Cells[1].ToolTipText=book.RailName(p.Source);
-                row.Cells[values.Length-1].Style.ForeColor=item.Reason!=""?PluginTheme.Warning:
-                    p.Pending?RailView.Added:PluginTheme.Accent;
-            }
-            foreach(var w in plan.Wires) {
-                var values=WireRow(w);values[1]=RailView.Tag(w.A.Label,true);values[2]=RailView.Tag(w.B.Label,true);
-                var row=wires.Rows[wires.Rows.Add(values)];
-                row.Cells[1].ToolTipText=w.A.Label;row.Cells[2].ToolTipText=w.B.Label;
-                row.Tag=w;
-                if(!w.Routed || String.IsNullOrWhiteSpace(w.Length))row.DefaultCellStyle.ForeColor=PluginTheme.Warning;
+            var oldPart=changes.CurrentRow==null?null:changes.CurrentRow.Tag as RailChange;
+            int partTop=changes.FirstDisplayedScrollingRowIndex;
+            changes.Rows.Clear();
+            ToolUi.AddRows(changes,plan.Items.OrderBy(x=>x.Start).Select(item=>ChangeEntry(plan,item)));
+            if(oldPart!=null)GridKeys.Restore(changes,plan.Items.FirstOrDefault(item=>item.Part==oldPart.Part),partTop);
+            // Changing the gap or offset usually leaves the same wiring set.
+            if(previous==null || !previous.Wires.SequenceEqual(plan.Wires)){
+                var oldWire=wires.CurrentRow==null?null:wires.CurrentRow.Tag;
+                int wireTop=wires.FirstDisplayedScrollingRowIndex;
+                binding=true;
+                try{
+                    wires.Rows.Clear();
+                    ToolUi.AddRows(wires,plan.Wires.Select(WireEntry));
+                    GridKeys.Restore(wires,oldWire,wireTop);
+                }finally{binding=false;}
+                ShowPin();
             }
             partTitle.Text=(inspect?"核对范围":"排布预览")+"    "+plan.Items.Count+" 个元件"+
                 (plan.Extra==0?"":"    含随组 "+plan.Extra+" 个")+
@@ -326,13 +387,47 @@ namespace ZBPlugins.Mounting {
             status.ForeColor=readOnly || (!plan.Ready && chosen.Count>0)?PluginTheme.Warning:PluginTheme.Secondary;
             tips.SetToolTip(status,status.Text);
             apply.Enabled=plan.Ready && !readOnly;
+            recommend.Enabled=!inspect && chosen.Count!=0 && book.Rails.Count>0;
             export.Enabled=plan.Wires.Count>0;
-            ShowPin();
+        }
+        void Suggest(){
+            Review();
+            if(!recommend.Enabled)return;
+            var q=Preview.Request;
+            try{
+                var results=CommandHost.Run("比较安装位置",job=>{
+                    if(readAnchors!=null && q.Keys.Any(k=>parts[k].Pending))readAnchors(job);
+                    job.Report("核对导轨空位、成组规则和接线距离");
+                    return RailRecommend.Search(book,q,job.Check);
+                });
+                if(results.Length==0){
+                    ToolUi.Notice("没有找到可带入的连续空位。请核对选择、成组关系、间距和端部留量。"+
+                        (Preview.Error==null?"":"\r\n当前预览    "+Preview.Error),"推荐安装位置",this,true);return;
+                }
+                using(var dialog=new RailSuggestDialog(book,results)){
+                    if(dialog.ShowDialog(this)!=DialogResult.OK)return;
+                    var plan=dialog.Selected.Plan;
+                    updating=true;
+                    try{
+                        target.SelectedItem=plan.Target;position.SelectedIndex=(int)RailPosition.At;
+                        distance.Text=RailPlan.Mm(plan.Request.Distance);
+                    }finally{updating=false;}
+                    Review();
+                    if(!plan.SameAs(Preview))throw new InvalidOperationException("排布预览与建议不一致，请检查当前参数。");
+                }
+            }catch(OperationCanceledException){}
+            catch(Exception ex){ToolUi.Notice(ex.Message,"推荐安装位置",this,true);}
         }
         void Approve(){
             Review();
             if(!apply.Enabled)return;
             if(!inspect){
+                int hidden=chosen.Count-list.Rows.Cast<DataGridViewRow>().Count(r=>Object.Equals(r.Cells[0].Value,true));
+                if(hidden>0){
+                    source.SelectedIndex=0;find.Clear();category.SelectedItem="已勾选";
+                    ToolUi.Notice("已显示所有勾选项，包含刚才隐藏的 "+hidden+" 个元件。请核对后再应用。",RailTools.Title(mode),this);
+                    return;
+                }
                 var plan=Preview;
                 var changed=plan.Changes.ToArray();
                 string text=book.Project+" - "+book.Space+" - "+plan.Target.Name+"\r\n"+

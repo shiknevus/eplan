@@ -48,19 +48,16 @@ namespace ZBPlugins {
             var hint=ToolUi.Intro("双击结果或按 Enter 定位。检查不会改动标注。",40);
             hint.AutoSize=true;hint.Padding=new Padding(0,10,12,0);
             bar.Controls.AddRange(new Control[]{close,go,showPage,hint});
-            var entries=Rows.OrderBy(x=>x.State==Repair?0:x.State==Skipped?1:2).ThenBy(x=>x.View).ThenBy(x=>x.Device).ToArray();
+            var entries=Rows.OrderBy(x=>x.State==Repair?0:x.State==Skipped?1:2).ThenBy(x=>x.View).ThenBy(x=>x.Device)
+                .Select(x=>{var cells=x.Cells();return new {x.State,Cells=cells,Row=ToolUi.Row(table,x,cells)};}).ToArray();
             Action fill=()=>{
                 string query=search.Text.Trim();
+                string kind=state.SelectedIndex>0?state.Text:null;
                 table.SuspendLayout();
                 try {
                     table.Rows.Clear();
-                    foreach(var row in entries) {
-                        if(state.SelectedIndex>0 && row.State!=state.Text)continue;
-                        var cells=row.Cells();
-                        if(query.Length>0 && !cells.Any(c=>(c??"").IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0))continue;
-                        int i=table.Rows.Add(cells);
-                        table.Rows[i].Tag=row;
-                    }
+                    ToolUi.AddRows(table,entries.Where(x=>(kind==null || x.State==kind) && (query.Length==0 ||
+                        x.Cells.Any(c=>(c??"").IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0))).Select(x=>x.Row));
                     if(table.Rows.Count>0)table.CurrentCell=table.Rows[0].Cells[0];
                     go.Enabled=table.Rows.Count>0;
                     count.Text=table.Rows.Count+" / "+entries.Length+" 项";
@@ -78,6 +75,7 @@ namespace ZBPlugins {
             go.Click+=(s,e)=>locate(table.CurrentRow);
             state.SelectedIndexChanged+=(s,e)=>fill();
             search.TextChanged+=(s,e)=>fill();
+            GridKeys.Find(dlg,search,table);
             dlg.Controls.Add(table);dlg.Controls.Add(filter);dlg.Controls.Add(panel);dlg.Controls.Add(bar);dlg.CancelButton=close;
             dlg.Shown+=(s,e)=>{fill();table.Focus();};
             return dlg;

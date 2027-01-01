@@ -60,7 +60,7 @@ namespace ZBPlugins {
         }
         internal void Display(int mode,bool points,bool previous,bool trace,bool hidden=false) {
             if(mode!=display) {
-                bool reframe=mode==3 || display==3;
+                bool reframe=mode==3 || display==3 || mode==5 || display==5;
                 display=mode;dirty=true;
                 if(reframe && plan!=null)Frame(located && (highlight!=null || current!=null));
             }
@@ -102,8 +102,9 @@ namespace ZBPlugins {
             bool pinOnly=local && current==null && highlight!=null;
             var points=new List<XYZ>();
             if(!local) {
-                if(display==3 && selected.Count>0) {
-                    foreach(var body in scene.Bodies.Where(b=>selected.Contains(b.Id))){points.Add(body.Lo);points.Add(body.Hi);}
+                if(display==3 && selected.Count>0 || display==5 && wireBodies.Count>0) {
+                    foreach(var body in scene.Bodies.Where(IsShown)){points.Add(body.Lo);points.Add(body.Hi);}
+                    if(display==5 && traced!=null)points.AddRange(traced.Points);
                 }else points.AddRange(all);
             }
             if(local && current!=null) {
@@ -167,6 +168,7 @@ namespace ZBPlugins {
             Port nearest=null;double best=Double.MaxValue;long body=At(point);
             foreach(var p in targets) {
                 if(display==3 && selected.Count!=0 && p.Owner!=null && !selected.Contains(p.Owner.Id))continue;
+                if(TracePicked!=null && !showPins && !pins.Contains(p) && (p.Owner==null || body!=p.Owner.Id))continue;
                 if(!showPins && !pins.Contains(p) && p!=highlight &&
                     (p.Owner==null || !p.Original.Valid || (display==0 && body!=0 && body!=p.Owner.Id)))continue;
                 var at=camera.Map(p.Point);
@@ -187,7 +189,8 @@ namespace ZBPlugins {
             return nearest;
         }
         long At(Point point) {
-            if(model==null || display==2 || dirty)return 0;
+            if(display==2 || dirty)return 0;
+            if(model==null)return PickBox(point);
             return gpu==null?raster.Pick(point):gpu.Pick(point);
         }
         protected override void OnMouseMove(MouseEventArgs e) {
@@ -196,7 +199,7 @@ namespace ZBPlugins {
                 long owner=near!=null && near.Owner!=null?near.Owner.Id:At(e.Location);
                 if(hover!=near || hoverOwner!=owner) {
                     hover=near;hoverOwner=owner;
-                    Cursor=near!=null || (owner!=0 && targets.Any(p=>p.Owner!=null && p.Owner.Id==owner))?
+                    Cursor=near!=null || (owner!=0 && (wireBodies.Contains(owner) || targets.Any(p=>p.Owner!=null && p.Owner.Id==owner)))?
                         Cursors.Hand:Cursors.Default;
                     Invalidate();
                 }
@@ -226,6 +229,7 @@ namespace ZBPlugins {
         void Boxes(Graphics g) {
             using(var pen=new Pen(Color.FromArgb(105,118,125))) {
                 foreach(var b in scene.Bodies) {
+                    if(!IsShown(b))continue;
                     var p=Corners(b).Select(camera.Map).ToArray();
                     for(int i=0;i<8;i++)for(int bit=1;bit<=4;bit*=2)
                         if((i&bit)==0)g.DrawLine(pen,p[i],p[i+bit]);
@@ -254,6 +258,7 @@ namespace ZBPlugins {
                 foreach(var line in plan.Lines)strokes.Line(line.A,line.B,RouteStrokes.Other);
             foreach(var line in (active??plan).Lines)
                 strokes.Line(line.A,line.B,line.Existing?RouteStrokes.Reused:RouteStrokes.Fresh);
+            DrawBundle();
             var endpoints=new HashSet<Port>(pins);
             if(highlight!=null)endpoints.Add(highlight);
             if(current!=null){endpoints.Add(current.From);endpoints.Add(current.To);}
@@ -435,7 +440,8 @@ namespace ZBPlugins {
         }
         void RenderModel() {
             bool exclude=display==4;
-            var filter=exclude?scene.Enclosures:display==3 && selected.Count>0?selected:null;
+            var filter=exclude?scene.Enclosures:display==3 && selected.Count>0?selected:
+                display==5 && wireBodies.Count>0?wireBodies:null;
             if(!useCpu) {
                 bool first=gpu==null;
                 string error=null;
@@ -481,7 +487,7 @@ namespace ZBPlugins {
             g.SmoothingMode=SmoothingMode.AntiAlias;
             if(display!=2 && model==null)Boxes(g);
             if(pathsDirty)BuildPaths();
-            strokes.Draw(g);DrawPorts(g);DrawInspection(g);Axes(g);
+            strokes.Draw(g);DrawBundleTies(g);DrawPorts(g);DrawInspection(g);Axes(g);
         }
         protected override void Dispose(bool disposing) {
             if(disposing) {

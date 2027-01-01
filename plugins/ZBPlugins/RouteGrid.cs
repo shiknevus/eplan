@@ -15,6 +15,7 @@ namespace ZBPlugins.Wiring {
         readonly List<int> touched=new List<int>();
         readonly List<Run3D> runs=new List<Run3D>();
         readonly double bend;
+        readonly HashSet<int> shared=new HashSet<int>();
         readonly SortedSet<Step> queue=new SortedSet<Step>();
 
         struct Step:IComparable<Step> {
@@ -26,7 +27,8 @@ namespace ZBPlugins.Wiring {
             }
         }
 
-        internal RouteGrid(IList<XYZ> points,IEnumerable<Body> boxes,int axis,double penalty,bool directed=false) {
+        internal RouteGrid(IList<XYZ> points,IEnumerable<Body> boxes,int axis,double penalty,bool directed=false,
+            IEnumerable<Run3D> trunk=null,double stepSize=0) {
             depth=points[0].Z;normal=axis;bend=penalty;
             var us=new SortedSet<double>(points.Select(p=>p.X));
             var vs=new SortedSet<double>(points.Select(p=>p.Y));
@@ -34,12 +36,23 @@ namespace ZBPlugins.Wiring {
             // boundary stays blocked all the way to the edge of the graph.
             double pad=Math.Max(100,Math.Max(us.Max-us.Min,vs.Max-vs.Min));
             double left=us.Min-pad,bottom=vs.Min-pad,rightEdge=us.Max+pad,top=vs.Max+pad;
+            if(trunk!=null){left=XYZ.Mm(left);bottom=XYZ.Mm(bottom);rightEdge=XYZ.Mm(rightEdge);top=XYZ.Mm(top);}
             // Give two pins on the same line room to turn around a device
             // without ever travelling back down either pin's lead-out.
             if(directed) {
-                double step=Math.Min(20,penalty);
+                double step=Math.Min(20,stepSize>0?stepSize:penalty);
                 us.Add(XYZ.Mm(us.Max+step));us.Add(XYZ.Mm(us.Min-step));
                 vs.Add(XYZ.Mm(vs.Max+step));vs.Add(XYZ.Mm(vs.Min-step));
+            }
+            // Include both boundaries of a shared interval. Never discount
+            // an entire graph edge just because it touches another wire.
+            var nearby=(trunk??Enumerable.Empty<Run3D>()).Where(r=>r.A[axis]==depth && r.B[axis]==depth)
+                .Select(r=>new Run3D(r.A.Project(axis),r.B.Project(axis)))
+                .Where(r=>r.A.X<rightEdge && r.B.X>left && r.A.Y<top && r.B.Y>bottom)
+                .OrderByDescending(r=>r.Length).Take(128).ToArray();
+            foreach(var r in nearby){
+                us.Add(Math.Max(left,r.A.X));us.Add(Math.Min(rightEdge,r.B.X));
+                vs.Add(Math.Max(bottom,r.A.Y));vs.Add(Math.Min(top,r.B.Y));
             }
             var slice=boxes.Where(b=>b.Lo.Z<depth && b.Hi.Z>depth && b.Lo.X<=rightEdge && b.Hi.X>=left &&
                 b.Lo.Y<=top && b.Hi.Y>=bottom).ToList();
@@ -57,6 +70,12 @@ namespace ZBPlugins.Wiring {
             preferred=new int[n];
             previous=new int[2*n];distance=new double[2*n];
             foreach(var box in slice)Block(box);
+            foreach(var r in nearby){
+                int a=Index(new XYZ(Math.Max(left,r.A.X),Math.Max(bottom,r.A.Y),depth));
+                int b=Index(new XYZ(Math.Min(rightEdge,r.B.X),Math.Min(top,r.B.Y),depth));
+                if(a<0 || b<0)continue;
+                for(int i=a;i<b;i+=r.Axis==0?1:width)shared.Add(i*2+r.Axis);
+            }
         }
         void Block(Body box) {
             int x1=box.Lo.X<u[0]?-1:Array.BinarySearch(u,box.Lo.X);
@@ -99,6 +118,9 @@ namespace ZBPlugins.Wiring {
             previous[state]=from;
             queue.Add(new Step{State=state,Cost=cost});
         }
+        double Weight(int start,int axis,double length){
+            return shared.Count>0 && shared.Contains(start*2+axis)?length*.30:length;
+        }
         bool Join(int node) {
             if(tree[node])return true;
             foreach(int state in touched)distance[state]=0;
@@ -125,10 +147,10 @@ namespace ZBPlugins.Wiring {
                 }
                 int x=at%width,y=at/width;
                 double h=next.Cost+((state&1)==0?0:bend),w=next.Cost+((state&1)==1?0:bend);
-                if(x>0 && !right[at-1])Visit((at-1)*2,state,h+u[x]-u[x-1]);
-                if(x+1<width && !right[at])Visit((at+1)*2,state,h+u[x+1]-u[x]);
-                if(y>0 && !up[at-width])Visit((at-width)*2+1,state,w+v[y]-v[y-1]);
-                if(y+1<v.Length && !up[at])Visit((at+width)*2+1,state,w+v[y+1]-v[y]);
+                if(x>0 && !right[at-1])Visit((at-1)*2,state,h+Weight(at-1,0,u[x]-u[x-1]));
+                if(x+1<width && !right[at])Visit((at+1)*2,state,h+Weight(at,0,u[x+1]-u[x]));
+                if(y>0 && !up[at-width])Visit((at-width)*2+1,state,w+Weight(at-width,1,v[y]-v[y-1]));
+                if(y+1<v.Length && !up[at])Visit((at+width)*2+1,state,w+Weight(at,1,v[y+1]-v[y]));
             }
             return false;
         }

@@ -22,6 +22,7 @@ namespace ZBPlugins {
         readonly ToolTip tip=new PluginTip();
         readonly Timer confirmation=new Timer {Interval=2500};
         readonly DataGridView main,detail;
+        Match displayed;
         readonly SplitContainer split;
         AuditSection current;
         bool loading;
@@ -46,7 +47,7 @@ namespace ZBPlugins {
             return button;
         }
         DataGridView Table(string name,bool list) {
-            var grid=new DataGridView {
+            var grid=new PluginGrid {
                 Name=name,AccessibleName=list?"核查分组":"所选分组明细",Dock=DockStyle.Fill,Margin=Padding.Empty,
                 ReadOnly=true,MultiSelect=!list,SelectionMode=DataGridViewSelectionMode.FullRowSelect,
                 AllowUserToAddRows=false,AllowUserToDeleteRows=false,AllowUserToResizeRows=false,
@@ -138,9 +139,10 @@ namespace ZBPlugins {
             var find=Caption("搜索",body,Muted);
             find.Dock=DockStyle.Left;find.Width=Px(44);
             clear=ActionButton("清空",57);
-            clear.Location=new Point(Px(251),Px(2));clear.FlatAppearance.BorderSize=0;
+            clear.FlatAppearance.BorderSize=0;clear.UseCompatibleTextRendering=true;
             clear.Click+=(s,e)=>{search.Clear();search.Focus();};
             var box=new Panel {BackColor=PluginTheme.Field,Location=new Point(Px(45),Px(4)),Size=new Size(Px(200),Px(25))};
+            clear.SetBounds(Px(251),box.Top,clear.Width,box.Height);
             box.Paint+=(s,e)=>ControlPaint.DrawBorder(e.Graphics,box.ClientRectangle,search.Focused?Blue:PluginTheme.Edge,ButtonBorderStyle.Solid);
             search.Font=body;
             search.SetBounds(Px(9),(box.Height-search.PreferredHeight)/2,box.Width-Px(18),search.PreferredHeight);
@@ -152,11 +154,11 @@ namespace ZBPlugins {
             nav.Controls.Add(filter);
             layout.Controls.Add(nav,0,1);
 
-            split=new SplitContainer {Dock=DockStyle.Fill,Orientation=Orientation.Horizontal,Margin=Padding.Empty,
-                Size=new Size(width,height-Px(120)),SplitterWidth=Px(5),BackColor=PluginTheme.Divider,
-                FixedPanel=FixedPanel.Panel1,TabStop=false};
+            split=new PaneSplit("AuditTables",Orientation.Horizontal,40,Px(78),Px(152)){
+                Size=new Size(width,height-Px(120)),SplitterWidth=Px(9),FixedPanel=FixedPanel.Panel1};
+            tip.SetToolTip(split,"拖动改变分组和明细的高度，双击恢复自动布局。");
+            ((PaneSplit)split).ResetByUser+=()=>{dragged=false;FitList();};
             split.Panel1.BackColor=PluginTheme.Pane;split.Panel2.BackColor=PluginTheme.Pane;
-            split.Panel1MinSize=Px(78);split.Panel2MinSize=Px(152);
             main=Table("Groups",true);
             Column(main,"分类",13,95);Column(main,"核查项",28,155);
             Column(main,"范围",43,150);Column(main,"数量",16,100);
@@ -172,6 +174,11 @@ namespace ZBPlugins {
             empty=Caption("",body,Muted);empty.TextAlign=ContentAlignment.MiddleCenter;
             split.Panel1.Controls.Add(main);split.Panel1.Controls.Add(empty);
             detail=Table("Rows",false);
+            detail.VirtualMode=true;
+            detail.CellValueNeeded+=(s,e)=>{
+                if(displayed!=null && e.RowIndex>=0 && e.RowIndex<displayed.Rows.Length && e.ColumnIndex>=0)
+                    e.Value=displayed.Rows[e.RowIndex][e.ColumnIndex];
+            };
             var info=new Panel {Dock=DockStyle.Top,Height=Px(59),BackColor=PluginTheme.Window};
             detailTitle=Caption("",emphasis,Ink);
             advice=Caption("",body,Muted);
@@ -308,6 +315,7 @@ namespace ZBPlugins {
             var match=Selected;
             detail.SuspendLayout();
             try {
+                displayed=null;
                 detail.Rows.Clear();
                 detail.Columns.Clear();
                 if(match==null)return;
@@ -323,15 +331,14 @@ namespace ZBPlugins {
                     Column(detail,group.Columns[i],Math.Min(48,Math.Max(13,weight+3)),minimum);
                 }
                 detail.Columns[0].DefaultCellStyle.Font=emphasis;
-                foreach(var row in match.Rows) {
-                    int index=detail.Rows.Add(row.Cast<object>().ToArray());
-                    detail.Rows[index].Tag=group.Targets(row);
-                }
+                displayed=match;
+                detail.RowCount=match.Rows.Length;
                 if(detail.Rows.Count>0)detail.CurrentCell=detail.Rows[0].Cells[0];
             } finally {detail.ResumeLayout();UpdateLocation();}
         }
-        static JumpTarget[] Points(DataGridViewRow row) {
-            return (row==null?null:row.Tag as JumpTarget[])??new JumpTarget[0];
+        JumpTarget[] Points(DataGridViewRow row) {
+            if(displayed==null || row==null || row.Index<0 || row.Index>=displayed.Rows.Length)return new JumpTarget[0];
+            return displayed.Group.Targets(displayed.Rows[row.Index]);
         }
         void UpdateLocation() {
             int count=Points(detail.CurrentRow).Length;

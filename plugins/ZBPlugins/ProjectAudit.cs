@@ -57,7 +57,7 @@ namespace ZBPlugins {
             if (show != null) show("正在核对分册和目录");
             audit.ReadBooks(project, pages);
             if (show != null) show("正在检查模型视图");
-            audit.ReadViews(pages);
+            audit.ReadViews(Layout.PagesWith<ViewPlacement>(project,pages,audit.check));
             if (show != null) show("正在核对报表和物料用量");
             audit.ReadReports(pages);
             if (show != null) show("正在核对多线、三维连接及共缆备注");

@@ -34,6 +34,10 @@ internal static partial class RouteDialogTests {
             Check(covered.Min()==0 && covered.Max()>0 && covered.Max()<150 && ghost[5012]==solid[5012],
                 name+" dotted hidden portion without changing visible parts "+ink.Priority);
         }
+        lines.Begin(camera,size,surface,true);
+        lines.Line(a,b,new RouteStrokes.Ink(RouteStrokes.Fresh.Color,1.9f,6,emphasize:true));
+        var active=PaintLines(lines,size).Skip(5040).Take(20).Select(value=>(int)((uint)value>>24)).ToArray();
+        Check(active.Min()==0 && active.Max()>220,name+" active wire remains identifiable as a bright dashed run inside a duct");
         lines.Begin(camera,size,surface,false);
         lines.Line(new XYZ(-20,0,-4),new XYZ(20,0,12),RouteStrokes.Trace);
         var changing=PaintLines(lines,size);

@@ -130,6 +130,8 @@ namespace ZBPlugins {
                     if(update!=null)update(count);
                 }finally{table.ResumeLayout();}
             };
+            var plugin=owner as PluginForm;
+            if(plugin!=null)plugin.SearchField=search;
             owner.KeyPreview=true;
             owner.KeyDown+=(s,e)=>{
                 if(e.KeyData==(Keys.Control|Keys.F)){e.SuppressKeyPress=true;search.Focus();search.SelectAll();}
@@ -148,7 +150,7 @@ namespace ZBPlugins {
                 var table=ToolUi.Table(new[]{"定位对象","所在页或布局空间","说明及对象编号"},false);
                 table.Columns[1].FillWeight=185;table.Columns[2].FillWeight=240;
                 table.MultiSelect=false;
-                foreach(var point in targets)table.Rows[table.Rows.Add(point.Kind,point.Location,point.Description)].Tag=point;
+                ToolUi.AddRows(table,targets.Select(point=>ToolUi.Row(table,point,point.Kind,point.Location,point.Description)));
                 var go=ToolUi.Btn("定位");go.DialogResult=DialogResult.OK;
                 var cancel=ToolUi.Btn("取消");cancel.DialogResult=DialogResult.Cancel;
                 var bar=ToolUi.Buttons();bar.Controls.Add(cancel);bar.Controls.Add(go);

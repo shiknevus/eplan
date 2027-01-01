@@ -1,0 +1,4 @@
+﻿接口代号	插头	针脚	信号	电位	方向	对端接口	对端插头	对端针脚	备注
+A4/AP7/XS10	X1	03	READY	24V	OUT	A3/A1/XS10	X2	03	就绪
+A4/AP7/XS10	X1	04	START	24V	IN	A3/A1/XS10	X2	04	启动
+A4/AP7/XS10	X1	05							预留

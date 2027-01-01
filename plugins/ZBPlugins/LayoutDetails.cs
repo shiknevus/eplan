@@ -272,14 +272,14 @@ namespace ZBPlugins {
                 vs.Columns[0].MinimumWidth=74;vs.Columns[1].MinimumWidth=150;
                 vs.Columns[3].MinimumWidth=vs.Columns[6].MinimumWidth=56;
                 vs.Columns[7].MinimumWidth=84;
-                foreach(var item in sheet.Parts)vs.Rows[vs.Rows.Add(item.Cells())].Tag=item;
+                ToolUi.AddRows(vs,sheet.Parts.Select(item=>ToolUi.Row(vs,item,item.Cells())));
                 string[] headers=hasGrid?sheet.Grid[0].Headers:PrintHeader;
                 Field[] fields=hasGrid?sheet.Grid[0].Fields:DetailGrid.HeaderFields(headers);
                 var edits=ToolUi.Table(headers,true);
                 edits.MultiSelect=false;
                 if(hasGrid)edits.SelectionMode=DataGridViewSelectionMode.CellSelect;
-                foreach(var r in sheet.Grid)edits.Rows.Add((object[])r.Values.Clone());
-                var split=new SplitContainer{Dock=DockStyle.Fill,Orientation=Orientation.Horizontal,Height=550,SplitterDistance=280};
+                ToolUi.AddRows(edits,sheet.Grid.Select(r=>ToolUi.Row(edits,null,r.Values)));
+                var split=new PaneSplit("LayoutTables",Orientation.Horizontal,51,85,85){Height=550,SplitterDistance=280};
                 split.Panel1.Controls.Add(vs);split.Panel2.Controls.Add(edits);
                 split.Panel2Collapsed=!hasGrid && !canAdd;
                 var widths=new[]{25.0,30.0,50.0};

@@ -219,9 +219,45 @@ internal static class RailTests {
             }
         }
     }
+    static void Recommendations(){
+        var b=Sample();
+        b.Rails[0].Frame="1,0,0,0,1,0,0,0,1,0,0,0";
+        b.Rails[0].Origin="0,0,0";b.Rails[0].End="100,0,0";
+        b.Rails[1].Frame="-1,0,0,0,-1,0,0,0,1,125,80,0";
+        b.Rails[1].Origin="125,80,0";b.Rails[1].End="0,80,0";
+        var part=Add(b,1,10,10,10);
+        var wire=Wire(21,1,45);
+        wire.A.Position="15,0,0";wire.B.Position="77,15,0";b.Wires.Add(wire);
+        var req=Request(RailMode.Move,10,1);req.Margin=4;req.Gap=2;
+        var proposals=RailRecommend.Search(b,req);
+        var first=proposals.First();
+        Check(first.Plan.Target.Id==10 && Close(first.Plan.Request.Distance,72),"minimum wire distance on original rail");
+        Check(Close(first.Length,15) && first.Bends==0 && first.Delta=="-62","same model before and after and bend count");
+        var second=proposals.First(x=>x.Plan.Target.Id==20);
+        Check(Close(second.Plan.Request.Distance,43) && Close(second.Length,65),"reverse X rail anchor transform");
+        Check(proposals.All(s=>s.Plan.Ready && s.Plan.SameAs(RailPlan.Build(b,s.Plan.Request))),"all proposals are reproducible");
+        Add(b,2,10,70,12);
+        var limited=RailRecommend.Search(b,req);
+        Check(limited.All(s=>s.Plan.Target.Id!=10 || s.Plan.Items[0].End<=68 || s.Plan.Items[0].Start>=84),"spacing around fixed body");
+        b.Rails[1].Problem="locked";
+        b.Rails[0].Surroundings.Add(new RailBlock{Left=51,Right=60,Section=part.Section,Name="wireway"});
+        Check(RailRecommend.Search(b,req).All(s=>s.Plan.Target.Id==10 && (s.Plan.Items[0].End<=51 || s.Plan.Items[0].Start>=60)),"blocked rail and neighboring solid");
+        wire.B.Position="";
+        var missing=RailRecommend.Search(b,req).First();
+        Check(missing.Count==0 && missing.Unknown==1 && missing.Delta=="—" && missing.Estimated=="—","no invented wiring length");
+        Check(b.Parts[0].Left==10 && req.Distance==0 && req.Position==RailPosition.FromStart,"preview has no side effects");
+        var spare=Add(b,3,0,0,6,true);
+        b.Anchors.Add(new RailAnchor{Key=spare.Key,Point="34,0,0",Code="S1"});
+        var ins=RailRecommend.Search(b,Request(RailMode.Insert,10,3)).First();
+        Check(Close(ins.Plan.Request.Distance,31) && ins.Approx==1 && ins.Delta=="—","pending part ranked with schematic anchor");
+        req.Margin=80;Check(RailRecommend.Search(b,req).Length==0,"no candidate when margins exceed length");
+        bool cancelled=false;
+        try{RailRecommend.Search(b,req,()=>{throw new OperationCanceledException();});}catch(OperationCanceledException){cancelled=true;}
+        Check(cancelled,"recommendation cancellable");
+    }
     public static int Main(){
         try{
-            Packing();Move();Clash();Connections();Sweep();
+            Packing();Move();Clash();Connections();Sweep();Recommendations();
             Console.WriteLine("ZBPlugins rail placement and wiring tests passed: "+count);
             return 0;
         }catch(Exception e){Console.Error.WriteLine(e);return 1;}

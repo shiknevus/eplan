@@ -54,6 +54,8 @@ namespace ZBPlugins.Mounting {
         internal readonly List<RailLine> Rails=new List<RailLine>();
         internal readonly List<RailPart> Parts=new List<RailPart>();
         internal readonly List<RailWire> Wires=new List<RailWire>();
+        internal readonly List<RailAnchor> Anchors=new List<RailAnchor>();
+        internal int SkippedAnchors=0;
         internal string RailName(long id) {
             var rail=Rails.FirstOrDefault(r=>r.Id==id);
             return rail==null?"":rail.Name;
@@ -130,12 +132,18 @@ namespace ZBPlugins.Mounting {
             return result;
         }
         internal static RailPlan Build(RailBook book,RailRequest request) {
+            return Build(book,request,false);
+        }
+        internal static RailPlan Pattern(RailBook book,RailRequest request) {
+            return Build(book,request,true);
+        }
+        static RailPlan Build(RailBook book,RailRequest request,bool pattern) {
             var plan=new RailPlan {Request=request,Target=book.Rails.FirstOrDefault(x=>x.Id==request.Target)};
-            try{plan.Arrange(book);}
+            try{plan.Arrange(book,pattern);}
             catch(InvalidOperationException e){plan.Error=e.Message;}
             return plan;
         }
-        void Arrange(RailBook book) {
+        void Arrange(RailBook book,bool pattern) {
             var q=Request;
             var choices=book.Parts.ToDictionary(x=>x.Key);
             Require(q.Keys.Length!=0,q.Mode==RailMode.Inspect?"请勾选要核对接线的元件。":"请勾选要排布的元件。");
@@ -171,6 +179,7 @@ namespace ZBPlugins.Mounting {
                 Require(q.Position!=RailPosition.Shift,"插入时请选择目标起点或自动寻找空位。");
                 Pack(chosen,q);
             }
+            if(pattern)return;
             CheckPositions(q);
             Require(Changes.Any(),"当前位置与预览相同，无需移动。");
             // Stationary members of a loose multi-insert do not belong in

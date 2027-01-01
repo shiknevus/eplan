@@ -35,6 +35,13 @@ internal static partial class RouteDialogTests {
         Check(true,"shared typeface - "+dialog.Text);
     }
     static Button Btn(Control form,string text){return All(form).OfType<Button>().First(b=>b.Visible && b.Text==text);}
+    static void CheckInline(Control field,params string[] captions){
+        foreach(string caption in captions){
+            var button=Btn(field.Parent,caption);
+            Check(button.Top==field.Top && button.Height==field.Height && button.Width>0,
+                field.FindForm().Text+" / "+caption+" "+button.Bounds+" vs field "+field.Bounds);
+        }
+    }
     static int[] Glyphs(string text,Font font){
         using(var bitmap=new Bitmap(100,40))
         using(var graphics=Graphics.FromImage(bitmap)){
@@ -346,6 +353,8 @@ internal static partial class RouteDialogTests {
             f.Show();Pump();
             var wires=Field<DataGridView>(f,"links");var points=Field<DataGridView>(f,"ports");
             var search=Field<TextBox>(f,"search");var display=Field<ComboBox>(f,"display");
+            CheckInline(search,"清空");
+            CheckInline(display,"定位","全图");
             var batch=Field<CheckBox>(f,"batch");var trace=Field<CheckBox>(f,"showTrace");
             var view=Field<RouteView>(f,"view");var local=Field<ComboBox>(f,"targetDirection");
             var gpu=Field<GpuRaster>(view,"gpu");
@@ -440,6 +449,31 @@ internal static partial class RouteDialogTests {
             f.Close();
         }
     }
+    static void TestFieldButtons(){
+        using(var f=ToolUi.Dialog("列宽",820,420)){
+            var line=ToolUi.Buttons();line.FlowDirection=FlowDirection.LeftToRight;
+            var value=new NumericUpDown{Width=78,DecimalPlaces=2};
+            var settings=ToolUi.Btn("设置列与宽度");
+            line.Controls.AddRange(new Control[]{value,settings});f.Controls.Add(line);
+            settings.Click+=(s,e)=>ToolUi.Options("输出设置","",new ToolUi.Input("标题"),new ToolUi.Input("目录","","folder"));
+            f.Show();Pump();
+            CheckInline(value,settings.Text);
+            Modal(settings,"输出设置",options=>{
+                var folder=All(options).OfType<TextBox>().Last();
+                CheckInline(folder,"浏览…");
+                using(var larger=new Font(folder.Font.FontFamily,folder.Font.SizeInPoints+2)){
+                    var height=folder.Height;
+                    folder.Font=larger;
+                    Check(folder.Height>height,"native edit tracks font size");
+                    CheckInline(folder,"浏览…");
+                    folder.Font=options.Font;
+                }
+                CheckInline(folder,"浏览…");
+                Btn(options,"取消").PerformClick();
+            });
+            f.Close();
+        }
+    }
     static void TestPdfDialog(){
         var sheets=Enumerable.Range(0,7).Select(i=>new PdfPage{Index=i,Name="=测试+图纸/"+(i+1),
             Description="页名 "+(i+1),Key=new BookKey("测试",i>3?"原理图":"生产"),Current=i==1,Selected=i==0 || i==6}).ToArray();
@@ -451,6 +485,9 @@ internal static partial class RouteDialogTests {
             var grid=Field<DataGridView>(f,"grid");
             var search=Field<TextBox>(f,"search");
             var output=Field<Button>(f,"export");
+            CheckInline(search,"清空");
+            CheckInline(Field<TextBox>(f,"folder"),"选择目录…");
+            Snapshot("PdfOptions",f);
             Check(grid.Rows.Count==7 && !grid.Columns[0].Visible && plan.Files().Length==1,"one merged book, all pages");
             mode.SelectedIndex=1;Check(grid.Rows.Count==2 && plan.Files().Length==2,"all books");
             Btn(f,"取消全部").PerformClick();Check(!output.Enabled,"refuse empty book selection");
@@ -496,6 +533,8 @@ internal static partial class RouteDialogTests {
                 timer.Tick+=(s,e)=>{
                     if(job.Percent==16 || ++ticks>30){
                         timer.Stop();
+                        Check(Field<TextBox>(dlg,"search").Enabled && Field<RouteView>(dlg,"view").Enabled &&
+                            !Field<Button>(dlg,"apply").Enabled,"model export leaves search and orbit usable, generation disabled");
                         if(titleBar)dlg.Close();else Btn(dlg,"关闭").PerformClick();
                         Check(job.Stopping,"close request latched synchronously");
                     }
@@ -536,13 +575,30 @@ internal static partial class RouteDialogTests {
     static void TestHost() {
         int command=Environment.CurrentManagedThreadId;
         Check(CommandHost.Run("测试",state=>Environment.CurrentManagedThreadId)==command,"operation stays on command thread");
+        Check(CommandHost.Run("慢任务测试",state=>{
+            state.Report("核对未接针脚",57);
+            System.Threading.Thread.Sleep(340);
+            return Environment.CurrentManagedThreadId;
+        })==command,"delayed progress window returns the result to the same thread");
+        try{
+            CommandHost.Run<int>("异常测试",state=>{throw new InvalidOperationException("original");});
+            Check(false,"lost quick failure");
+        }catch(InvalidOperationException ex){Check(ex.Message=="original","quick failure is not wrapped in AggregateException");}
         bool canceled=CommandHost.Show(host=>{
             int ui=Environment.CurrentManagedThreadId;
             bool ok=false;
             var state=new JobStatus();
-            using(var timer=new Timer{Interval=80})
-            using(var window=new JobDialog("测试",state)){
-                timer.Tick+=(s,e)=>{timer.Stop();Btn(window,"关闭").PerformClick();};
+            state.Report("核对未接针脚  152 / 272 个元件",57);
+            using(var timer=new Timer{Interval=135})
+            using(var window=new JobDialog("接口管理器",state)){
+                timer.Tick+=(s,e)=>{
+                    timer.Stop();
+                    Check(Field<Label>(window,"duration").Text.StartsWith("57%") &&
+                        Field<Label>(window,"message").Text.Contains("152 / 272") &&
+                        Field<ProgressBar>(window,"bar").Value==57,"live progress count and percentage");
+                    Snapshot("InterfaceProgress",window);
+                    Btn(window,"取消任务").PerformClick();
+                };
                 window.Shown+=async (s,e)=>{
                     CheckFonts(window);
                     timer.Start();
@@ -598,6 +654,7 @@ internal static partial class RouteDialogTests {
             Modal(Field<Button>(window,"locate"),"选择定位对象",d=>{
                 var grid=All(d).OfType<DataGridView>().Single();
                 var search=All(d).OfType<TextBox>().Single();
+                CheckInline(search,"清空");
                 search.Text="不存在";
                 Check(grid.CurrentRow==null && !Btn(d,"定位").Enabled,"no fallback on filtered targets");
                 search.Text="对象 #11";
@@ -612,6 +669,8 @@ internal static partial class RouteDialogTests {
             window.Show();Pump();
             CheckFonts(window);
             CheckAuditTypeface(window);
+            CheckInline(Field<TextBox>(window,"search").Parent,"清空");
+            Snapshot("Audit",window);
             var search=Field<TextBox>(window,"search");
             var table=Field<DataGridView>(window,"detail");
             var locate=Field<Button>(window,"locate");
@@ -650,7 +709,9 @@ internal static partial class RouteDialogTests {
         AppDomain.CurrentDomain.AssemblyResolve+=(s,e)=>{string file=Path.Combine(sdk,new AssemblyName(e.Name).Name+".dll");return File.Exists(file)?Assembly.LoadFrom(file):null;};
         Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
         try{
-            TestProgressService();TestHost();TestNavigation();TestPdfDialog();TestRailDialogs();TestStopRoute(false);TestStopRoute(true);
+            TestEdz();
+            TestDesign();
+            TestProgressService();TestHost();TestNavigation();TestFieldButtons();TestPdfDialog();TestRailDialogs();TestStopRoute(false);TestStopRoute(true);
             using(var title=ToolUi.Dialog(ToolUi.Caption("Y044","检查标注","选择模型视图页"),820,500))
                 Check(title.Text=="ZBPlugins - Y044 - 检查标注 - 选择模型视图页","dialog title separators");
             var scene=new RouteScene();

@@ -11,6 +11,7 @@ namespace ZBPlugins {
         bool over;
         internal PaneSplit(string id,Orientation direction,int initial,int first,int second) {
             Name=id;percent=initial;
+            SetStyle(ControlStyles.StandardDoubleClick|ControlStyles.ResizeRedraw,true);
             Dock=DockStyle.Fill;Margin=Padding.Empty;BorderStyle=BorderStyle.None;
             Orientation=direction;
             Size=new Size(Math.Max(1340,first+second+16),Math.Max(740,first+second+16));
@@ -23,17 +24,31 @@ namespace ZBPlugins {
             AccessibleDescription="拖动分隔条调整大小，双击复位";
             MouseMove+=(s,e)=>Hover(SplitterRectangle.Contains(e.Location));
             MouseLeave+=(s,e)=>Hover(false);
-            MouseDoubleClick+=(s,e)=>{if(e.Button==MouseButtons.Left && SplitterRectangle.Contains(e.Location))ResetSplit();};
             SplitterMoved+=(s,e)=>Invalidate();
         }
         int Span {get{return (Orientation==Orientation.Vertical?ClientSize.Width:ClientSize.Height)-SplitterWidth;}}
         void Hover(bool value){if(over==value)return;over=value;Invalidate(SplitterRectangle);}
+        internal event Action ResetByUser;
+        protected override void WndProc(ref Message m){
+            // SplitContainer starts tracking again on a double click. Consume
+            // the second down before capture, while the old grip is still here.
+            if(m.Msg==0x203 && !Panel1Collapsed && !Panel2Collapsed){
+                int point=unchecked((int)m.LParam.ToInt64());
+                if(SplitterRectangle.Contains((short)point,(short)(point>>16))){
+                    ResetSplit();
+                    if(ResetByUser!=null)ResetByUser();
+                    m.Result=IntPtr.Zero;return;
+                }
+            }
+            base.WndProc(ref m);
+        }
         internal void ResetSplit(){
             if(Span>=Panel1MinSize+Panel2MinSize)
                 SplitterDistance=Math.Max(Panel1MinSize,Math.Min(Span-Panel2MinSize,Span*percent/100));
         }
         protected override void OnPaint(PaintEventArgs e) {
             base.OnPaint(e);
+            if(Panel1Collapsed || Panel2Collapsed)return;
             var r=SplitterRectangle;
             if(r.IsEmpty)return;
             bool vertical=Orientation==Orientation.Vertical;
@@ -43,15 +58,40 @@ namespace ZBPlugins {
                 brush.Color=over?PluginTheme.Accent:PluginTheme.Edge;
                 if(vertical)e.Graphics.FillRectangle(brush,x,r.Top,1,r.Height);
                 else e.Graphics.FillRectangle(brush,r.Left,y,r.Width,1);
-                brush.Color=over?PluginTheme.Accent:PluginTheme.Muted;
-                if(vertical)e.Graphics.FillRectangle(brush,x-1,y-18,3,36);
-                else e.Graphics.FillRectangle(brush,x-18,y-1,36,3);
+                brush.Color=over?PluginTheme.Ink:PluginTheme.Accent;
+                for(int i=-2;i<=2;i++){
+                    if(vertical)e.Graphics.FillRectangle(brush,x-2,y-1+6*i,5,3);
+                    else e.Graphics.FillRectangle(brush,x-1+6*i,y-2,3,5);
+                }
+            }
+        }
+    }
+
+    // The anchor is valid only in one visible ordering. Never let a range
+    // gesture select hidden rows or carry across a search or filter change.
+    internal sealed class CheckRange {
+        int anchor=-1;
+        bool value;
+        internal void Reset(){anchor=-1;}
+        internal void Apply(int index,bool extend,bool isChecked,Action<int,bool> set){
+            if(!extend || anchor<0 || index==anchor){
+                anchor=index;value=!isChecked;
+            }
+            int step=index>=anchor?1:-1;
+            for(int pos=anchor;;pos+=step){
+                set(pos,value);
+                if(pos==index)return;
             }
         }
     }
 
     internal static class GridKeys {
         internal static void Find(Form owner,TextBox field,DataGridView target) {
+            Find(owner,field,()=>target);
+        }
+        internal static void Find(Form owner,TextBox field,Func<DataGridView> target) {
+            var plugin=owner as PluginForm;
+            if(plugin!=null)plugin.SearchField=field;
             owner.KeyPreview=true;
             owner.KeyDown+=(s,e)=>{
                 if(e.KeyData==(Keys.Control|Keys.F) && field.CanFocus){
@@ -60,8 +100,8 @@ namespace ZBPlugins {
             };
             field.KeyDown+=(s,e)=>{
                 if(e.KeyData==Keys.Escape && field.TextLength>0){e.SuppressKeyPress=true;field.Clear();}
-                else if((e.KeyData==Keys.Down || e.KeyData==Keys.Enter) && target.CurrentRow!=null) {
-                    e.SuppressKeyPress=true;target.Focus();
+                else if((e.KeyData==Keys.Down || e.KeyData==Keys.Enter) && target().CurrentRow!=null) {
+                    e.SuppressKeyPress=true;target().Focus();
                 }
             };
         }

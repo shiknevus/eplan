@@ -65,8 +65,10 @@ internal static class AddInLoadTests {
                 }finally{sink.DestroyProgressWindow();}
             }
         }
-        Require(modules==1 && commands.Count==18 && progress.Count==1,"Unexpected EPLAN service count");
-        foreach(var name in new[]{"ZBRailInsert","ZBRailMove","ZBWireBeforeMove","ZBWireDiff"})
+        Require(modules==1 && commands.Count==34 && progress.Count==1,"Unexpected EPLAN service count");
+        foreach(var name in new[]{"ZBRailInsert","ZBRailMove","ZBWireBeforeMove","ZBWireDiff",
+            "ZBEdzBrowse","ZBEdzExtract","ZBEdzPreview","ZBEdzStandardize","ZBEdzImport","ZBEdzCompare","ZBEdzCheck","ZBStepToEdz",
+            "ZBRouteCheck","ZBWireTrace","ZBRouteSelected","ZBWireReview","ZBBundlePlan","ZBInterfaceCheck","ZBPinMap","ZBCircuitTrace"})
             Require(commands.Contains(name),"Missing action "+name);
         Console.WriteLine("ZBPlugins add-in activation passed: {0}, {1} module, {2} actions, {3} progress service.",
             assembly.GetName().Version,modules,commands.Count,progress.Count);

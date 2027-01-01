@@ -132,6 +132,7 @@ internal static partial class RouteDialogTests {
             d.Show();Pump();CheckFonts(d);
             var table=Field<DataGridView>(d,"grid");
             Check(table.RowCount==2 && Btn(d,"定位端点").Enabled,"diff view");
+            CheckInline(Field<TextBox>(d,"search"),"清空");
             Field<CheckBox>(d,"only").Checked=true;
             Check(table.RowCount==1,"review filter");
             Field<TextBox>(d,"search").Text="no such endpoint";

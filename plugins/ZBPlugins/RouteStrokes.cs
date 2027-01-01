@@ -13,9 +13,9 @@ namespace ZBPlugins {
             internal readonly Color Color;
             internal readonly float Radius,Dash,Period;
             internal readonly int Priority;
-            internal readonly bool Round;
-            internal Ink(Color color,float radius,int priority,float dash=0,float gap=0,bool round=false) {
-                Color=color;Radius=radius;Priority=priority;Dash=dash;Period=dash+gap;Round=round;
+            internal readonly bool Round,Emphasize;
+            internal Ink(Color color,float radius,int priority,float dash=0,float gap=0,bool round=false,bool emphasize=false) {
+                Color=color;Radius=radius;Priority=priority;Dash=dash;Period=dash+gap;Round=round;Emphasize=emphasize;
             }
         }
         internal static readonly Ink Existing=new Ink(Color.FromArgb(55,239,152),1.25f,1,10,6);
@@ -79,7 +79,12 @@ namespace ZBPlugins {
         // keeps the nearer route unbroken at a crossing, even between dashes.
         static int Shade(Ink ink,float distance,float along,bool hidden,float far) {
             float r=ink.Radius,light=1,opacity=ink.Color.A/255f;
-            if(hidden) {
+            if(hidden && ink.Emphasize){
+                // The active conductor often runs inside an opaque duct.
+                // Retain a strong dashed centreline through occluded parts.
+                if(along%10>=6.5f)return 0;
+                r=Math.Min(1.55f,r);opacity*=.96f;
+            }else if(hidden) {
                 float phase=along%8;
                 if(phase>=3.5f)return 0;
                 r=.75f;opacity*=.52f;

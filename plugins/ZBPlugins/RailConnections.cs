@@ -27,6 +27,7 @@ namespace ZBPlugins.Mounting {
                     return Measure(c,Solids(tree),track.Mate);
                 }
             } catch(BaseException) {return new SizeInfo{Problem="没有可用的三维模型或部件数据"};}
+            catch(ArgumentException){return new SizeInfo{Problem="部件或变型在本机部件库中不可用，无法核对安装尺寸"};}
         }
         void ReadPending(JobStatus job,HashSet<long> only) {
             if(only!=null && only.Count==0)return;
@@ -65,6 +66,53 @@ namespace ZBPlugins.Mounting {
                     Book.Parts.Add(item);
                 }
             }
+        }
+        bool anchorsReady;
+        internal void ReadAnchors(JobStatus job){
+            if(anchorsReady)return;
+            var unplaced=Book.Parts.Where(x=>x.Pending && x.Problem==null).ToArray();
+            if(unplaced.Length==0)return;
+            job.Report("匹配待安装元件的原理图对端",2);
+            var anchors=new List<RailAnchor>();
+            int skipped=0;
+            var byId=unplaced.ToLookup(x=>x.ObjectId);
+            var byName=unplaced.ToLookup(x=>x.Name,StringComparer.OrdinalIgnoreCase);
+            var installed=Book.Parts.Where(x=>!x.Pending).ToLookup(x=>x.Name,StringComparer.OrdinalIgnoreCase);
+            Func<Function,RailPart> pendingPart=f=>{
+                if(f==null || !f.IsValid)return null;
+                var found=byId[f.ObjectIdentifier].ToArray();
+                if(found.Length==0 && !installed.Contains(f.Name))found=byName[f.Name].ToArray();
+                return found.Length==1 && found[0].Remaining==1?found[0]:null;
+            };
+            var connections=new DMObjectsFinder(project).GetConnections(null);
+            int index=0;
+            foreach(var c in connections){
+                job.Check();
+                if(index++%80==0)job.Report("匹配待安装元件的原理图对端  "+index+" / "+connections.Length,2+index*68/connections.Length);
+                if(c is Connection3D || c.RepresentationType!=DocumentTypeManager.DocumentType.Circuit)continue;
+                try{
+                    var a=c.StartSymbolReference as Function;var b=c.EndSymbolReference as Function;
+                    var left=pendingPart(a);var right=pendingPart(b);
+                    if((left==null && right==null) || c.IsTemplate)continue;
+                    var item=left??right;var other=left==null?a:b;
+                    var anchor=new RailAnchor{Key=item.Key,Code="原理图 #"+c.ObjectIdentifier};
+                    if(left!=null && right!=null)anchor.Other=right.Key;
+                    else if(other!=null && other.IsValid){
+                        var peers=installed[other.Name].ToArray();Component part;
+                        if(peers.Length==1 && roots.TryGetValue(peers[0].ObjectId,out part)){
+                            anchor.Other=peers[0].Key;
+                            var v=part.Corners;
+                            var lo=Pt(v.LowerLeftBackAbsolute);var hi=Pt(v.UpperRightFrontAbsolute);
+                            anchor.Point=P(lo+(hi-lo)*.5);
+                        }
+                    }
+                    anchors.Add(anchor);
+                }catch(BaseException){skipped++;}
+            }
+            // A cancelled recommendation may be retried in the same window.
+            job.Check();
+            Book.Anchors.AddRange(anchors);Book.SkippedAnchors=skipped;
+            anchorsReady=true;
         }
         static WireEnd Endpoint(Function3D device,ConnectionPointPosition pin) {
             var end=new WireEnd{Label="端点未知",Pin="",Position=""};

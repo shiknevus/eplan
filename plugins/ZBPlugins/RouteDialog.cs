@@ -58,7 +58,8 @@ namespace ZBPlugins {
         readonly Button close=ToolUi.Btn("关闭");
         readonly List<Control> paused=new List<Control>();
         readonly Timer poll=new Timer{Interval=60};
-        bool busy,loadPending;
+        bool busy,loadPending,previewPending;
+        Control mountingTools;
         internal ExceptionDispatchInfo GenerationError {get;private set;}
         internal RailMode? MountingMode {get;private set;}
         readonly string space;
@@ -131,20 +132,20 @@ namespace ZBPlugins {
             other.ForeColor=!first?PluginTheme.Ink:PluginTheme.Secondary;
         }
         internal RouteDialog(string project,string layout,RouteScene source,bool scoped,bool locked,
-            Func<string[],IEnumerable<string[]>,string> saveCsv,GenerateRoutes create=null,CommandHost dispatcher=null,JobStatus state=null) {
+            Func<string[],IEnumerable<string[]>,string> saveCsv,GenerateRoutes create=null,CommandHost dispatcher=null,JobStatus state=null,
+            bool bundle=false) {
             host=dispatcher;job=state??new JobStatus();ShowInTaskbar=host!=null;
             poll.Tick+=(s,e)=>{
                 if(!job.Stopping && job.Percent>=0)ReportProgress(job.Message,job.Percent);
             };
             scene=source;export=saveCsv;space=layout;readOnly=locked;generate=create;
-            Text=ToolUi.Caption(DuctlessRoutes.Title,project+"  /  "+space);
+            Text=ToolUi.Caption(bundle?"智能线束规划":DuctlessRoutes.Title,project+"  /  "+space);
             if(readOnly)Text=ToolUi.Caption(Text,"只读");
             ClientSize=new Size(1460,800);MinimumSize=new Size(1090,605);
             Padding=new Padding(10,9,10,7);
             view=new RouteView(scene);
             view.RendererChanged+=ShowRenderer;
-            var split=new SplitContainer{Dock=DockStyle.Fill,Size=ClientSize,SplitterWidth=5,SplitterDistance=512,
-                Panel1MinSize=395,Panel2MinSize=630,BackColor=PluginTheme.Divider,TabStop=false};
+            var split=new PaneSplit("RouteColumns",Orientation.Vertical,36,395,630);
             split.SizeChanged+=(s,e)=>{
                 int max=split.Width-split.Panel2MinSize-split.SplitterWidth;
                 if(max>=split.Panel1MinSize && split.SplitterDistance>max)split.SplitterDistance=max;
@@ -154,12 +155,15 @@ namespace ZBPlugins {
             Controls.Add(split);
             changing=true;
             SetupPoints(split.Panel1,scoped);
+            GridKeys.Find(this,search,()=>byConnection?links:ports);
+            if(bundle){strategy.SelectedIndex=(int)RouteGoal.Bundle;if(scene.Links.Count>0)batch.Checked=true;}
             SetupPreview(split.Panel2);
             changing=false;
             refresh.Tick+=(s,e)=>Rebuild();
             foreach(var c in new Control[]{plane,side,direction,exit,gap,align,depth})c.TextChanged+=(s,e)=>Schedule();
             prefer.CheckedChanged+=(s,e)=>Schedule();
             Shown+=(s,e)=>{
+                split.ResetSplit();
                 Switch(scene.Links.Count!=0 && (!scoped || scene.Links.Any(l=>l.Picked) ||
                     !scene.Ports.Any(p=>p.Key.StartsWith("S",StringComparison.Ordinal))));
                 if(byConnection)links.Focus();else search.Focus();
@@ -179,7 +183,7 @@ namespace ZBPlugins {
             int index=0;
             foreach(var mode in new RailMode?[]{RailMode.Insert,RailMode.Move,RailMode.Inspect,null}) {
                 var button=Small(RailTools.Title(mode),(s,e)=>{
-                    if(busy || job.Stopping)return;
+                    if(busy || loading || job.Stopping)return;
                     MountingMode=mode;
                     DialogResult=DialogResult.Retry;
                 });
@@ -195,7 +199,7 @@ namespace ZBPlugins {
             byPin.Click+=(s,e)=>Switch(false);
             var slot=new Panel{Dock=DockStyle.Right,Width=102,Padding=new Padding(6,2,0,0)};
             batch.Dock=DockStyle.Fill;slot.Controls.Add(batch);
-            var tools=MountingTools();
+            var tools=mountingTools=MountingTools();
             var mount=Tab(RailTools.Group+"  ▾");
             mount.Click+=(s,e)=>{
                 tools.Visible=!tools.Visible;
@@ -322,7 +326,7 @@ namespace ZBPlugins {
             var buttons=ToolUi.Buttons();
             close.DialogResult=DialogResult.Cancel;close.CausesValidation=false;CancelButton=close;
             close.Click+=(s,e)=>{
-                if(!busy)return;
+                if(!busy && !loading)return;
                 // FormClosing may not run until the next modal loop iteration.
                 // Latch cancellation in the click itself, before any repaint.
                 DialogResult=DialogResult.None;
@@ -343,7 +347,7 @@ namespace ZBPlugins {
             footer.Controls.Add(progress);footer.Controls.Add(modelStatus);footer.Controls.Add(buttons);
             status.Dock=DockStyle.Bottom;status.Height=43;
             panel.Controls.Add(work);panel.Controls.Add(legend);panel.Controls.Add(status);panel.Controls.Add(footer);
-            panel.Controls.Add(settings);panel.Controls.Add(bar);
+            panel.Controls.Add(settings);panel.Controls.Add(PlanningBar());panel.Controls.Add(bar);
         }
         TableLayoutPanel Settings() {
             var settings=new TableLayoutPanel{Dock=DockStyle.Top,Height=76,ColumnCount=8,RowCount=2,Padding=new Padding(2,5,1,4)};
@@ -416,7 +420,7 @@ namespace ZBPlugins {
             ReportProgress("正在停止，等待当前操作安全结束…",progress.Value);
         }
         protected override void OnFormClosing(FormClosingEventArgs e) {
-            if(busy){e.Cancel=true;StopWork();}
+            if(busy || loading){e.Cancel=true;StopWork();}
             else {refresh.Stop();poll.Stop();}
             base.OnFormClosing(e);
         }
@@ -426,13 +430,16 @@ namespace ZBPlugins {
         async void LoadOriginal() {
             if(IsDisposed || Disposing || loading || job.Stopping || scene.LoadModel==null)return;
             if(busy){loadPending=true;return;}
-            loading=true;BeginWork();
+            // The initial preview needs only the geometry snapshot. Exporting
+            // the original model must not lock the grid, search or camera.
+            loading=true;display.Enabled=apply.Enabled=compare.Enabled=mountingTools.Enabled=false;
+            job.Report("");poll.Start();
             try {
                 ReportProgress("正在导出原模型",0);Update();
                 // Export3D must run on EPLAN's calling thread. A form owns
                 // exactly one detached snapshot, shared by all previews.
                 var model=host==null?scene.LoadModel(ReportProgress):
-                    await host.Call(()=>{job.Check();return scene.LoadModel(ReportProgress);});
+                    await host.Call(job,()=>scene.LoadModel(ReportProgress),"无槽布线路径 载入模型");
                 job.Check();
                 if(model==null || model.Meshes.Count==0)throw new InvalidOperationException("原模型没有可显示的几何数据。");
                 modelInfo="当前布局空间原模型    "+model.Objects+" 个实体    "+model.TriangleCount+" 个三角面";
@@ -459,7 +466,15 @@ namespace ZBPlugins {
                 tips.SetToolTip(modelStatus,e.Message);
                 Module.Log("无槽布线路径 原模型读取失败 "+e.Message);
                 ShowLayers();
-            }finally{loading=false;EndWork();}
+            }finally{
+                loading=false;poll.Stop();EndProgress();display.Enabled=mountingTools.Enabled=true;
+                if(job.Stopping)DialogResult=DialogResult.Cancel;
+                else if(previewPending)Rebuild();
+                else if(!refresh.Enabled){
+                    apply.Enabled=!readOnly && generate!=null && Plan!=null && Plan.CanCreate;
+                    compare.Enabled=Options!=null && Chosen!=null && Chosen.Count>=2;
+                }
+            }
         }
         static double Read(string text,string label) {
             double value;
@@ -483,6 +498,7 @@ namespace ZBPlugins {
                 Clearance=Read(gap.Text,"避让间隙"),Alignment=Read(align.Text,"并排容差"),UsePreference=prefer.Checked,
                 Depth=String.IsNullOrWhiteSpace(depth.Text)?(double?)null:Read(depth.Text,"深度")};
             o.Exit=auto?Math.Max(10,o.Clearance):Read(exit.Text,"出线距离");
+            o.Goal=(RouteGoal)strategy.SelectedIndex;o.Pitch=pitch;
             foreach(var entry in overrides)o.Individual.Add(entry.Key,entry.Value);
             return o;
         }
@@ -492,7 +508,7 @@ namespace ZBPlugins {
             int start=Environment.TickCount,last=-1;
             return RoutePlanner.Build(scene,Chosen,Options,(done,total)=>{
                 job.Check();
-                if(unchecked(Environment.TickCount-start)<120)return;
+                if(loading || unchecked(Environment.TickCount-start)<120)return;
                 if(done==total){ReportProgress("正在合并并校验路径",99);return;}
                 int percent=done*100/total;
                 if(last==percent)return;
@@ -505,6 +521,7 @@ namespace ZBPlugins {
         async Task RefreshPreview() {
             if(changing || busy || job.Stopping)return;
             refresh.Stop();apply.Enabled=save.Enabled=false;
+            previewPending=false;
             var selected=SelectedLinks();
             Chosen=byConnection?selected.SelectMany(l=>new[]{l.From,l.To}).Distinct().ToArray():
                 pointRows.Where(Checked).Select(r=>(Port)r.Tag).ToArray();
@@ -513,20 +530,30 @@ namespace ZBPlugins {
                 Options=SettingsForPreview();
                 Options.Connections.AddRange(selected);
                 bool background=host!=null && (selected.Length>1 || Chosen.Count>8);
+                if(background && loading){
+                    // Coalesce edits while the native exporter owns the command
+                    // thread. Never leave an old plan attached to a new selection.
+                    previewPending=true;
+                    Plan=new RoutePlan{Normal=RoutePlanner.Plane(Chosen),Error="模型载入后将按当前选择计算路径。"};
+                    lines.Rows.Clear();UpdateRows();FilterRows();UpdateView();
+                    status.Text=Plan.Error;metrics.Text="";view.Bundle(null);
+                    return;
+                }
                 if(background)BeginWork();
                 try {
                     Plan=background?await Task.Run((Func<RoutePlan>)CalculatePreview):CalculatePreview();
                     job.Check();
-                    if(progress.Visible)ReportProgress("路径计算完成",100);
+                    if(!loading && progress.Visible)ReportProgress("路径计算完成",100);
                 }finally{
                     if(background)EndWork();
-                    else if(progress.Visible)EndProgress();
+                    else if(!loading && progress.Visible)EndProgress();
                 }
                 if(byConnection && selected.Length==0)Plan.Error=batch.Checked?"请勾选要生成路径的连接。":"没有匹配的连接，请调整筛选条件。";
             }catch(OperationCanceledException){return;}
             catch(Exception e){Plan=new RoutePlan{Normal=RoutePlanner.Plane(Chosen),Error=e.Message};}
             depthLabel.Text="深度 "+"XYZ"[Plan.Normal];
             UpdateRows();FilterRows();UpdateView();
+            ShowBundle();
             if(byConnection && !batch.Checked && !selected.SequenceEqual(SelectedLinks())) {
                 // A resolved conflict can disappear under the conflict
                 // filter. Never enable a write against the previous row.
@@ -543,7 +570,7 @@ namespace ZBPlugins {
             }
             lines.ClearSelection();
             save.Enabled=Plan.Lines.Count!=0 && Plan.Error==null && Plan.Issues.Count==0;
-            apply.Enabled=!readOnly && generate!=null && Plan.CanCreate;
+            apply.Enabled=!loading && !readOnly && generate!=null && Plan.CanCreate;
             status.ForeColor=Plan.Issues.Count==0 && (Plan.Error==null || Chosen.Count<2)?PluginTheme.Ink:PluginTheme.Warning;
             string where=Plan.Detour || (Plan.Paths.Count==1 && Plan.MultipleLevels)?"三维绕行":
                 Plan.MultipleLevels?"逐条汇线":Planes[Plan.Normal]+" 平面    "+"XYZ"[Plan.Normal]+" = "+XYZ.Number(Plan.Depth)+" mm";
@@ -555,15 +582,15 @@ namespace ZBPlugins {
             tips.SetToolTip(status,status.Text);
         }
         async void Accept() {
-            if(busy || job.Stopping)return;
+            if(busy || loading || job.Stopping)return;
             (byConnection?links:ports).EndEdit();await RefreshPreview();
-            if(busy || job.Stopping || !apply.Enabled)return;
+            if(busy || loading || job.Stopping || !apply.Enabled)return;
             int hidden=byConnection && !batch.Checked?0:(byConnection?linkRows:pointRows).Count(r=>Checked(r) && r.DataGridView==null);
             string what=Chosen.Count+" 个出线点";
             if(byConnection)what=Options.Connections.Count==1?"连接 "+Options.Connections[0].Number+"    "+
                 Options.Connections[0].From.Terminal+" → "+Options.Connections[0].To.Terminal:Options.Connections.Count+" 条连接";
             if(!ToolUi.Confirm(space+"    "+what+(hidden>0?"（含隐藏 "+hidden+" 个）":"")+
-                "\r\n新增 "+Plan.Additions.Count()+" 段布线路径，共 "+XYZ.Number(Plan.Additions.Sum(l=>l.Length))+
+                "\r\n"+strategy.Text+"    新增 "+Plan.Additions.Count()+" 段布线路径，共 "+XYZ.Number(Plan.Additions.Sum(l=>l.Length))+
                 " mm。保留现有路径、导线和线长。\r\n确认生成？",DuctlessRoutes.Title))return;
             // Keep the footer visible until the existing EPLAN transaction
             // finishes. Return failures to the command's error handler.
@@ -584,7 +611,7 @@ namespace ZBPlugins {
             DialogResult=DialogResult.OK;
         }
         protected override bool ProcessCmdKey(ref Message msg,Keys keyData) {
-            if(busy && (keyData==Keys.Escape || keyData==(Keys.Alt|Keys.F4))){StopWork();return true;}
+            if((busy || loading) && (keyData==Keys.Escape || keyData==(Keys.Alt|Keys.F4))){StopWork();return true;}
             if(keyData==(Keys.Control|Keys.F)){search.Focus();search.SelectAll();return true;}
             if(keyData==Keys.Escape && search.TextLength>0){ClearFilter();return true;}
             return base.ProcessCmdKey(ref msg,keyData);

@@ -1,6 +1,8 @@
 using System;
 using System.Drawing;
+using System.Diagnostics;
 using System.Runtime.ExceptionServices;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -26,11 +28,12 @@ namespace ZBPlugins {
             try{persist();}
             finally{current=status;}
         }
-        static T Execute<T>(JobStatus status,Func<JobStatus,T> operation){
+        static T Execute<T>(JobStatus status,Func<JobStatus,T> operation,string title){
             var prior=current;
             current=status;
+            status.StartTiming();
             try{status.Check();return operation(status);}
-            finally{current=prior;}
+            finally{current=prior;status.EndTiming(title);}
         }
         internal static T Read<T>(string title,Func<T> work) {
             return Run(title,job=>{var value=work();job.Check();return value;});
@@ -43,6 +46,9 @@ namespace ZBPlugins {
                 catch(Exception ex){result.SetException(ex);}
             }));
             return result.Task;
+        }
+        internal Task<T> Call<T>(JobStatus status,Func<T> operation,string title="后台读取") {
+            return Call(()=>Execute(status,job=>operation(),title));
         }
         internal static T Show<T>(Func<CommandHost,T> display) {
             T result=default(T);
@@ -71,19 +77,21 @@ namespace ZBPlugins {
         }
         internal static T Run<T>(string title,Func<JobStatus,T> operation) {
             return Show(host=>{
-                T value=default(T);
-                ExceptionDispatchInfo error=null;
                 var status=new JobStatus();
-                using(var dialog=new JobDialog(title,status)){
-                    dialog.Shown+=async (s,e)=>{
-                        try{value=await host.Call(()=>Execute(status,operation));}
-                        catch(Exception ex){error=ExceptionDispatchInfo.Capture(ex);}
-                        finally{dialog.Finish();}
-                    };
-                    dialog.ShowDialog();
+                var elapsed=Stopwatch.StartNew();
+                var work=host.Call(()=>Execute(status,operation,title));
+                // Start on the command thread immediately. Only the separate
+                // progress STA waits, and a quick read never flashes a window.
+                if(Task.WaitAny(new Task[]{work},160)<0){
+                    using(var dialog=new JobDialog(title,status,elapsed)){
+                        dialog.Shown+=async (s,e)=>{
+                            await Task.WhenAny(work);
+                            dialog.Finish();
+                        };
+                        if(!work.IsCompleted)dialog.ShowDialog();
+                    }
                 }
-                if(error!=null)error.Throw();
-                return value;
+                return work.GetAwaiter().GetResult();
             });
         }
     }
@@ -92,6 +100,23 @@ namespace ZBPlugins {
     // reset may not clear a request made with Close, Esc or the title bar.
     internal sealed class JobStatus {
         volatile bool stop;
+        // Only the command thread records timings. Phase names are constants,
+        // never progress messages (which can contain file paths or device tags).
+        readonly Stopwatch clock=new Stopwatch();
+        readonly StringBuilder phases=new StringBuilder();
+        long previous;
+        internal void StartTiming(){phases.Clear();previous=0;clock.Restart();}
+        internal void Phase(string name){
+            if(!clock.IsRunning)return;
+            long now=clock.ElapsedMilliseconds;
+            phases.Append("  ").Append(name).Append(' ').Append(now-previous).Append(" ms");
+            previous=now;
+        }
+        internal void EndTiming(string title){
+            clock.Stop();
+            if(clock.ElapsedMilliseconds>=500)
+                Module.Log("性能  "+title+"  "+clock.ElapsedMilliseconds+" ms"+(Stopping?"  已请求停止":"")+phases);
+        }
         internal volatile string Message="";
         internal volatile int Percent=-1;
         internal bool Stopping {get{return stop;}}
@@ -104,35 +129,43 @@ namespace ZBPlugins {
 
     internal sealed class JobDialog : PluginForm {
         readonly JobStatus status;
-        readonly Button cancel=ToolUi.Btn("关闭");
+        readonly Button cancel=ToolUi.Btn("取消任务");
         readonly Label message=ToolUi.Intro("",47);
+        readonly Label duration=ToolUi.Intro("",40);
+        readonly Stopwatch elapsed;
         readonly Timer poll=new Timer {Interval=80};
         readonly ProgressBar bar=new ProgressBar{Dock=DockStyle.Top,Height=7,Style=ProgressBarStyle.Marquee};
         bool finished;
-        internal JobDialog(string title,JobStatus state) {
-            status=state;
+        internal JobDialog(string title,JobStatus state,Stopwatch started=null) {
+            status=state;elapsed=started??Stopwatch.StartNew();
             Text=ToolUi.Caption("ZBPlugins",title);
             ShowInTaskbar=true;
             ClientSize=new Size(500,125);
             FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;
             Padding=new Padding(15,10,15,6);
             message.Text=title;
-            var bottom=ToolUi.Buttons();bottom.Controls.Add(cancel);
+            var bottom=new Panel{Dock=DockStyle.Bottom,Height=44};
+            var actions=ToolUi.Buttons();actions.Dock=DockStyle.Right;actions.Width=152;
+            actions.Controls.Add(cancel);
+            duration.Dock=DockStyle.Fill;duration.ForeColor=PluginTheme.Secondary;
+            bottom.Controls.Add(duration);bottom.Controls.Add(actions);
             Controls.Add(bar);Controls.Add(message);Controls.Add(bottom);
             cancel.CausesValidation=false;
             cancel.Click+=(s,e)=>{DialogResult=DialogResult.None;RequestStop();};
             CancelButton=cancel;
-            poll.Tick+=(s,e)=>{
-                if(status.Stopping)return;
-                var label=status.Message;
-                if(label.Length!=0 && message.Text!=label)message.Text=label;
-                int progress=status.Percent;
-                if(progress>=0) {
-                    bar.Style=ProgressBarStyle.Continuous;
-                    bar.Value=Math.Min(100,progress);
-                }
-            };
-            poll.Start();
+            poll.Tick+=(s,e)=>UpdateProgress();
+            UpdateProgress();poll.Start();
+        }
+        void UpdateProgress(){
+            if(status.Stopping)return;
+            var label=status.Message;
+            if(label.Length!=0 && message.Text!=label)message.Text=label;
+            int progress=Math.Min(100,status.Percent);
+            var style=progress<0?ProgressBarStyle.Marquee:ProgressBarStyle.Continuous;
+            if(bar.Style!=style)bar.Style=style;
+            if(progress>=0 && bar.Value!=progress)bar.Value=progress;
+            string text=(progress<0?"":progress+"%    ")+"已用 "+elapsed.ElapsedMilliseconds/1000+" 秒";
+            if(text!=duration.Text)duration.Text=text;
         }
         void RequestStop(){
             status.Stop();poll.Stop();

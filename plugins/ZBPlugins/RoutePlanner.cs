@@ -3,13 +3,24 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace ZBPlugins.Wiring {
+    internal enum RouteGoal { Balanced,Short,FewerTurns,Bundle }
     internal sealed class RouteOptions {
         internal int Normal=-1,Forced,Side;
+        internal RouteGoal Goal;
+        internal double Pitch=150;
         internal double Exit=15,Clearance=3,Alignment=5;
         internal bool AutoExit,UsePreference=true;
         internal double? Depth;
         internal readonly Dictionary<string,int> Individual=new Dictionary<string,int>();
         internal readonly List<RouteLink> Connections=new List<RouteLink>();
+        internal double BendCost {get{return Goal==RouteGoal.Short?.001:Goal==RouteGoal.FewerTurns?
+            Math.Max(250,Exit*20):Math.Max(5,Exit);}}
+        internal RouteOptions For(RouteGoal goal){
+            var o=new RouteOptions{Goal=goal,Pitch=Pitch,Normal=Normal,Forced=Forced,Side=Side,Exit=Exit,
+                Clearance=Clearance,Alignment=Alignment,AutoExit=AutoExit,UsePreference=UsePreference,Depth=Depth};
+            foreach(var pair in Individual)o.Individual.Add(pair.Key,pair.Value);
+            o.Connections.AddRange(Connections);return o;
+        }
         internal int Direction(Port port) {
             if(port.Owner==null)return 0;
             int value;
@@ -22,6 +33,8 @@ namespace ZBPlugins.Wiring {
             return !UsePreference || Forced!=0 || Individual.ContainsKey(p.Key)?0:p.Preferred;
         }
         internal void Check() {
+            if(!Enum.IsDefined(typeof(RouteGoal),Goal) || !(Pitch>=1 && Pitch<=10000))
+                throw new ArgumentException("扎带参考间距应为 1 到 10000 mm。");
             if(Normal< -1 || Normal>2 || Forced< -3 || Forced>3 || Side<0 || Side>4 ||
                 Individual.Values.Any(v=>v==0 || v< -3 || v>3))
                 throw new ArgumentException("请选择有效的汇线平面和方向。");
@@ -130,14 +143,19 @@ namespace ZBPlugins.Wiring {
             var result=new RoutePlan{Normal=options.Normal<0?Plane(pins):options.Normal};
             var available=scene.Links.ToDictionary(l=>l.Key);
             var requested=new HashSet<string>();
-            foreach(var selected in options.Connections) {
+            bool grouping=options.Goal==RouteGoal.Bundle;
+            var previous=new List<Run3D>();
+            IEnumerable<RouteLink> ordered=options.Connections;
+            if(grouping)ordered=ordered.OrderByDescending(l=>l.From.Point.Distance(l.To.Point)).ThenBy(l=>l.Key,StringComparer.Ordinal);
+            foreach(var selected in ordered) {
                 RouteLink link;
                 if(!available.TryGetValue(selected.Key,out link) || result.Paths.ContainsKey(link.Key) ||
                     !link.From.SamePin(selected.From) || !link.To.SamePin(selected.To) || link.Number!=selected.Number) {
                     result.Error="连接或端点已变化，请重新预览。";return result;
                 }
                 requested.Add(link.From.Key);requested.Add(link.To.Key);
-                var path=Choose(scene,new[]{link.From,link.To},options,obstacles);
+                var path=Choose(scene,new[]{link.From,link.To},options,obstacles,null,grouping?previous:null);
+                if(grouping && path.Error==null && path.Issues.Count==0)previous.AddRange(path.Lines);
                 if(result.Paths.Count==0){result.Normal=path.Normal;result.Depth=path.Depth;}
                 result.Paths.Add(link.Key,path);
                 foreach(var item in path.Outlets)result.Outlets[item.Key]=item.Value;
@@ -153,21 +171,36 @@ namespace ZBPlugins.Wiring {
             return result;
         }
         static RoutePlan Choose(RouteScene scene,IList<Port> pins,RouteOptions options,IList<Body> obstacles,
-            Action<int,int> progress=null) {
+            Action<int,int> progress=null,IList<Run3D> trunk=null) {
             int n=options.Normal<0?Plane(pins):options.Normal;
-            var primary=BuildOne(scene,pins,options,obstacles,n,progress);
+            var primary=BuildOne(scene,pins,options,obstacles,n,progress,trunk);
+            if(options.Goal==RouteGoal.Bundle && trunk!=null && trunk.Count>0 && options.Side==0 &&
+                !options.Depth.HasValue && !primary.ApproachFailed && primary.Outlets.Count==2) {
+                // Try the busiest reachable level as well. A dedicated depth,
+                // outlet direction or side chosen by the operator always wins.
+                var level=trunk.Where(line=>line.Axis!=n).GroupBy(line=>line.A[n])
+                    .OrderByDescending(g=>g.Sum(line=>line.Length)).ThenBy(g=>g.Key).FirstOrDefault();
+                if(level!=null && level.Key!=primary.Depth){
+                    var shared=options.For(options.Goal);shared.Depth=level.Key;
+                    var alt=BuildOne(scene,pins,shared,obstacles,n,null,trunk);
+                    if(alt.Error==null && alt.Issues.Count==0 && (primary.Error!=null || primary.Issues.Count!=0 ||
+                        BundlePlan.Cost(alt,trunk,options)<BundlePlan.Cost(primary,trunk,options)))primary=alt;
+                }
+            }
+            bool compare=options.Goal==RouteGoal.Short || options.Goal==RouteGoal.FewerTurns;
             if(options.Normal>=0 || options.Depth.HasValue || options.Side!=0 || pins.Count!=2 ||
-                !pins.Any(p=>p.Vector.Valid) || (primary.Issues.Count==0 && primary.Error==null))return primary;
+                !pins.Any(p=>p.Vector.Valid) || (!compare && primary.Issues.Count==0 && primary.Error==null))return primary;
             if(primary.Outlets.Count!=2 || primary.ApproachFailed)
                 return primary;
             // If the mounting plane cannot be reached without a reversal,
             // try the other two orientations, preserving both exit vectors.
-            RoutePlan best=null;
+            RoutePlan best=primary.Error==null && primary.Issues.Count==0?primary:null;
             for(int i=0;i<3;i++) {
                 if(i==n)continue;
-                var plan=BuildOne(scene,pins,options,obstacles,i);
+                var plan=BuildOne(scene,pins,options,obstacles,i,null,trunk);
                 if(plan.Issues.Count!=0 || plan.Error!=null)continue;
-                if(best==null || plan.Lines.Sum(l=>l.Length+5)<best.Lines.Sum(l=>l.Length+5))best=plan;
+                if(best==null || (compare?BundlePlan.Better(plan,best,pins,options.Goal):
+                    plan.Lines.Sum(l=>l.Length+5)<best.Lines.Sum(l=>l.Length+5)))best=plan;
             }
             if(best!=null)return best;
             var route=new RouteDetour(primary,pins,options).Connect(obstacles);
@@ -211,7 +244,7 @@ namespace ZBPlugins.Wiring {
             return box.Escape(p.Point,vector)>p.Owner.Escape(p.Point,vector)+.01;
         }
         static RoutePlan BuildOne(RouteScene scene,IList<Port> pins,RouteOptions options,IList<Body> obstacles,int n,
-            Action<int,int> progress=null) {
+            Action<int,int> progress=null,IList<Run3D> trunk=null) {
             var plan=new RoutePlan{Normal=n};
             if(pins.Count<2) {
                 plan.Error="请勾选至少两个出线点，也可选用已有路径的端点。";
@@ -251,8 +284,9 @@ namespace ZBPlugins.Wiring {
                 var points=Order(plan,options,pins);
                 if(points.Take(options.Side==0?0:2).Any(p=>obstacles.Any(b=>b.Blocks(p.Restore(n),p.Restore(n)))))
                     throw new InvalidOperationException("主干端点被遮挡，请更换主干位置或调整出线距离。");
-                var grid=new RouteGrid(points,obstacles.Select(b=>b.Project(n)),n,Math.Max(5,options.Exit),
-                    pins.Any(p=>p.Vector.Valid));
+                var grid=new RouteGrid(points,obstacles.Select(b=>b.Project(n)),n,options.BendCost,
+                    pins.Any(p=>p.Vector.Valid),options.Goal==RouteGoal.Bundle?(trunk??new Run3D[0]).Concat(scene.Existing):null,
+                    Math.Max(5,options.Exit));
                 foreach(var p in pins) {
                     var q=plan.Outlets[p.Key];
                     if(p.Owner!=null && q[n]==plan.Depth)

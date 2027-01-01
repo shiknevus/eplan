@@ -28,7 +28,7 @@ namespace ZBPlugins {
                 scoped=true;ids.UnionWith(restrict);return;
             }
             foreach(var obj in selection) {
-                ToolUi.Require(obj!=null && obj.IsValid && p.Equals(obj.Project),"所选对象不属于当前工程，请重新选择。");
+                ToolUi.Require(obj!=null && obj.IsValid && (p.Equals(obj) || p.Equals(obj.Project)),"所选对象不属于当前工程，请重新选择。");
                 if(obj is Project || obj is InstallationSpace)continue;
                 scoped=true;
                 var group=obj as Group3D;
@@ -69,6 +69,17 @@ namespace ZBPlugins {
             node.Target=Navigation.Point(duct??element,duct==null?"路径":"线槽",node.Label);
             node.Filter=S(()=>element.Properties.FUNCTION3D_ROUTING_CONNECTIONFILTER);
             if(node.Filter=="" && duct!=null)node.Filter=S(()=>duct.Properties.FUNCTION3D_ROUTING_CONNECTIONFILTER);
+            if(duct!=null){
+                // Slot and finger widths belong to the duct article. The
+                // visible envelope alone contains no reliable slot pitch.
+                try{
+                    var parts=duct.ArticleReferences.Select(a=>a.Article).Where(a=>a!=null && a.IsValid)
+                        .Select(a=>new{Slot=WireGeometry.Millimetres(S(()=>a.Properties.ARTICLE_SLOT_GAP)),
+                            Finger=WireGeometry.Millimetres(S(()=>a.Properties.ARTICLE_TAB_WIDTH))})
+                        .Where(q=>q.Slot>0).Distinct().ToArray();
+                    if(parts.Length==1){node.Slot=parts[0].Slot;node.Finger=parts[0].Finger;}
+                }catch(BaseException){/* Unavailable article is shown as unknown. */}
+            }
             if(segment!=null){
                 node.A=DuctlessRoutes.Absolute(segment,true);node.B=DuctlessRoutes.Absolute(segment,false);
                 node.Manual=duct==null && S(()=>segment.Properties.FUNCTION3D_ROUTING_SEGMENT_CREATED_AUTOMATICALLY.ToBool())!="True";
@@ -133,6 +144,18 @@ namespace ZBPlugins {
                             book.Nodes.Add(el.ObjectIdentifier,node=ReadNode(el));
                         if(w.Nodes.LastOrDefault()!=node)w.Nodes.Add(node);
                     }
+                    if(w.Nodes.Any(n=>n.Duct)){
+                        try{
+                            var refs=c.RoutePointsAndNode;
+                            if(refs!=null && refs.Length>0){
+                                foreach(int k in new[]{0,refs.Length-1}){
+                                    var el=refs[k].Value;WireNode node;
+                                    if(el!=null && book.Nodes.TryGetValue(el.ObjectIdentifier,out node) && node.Duct)
+                                        WireGeometry.AddSlot(w,node,World(refs[k].Key),w.Slots.Count==0 && k==0);
+                                }
+                            }
+                        }catch(BaseException){/* No actual entry/exit available. */}
+                    }
                 }
                 w.Complete=true;
             }catch(Exception ex){
@@ -148,12 +171,30 @@ namespace ZBPlugins {
                 w.Nodes.Any(n=>components.Contains(n.Id) || components.Contains(n.Parent));
             return w;
         }
-        internal WireBook Capture(JobStatus job,bool schematic=true,bool strict=false) {
+        // Geometry can be used for searching and rotating as soon as the
+        // installation space has been read. A drawing selection must wait
+        // for the exact 2D to 3D mapping before displaying any rows.
+        internal WireBook Begin(JobStatus job,out Func<WireBook> finish) {
+            finish=null;
+            if(drawings.Count!=0 || functions.Count!=0)return Capture(job);
+            var data=Geometry(job,false,25);
+            if(!data.Visible.Any())return Complete(data,job,true,null,25);
+            var preview=data.Preview();
+            finish=()=>Complete(data,job,true,null,0);
+            job.Check();job.Report("准备三维预览",100);
+            return preview;
+        }
+        internal WireBook Capture(JobStatus job,bool schematic=true,bool strict=false,WireBook last=null) {
+            int until=schematic?25:87;
+            return Complete(Geometry(job,strict,until),job,schematic,last,until);
+        }
+        WireBook Geometry(JobStatus job,bool strict,int until) {
             ToolUi.Require(space.IsValid && project.IsValid && project.Equals(space.Project),"布局空间已变化，请重新打开。");
             var book=new WireBook{Project=project.ProjectName,Path=project.ProjectLinkFilePath,Space=space.VisibleName,
-                SpaceId=space.ObjectIdentifier,ReadOnly=project.IsReadOnly||space.IsReadOnly,Scope=scoped?"当前选区":"整个布局空间"};
-            CircuitBook diagram=schematic?new CircuitNative(project,selection,job,false).Capture(project):null;
-            job.Report("读取三维设备和接线口",55);
+                SpaceId=space.ObjectIdentifier,ReadOnly=project.IsReadOnly||space.IsReadOnly,Scoped=scoped,
+                Scope=scoped?"当前选区":"整个布局空间"};
+            book.SelectedNodes.UnionWith(components);
+            job.Check();job.Report("读取三维设备和接线口",1);
             var scope=new DuctlessRoutes(project,space,new StorableObject[0]);
             book.Scene=scope.Scan(job,book.Notes);
             var pins=book.Scene.Ports.ToDictionary(x=>x.Key);
@@ -173,13 +214,28 @@ namespace ZBPlugins {
             var wires=space.Connection3Ds;
             for(int i=0;i<wires.Length;i++){
                 job.Check();
-                if(i%20==0)job.Report("读取三维走向  "+(i+1)+" / "+wires.Length,65+i*22/wires.Length);
+                if(i%20==0)job.Report("读取三维走向  "+(i+1)+" / "+wires.Length,until/2+i*(until/2)/wires.Length);
                 book.Rows.Add(ReadWire(wires[i],book,pins,strict));
             }
-            if(diagram!=null)Relate(book,diagram);
+            job.Phase("三维设备与走向");
+            return book;
+        }
+        WireBook Complete(WireBook book,JobStatus job,bool schematic,WireBook last,int start) {
+            job.Check();
+            if(schematic){
+                ToolUi.Require(space.IsValid && project.IsValid && project.Equals(space.Project) &&
+                    space.ObjectIdentifier==book.SpaceId,"布局空间已变化，请重新打开。");
+                var spaceConnections=new HashSet<long>(book.Rows.Select(w=>w.Id));
+                var diagram=new CircuitNative(project,selection,job,false).Capture(project,start,88,spaceConnections:spaceConnections);
+                job.Check();job.Report("匹配原理图和三维连接",89);
+                Relate(book,diagram);
+                foreach(var item in book.Rows.SelectMany(w=>w.Findings))item.Schematic=true;
+            }
             job.Report("检查端点和通道",90);
             WirePreflight.Run(book);
+            if(last!=null)book.KeepParameters(last);
             if(schematic)book.Analyse(job.Check);
+            job.Phase("端点与通道检查");
             job.Check();return book;
         }
         bool Selected(CircuitWire wire) {
@@ -220,14 +276,14 @@ namespace ZBPlugins {
                     WireRun old;
                     if(!byId.TryGetValue(w.Id,out old)){w.Selected=false;continue;}
                     w.Selected=old.Selected;w.Circuit=old.Circuit;
-                    if(w.Circuit!=null)w.Places.AddRange(w.Circuit.Places);
+                    w.Findings.AddRange(old.Findings.Where(f=>f.Schematic));
+                    w.Places.AddRange(old.Places.Where(t=>t!=null && w.Places.All(x=>x==null || x.Key!=t.Key)).ToArray());
                     if(requested.Contains(w.Id))result.Before.Add(w.Id,old);
-                    w.CopyOverrides(old);
                 }
                 result.Rows.AddRange(reviewed.Rows.Where(x=>x.Id==0 && x.Circuit!=null));
-                result.Limits.Warning=reviewed.Limits.Warning;result.Limits.Full=reviewed.Limits.Full;
-                result.Limits.Gap=reviewed.Limits.Gap;result.Limits.Parallel=reviewed.Limits.Parallel;
-                foreach(var n in result.Nodes.Values)if(reviewed.Nodes.ContainsKey(n.Id))n.Opening=reviewed.Nodes[n.Id].Opening;
+                result.Scope=reviewed.Scope;
+                result.KeepParameters(reviewed);
+                result.Notes.AddRange(reviewed.Notes.Except(result.Notes));
                 result.Analyse(job.Check);
                 job.Report("准备提交重布结果",99);job.Check();
             });
@@ -244,26 +300,32 @@ namespace ZBPlugins {
                 if(match.Length>1)w.Flag(WireMode.Check,"多线关联不唯一","请核对多种表达和线芯",true);
                 else {
                     w.Circuit=match[0];
+                    WirePreflight.DrawingPin(w,w.A,w.Circuit.A,true);WirePreflight.DrawingPin(w,w.B,w.Circuit.B,false);
                     if(w.Circuit.Number!=w.Number && w.Circuit.Number!="")
                         w.Flag(WireMode.Check,"线号不一致","多线 "+w.Circuit.Number+"，三维 "+w.Code);
                 }
             }
-            var modelNames=new HashSet<string>(ToolUi.Children(space).OfType<Function3D>().Select(f=>f.Name).Where(x=>!String.IsNullOrEmpty(x)),StringComparer.OrdinalIgnoreCase);
-            var related=new HashSet<string>(ToolUi.Children(space).OfType<Function3D>().Where(x=>components.Contains(x.ObjectIdentifier)).Select(x=>x.Name));
+            var modelNames=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var related=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach(var f in ToolUi.Children(space).OfType<Function3D>()){
+                string name=f.Name;
+                if(!String.IsNullOrEmpty(name))modelNames.Add(name);
+                if(components.Contains(f.ObjectIdentifier))related.Add(name);
+            }
             bool single=project.InstallationSpaces.Length==1;
             string zone=space.Name??"";
-            Func<Contact,bool> here=pin=>pin!=null && (modelNames.Contains(pin.Device) ||
+            Func<Contact,bool> here=pin=>pin!=null && (WirePreflight.Installed(modelNames,pin) ||
                 (zone!="" && zone.Contains("+") && pin.Device.IndexOf(zone+"-",StringComparison.OrdinalIgnoreCase)>=0));
             foreach(var c in diagram.Wires.Where(x=>x.ModelId==0)){
-                bool picked=Selected(c) || (c.A!=null && related.Contains(c.A.Device)) || (c.B!=null && related.Contains(c.B.Device));
+                bool picked=Selected(c) || WirePreflight.Installed(related,c.A) || WirePreflight.Installed(related,c.B);
                 if(scoped && !picked || !single && !picked && !here(c.A) && !here(c.B))continue;
                 var w=new WireRun{Circuit=c,Number=c.Number,Selected=true,Cable=c.Cable,Signal=c.Signal,Potential=c.Potential,
-                    Spec=c.Spec,Start=c.A==null?c.Source:c.A.Label,End=c.B==null?c.Destination:c.B.Label};
+                    Spec=c.Spec,Color=c.Core,Note=c.Text,Start=c.A==null?c.Source:c.A.Label,End=c.B==null?c.Destination:c.B.Label};
                 w.Places.AddRange(c.Places);
                 string cause=c.A==null || c.B==null?"原理图端点不完整":
-                    !modelNames.Contains(c.A.Device) && !modelNames.Contains(c.B.Device)?"两端未匹配本空间安装件":
-                    !modelNames.Contains(c.A.Device)?"源端未匹配本空间安装件":
-                    !modelNames.Contains(c.B.Device)?"目标未匹配本空间安装件":"尚未生成关联三维连接";
+                    !WirePreflight.Installed(modelNames,c.A) && !WirePreflight.Installed(modelNames,c.B)?"两端未匹配本空间安装件":
+                    !WirePreflight.Installed(modelNames,c.A)?"源端未匹配本空间安装件":
+                    !WirePreflight.Installed(modelNames,c.B)?"目标未匹配本空间安装件":"尚未生成关联三维连接";
                 w.Flag(WireMode.Check,cause,c.Issue==""?"请先确认是否属于柜间、外接或免布线连接，再核对安装和连接点":c.Issue,true);
                 book.Rows.Add(w);
             }

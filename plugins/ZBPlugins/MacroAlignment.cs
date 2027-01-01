@@ -76,7 +76,7 @@ namespace ZBPlugins {
                 } catch(Exception e){row.Issue="无法核对目标宏　"+e.Message;}
             }
             internal void Read(Project p) {
-                foreach(var box in p.Pages.SelectMany(pg=>pg.AllPlacements.OfType<MacroBox>())) {
+                foreach(var box in Layout.PagesWith<MacroBox>(p,p.Pages).SelectMany(pg=>pg.AllPlacements.OfType<MacroBox>())) {
                     CommandHost.Checkpoint();
                     var b=box;
                     string usage=b.TypeOfUsage.ToString(),type=b.RepresentationType.ToString(),variant=b.Variant.ToString();

@@ -29,10 +29,10 @@ namespace ZBPlugins.Wiring {
         internal RouteDetour(RoutePlan plan,IList<Port> pins,RouteOptions opt) {
             start=plan.Outlets[pins[0].Key];end=plan.Outlets[pins[1].Key];
             from=opt.Vector(pins[0]);to=opt.Vector(pins[1]);
-            preferFrom=opt.Preference(pins[0]);preferTo=opt.Preference(pins[1]);bend=Math.Max(5,opt.Exit);
+            preferFrom=opt.Preference(pins[0]);preferTo=opt.Preference(pins[1]);bend=opt.BendCost;
             for(int i=0;i<3;i++) {
                 levels[i].Add(start[i]);levels[i].Add(end[i]);
-                double extra=Math.Min(20,bend);
+                double extra=Math.Min(20,Math.Max(5,opt.Exit));
                 levels[i].Add(XYZ.Mm(levels[i].Min-extra));levels[i].Add(XYZ.Mm(levels[i].Max+extra));
             }
         }

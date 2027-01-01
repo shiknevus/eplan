@@ -15,6 +15,10 @@ namespace ZBPlugins.Mounting {
         readonly Button locate=ToolUi.Btn("定位端点"),export=ToolUi.Btn("导出可见 CSV");
         readonly Action<Form,WireChange> open;
         readonly PluginTip tips=new PluginTip();
+        readonly Button reroute=ToolUi.Btn("局部重布线…");
+        readonly DataGridViewRow[] entries;
+        bool binding;
+        internal long[] ReviewIds;
         internal RailDiffDialog(RailBook data,RailRecord record,RailResult diff,string notice,Action<Form,WireChange> show) {
             book=data;result=diff;open=show;
             Text=ToolUi.Caption("ZBPlugins",book.Project,book.Space,RailTools.DiffTitle);
@@ -35,30 +39,44 @@ namespace ZBPlugins.Mounting {
             pane.Controls.Add(line,0,2);pane.Controls.Add(grid,0,3);pane.Controls.Add(detail,0,4);
             var footer=ToolUi.Buttons();var close=ToolUi.Btn("关闭");
             close.DialogResult=DialogResult.Cancel;CancelButton=close;
-            footer.Controls.AddRange(new Control[]{close,locate,export});
+            footer.Controls.AddRange(new Control[]{close,locate,reroute,export});
+            tips.SetToolTip(reroute,"只打开当前可见且仍存在的受影响连接。需在下一步勾选和确认。");
+            reroute.Click+=(s,e)=>{ReviewIds=VisibleIds();if(ReviewIds.Length>0)DialogResult=DialogResult.Retry;};
             Controls.Add(pane);Controls.Add(footer);
             search.TextChanged+=(s,e)=>RefreshRows();
             GridKeys.Find(this,search,grid);
             only.CheckedChanged+=(s,e)=>RefreshRows();
-            grid.SelectionChanged+=(s,e)=>Describe();
+            entries=result.Rows.Select(change=>{
+                var row=ToolUi.Row(grid,change,change.Cells());
+                row.Cells[0].Style.ForeColor=change.Review?PluginTheme.Warning:RailView.Added;
+                return row;
+            }).ToArray();
+            grid.SelectionChanged+=(s,e)=>{if(!binding)Describe();};
             Navigation.OnActivate(grid,row=>Go());
             locate.Click+=(s,e)=>Go();
             export.Click+=(s,e)=>ExportRows();
             Shown+=(s,e)=>RefreshRows();
         }
+        long[] VisibleIds(){
+            return grid.Rows.Cast<DataGridViewRow>().Select(r=>((WireChange)r.Tag).After)
+                .Where(x=>x!=null && x.Id>0).Select(x=>x.Id).Distinct().ToArray();
+        }
         void RefreshRows(){
+            var prior=Current;int top=grid.FirstDisplayedScrollingRowIndex;
             string filter=search.Text.Trim();
-            grid.Rows.Clear();
-            foreach(var change in result.Rows) {
-                if(only.Checked && !change.Review)continue;
-                var values=change.Cells();
-                if(filter!="" && !values.Any(s=>s.IndexOf(filter,StringComparison.OrdinalIgnoreCase)>=0))continue;
-                var row=grid.Rows[grid.Rows.Add(values)];
-                row.Tag=change;
-                row.Cells[0].Style.ForeColor=change.Review?PluginTheme.Warning:RailView.Added;
-            }
+            binding=true;
+            try{
+                grid.Rows.Clear();
+                ToolUi.AddRows(grid,entries.Where(r=>(!only.Checked || ((WireChange)r.Tag).Review) &&
+                    (filter=="" || r.Cells.Cast<DataGridViewCell>().Any(c=>
+                        Convert.ToString(c.Value).IndexOf(filter,StringComparison.OrdinalIgnoreCase)>=0))));
+                GridKeys.Restore(grid,prior,top);
+            }finally{binding=false;}
             summary.Text="受影响 "+result.Rows.Count+" 条    待复核 "+result.Rows.Count(x=>x.Review)+" 条    可见 "+grid.RowCount+" 条";
             export.Enabled=grid.RowCount>0;
+            reroute.Enabled=!book.ReadOnly && grid.Rows.Cast<DataGridViewRow>().Any(r=>{
+                var wire=((WireChange)r.Tag).After;return wire!=null && wire.Id>0;
+            });
             Describe();
         }
         WireChange Current {get{return grid.CurrentRow==null?null:grid.CurrentRow.Tag as WireChange;}}

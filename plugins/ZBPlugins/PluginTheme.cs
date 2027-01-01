@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
@@ -113,6 +114,19 @@ namespace ZBPlugins {
                     new Point(rect.Left+size*2/5,rect.Top+size*3/4),new Point(rect.Left+size*4/5,rect.Top+size/4)});
             e.Handled=true;
         }
+        // Match buttons only within their own input row, after native borders and DPI scaling.
+        static void AlignFieldButtons(Control parent) {
+            var table=parent as TableLayoutPanel;
+            var flow=parent as FlowLayoutPanel;
+            if(table==null && (flow==null || flow.WrapContents || flow.FlowDirection!=FlowDirection.LeftToRight))return;
+            var rows=parent.Controls.Cast<Control>().GroupBy(c=>table==null?0:table.GetPositionFromControl(c).Row);
+            foreach(var row in rows) {
+                if(row.Key<0)continue;
+                var field=row.FirstOrDefault(c=>c is NumericUpDown || (c is TextBox && !((TextBox)c).Multiline));
+                if(field==null)field=row.OfType<PluginCombo>().FirstOrDefault();
+                if(field!=null)foreach(var button in row.OfType<PluginButton>())button.AlignTo(field);
+            }
+        }
         internal static void Inputs(Control parent) {
             foreach(Control c in parent.Controls) {
                 var grid=c as DataGridView;
@@ -136,6 +150,7 @@ namespace ZBPlugins {
                 }
                 if(c.HasChildren && !(c is NumericUpDown))Inputs(c);
             }
+            AlignFieldButtons(parent);
         }
     }
 
@@ -160,6 +175,18 @@ namespace ZBPlugins {
     }
 
     internal sealed class PluginButton : Button {
+        internal void AlignTo(Control field) {
+            // The flat GDI renderer clips the lower strokes at single-line input height.
+            UseCompatibleTextRendering=true;
+            Margin=new Padding(Margin.Left,field.Margin.Top,Margin.Right,field.Margin.Bottom);
+            MatchHeight(field.Height);
+            field.SizeChanged+=(s,e)=>{if(Height!=field.Height)MatchHeight(field.Height);};
+        }
+        void MatchHeight(int height) {
+            // Preserve auto-sized captions and column widths, including DockStyle.Fill.
+            MinimumSize=new Size(MinimumSize.Width,height);
+            MaximumSize=new Size(MaximumSize.Width,height);
+        }
         protected override void OnPaint(PaintEventArgs e) {
             if(Enabled){base.OnPaint(e);return;}
             e.Graphics.Clear(PluginTheme.Window);
@@ -172,6 +199,11 @@ namespace ZBPlugins {
 
     // Let WinForms keep its keyboard, popup and selection behaviour. Its flat
     // drop-down button still paints in the Windows light colour by default.
+    internal sealed class PluginGrid : DataGridView {
+        internal PluginGrid(){
+            DoubleBuffered=!SystemInformation.TerminalServerSession;
+        }
+    }
     internal sealed class PluginCheckBox : CheckBox {
         protected override void OnPaint(PaintEventArgs e) {
             using(var back=new SolidBrush(Parent==null?PluginTheme.Window:Parent.BackColor))
@@ -216,6 +248,16 @@ namespace ZBPlugins {
 
     internal class PluginForm : Form {
         readonly Font uiFont=PluginTheme.BodyFont();
+        internal TextBox SearchField;
+        protected override bool ProcessCmdKey(ref Message msg,Keys keyData){
+            // Esc is a dialog key. A text box KeyDown handler does not get it
+            // when WinForms has already invoked the form's CancelButton.
+            if(SearchField!=null && SearchField.CanFocus){
+                if(keyData==(Keys.Control|Keys.F)){SearchField.Focus();SearchField.SelectAll();return true;}
+                if(keyData==Keys.Escape && SearchField.TextLength>0){SearchField.Clear();SearchField.Focus();return true;}
+            }
+            return base.ProcessCmdKey(ref msg,keyData);
+        }
         internal PluginForm() {
             var icon=PluginTheme.TitleIcon.Value;
             ShowIcon=icon!=null;
